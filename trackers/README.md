@@ -29,7 +29,7 @@ Phase 0–6 integration is now present on main across API, Android, Web and iOS.
 | API | `c182ea47ee3e5fddec9adaf82e87d250fb202f8f` | [46679536080](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46679536080) | **Success**, all four jobs passed: quality/tests, Web browser functional acceptance, local Supabase Phase 0 security, and local Supabase Phase 6 location acceptance. Browser suite: 3 passed, 2 authenticated tests skipped because dedicated E2E credentials are not configured. |
 | Android | `41a10f3d8f9e244771833455b0cfaf6c2683fc0a` | [46657419282](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46657419282) | **Success**: hosted unit tests, lint, debug APK assembly and 16 KB native-library alignment passed. Emulator/physical-device acceptance remains outstanding. |
 | Web | `4c9d5a74f6ec59f4c1623ac9c67f5f971f09c97b` | [46660065873](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46660065873) | **Success**: lint, TypeScript, production build and Playwright browser acceptance passed. Authenticated scenarios remain skipped where dedicated credentials are unavailable. |
-| iOS | `3af19dee6d89a85aae9196a7dd83ec1ca87b5fb0` | [46679339850](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46679339850) | **Queued on rerun attempt 2** at the latest check; attempt 1 was cancelled. Do not count post-merge iOS CI as passed until a completed successful run is recorded. |
+| iOS | `3af19dee6d89a85aae9196a7dd83ec1ca87b5fb0` (source); docs follow-up `fc5ed99c` | [46691570760](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46691570760) | **Success**: post-merge iOS build job completed successfully. Earlier run 46679339850 was cancelled/failed; physical-device acceptance remains open. |
 
 Hosted Whisper migrations for Phase 6 venues/events, Phase 5 approval payload binding, Phase 4 partial feature closure and Phase 0 final-transcript marker were applied on 1 Dec 2026 and catalog-verified. Details and remaining acceptance gaps are recorded below and in the phase-wise status file.
 
@@ -118,9 +118,35 @@ The stage-level breakdown for every feature currently marked `Partial` is mainta
 The 20 Phase 0 features currently marked `Partial` have now been individually classified in `partial-feature-delivery-status.csv` across development, merge, automated testing, deployment and acceptance. This is a stage-level evidence audit, not a blanket release sign-off. In particular, no application production deployment is claimed; hosted schema migrations are called out separately, and device/GPU/live-workflow acceptance remains open where not executed. P0-08, P0-13, P0-14 and P0-17 remain evidence gaps requiring deeper implementation/documentation inspection before their development stages can be marked complete. iOS post-merge CI run 46679339850 was last known queued on attempt 2 and must be rechecked before closure.
 
 
-The Phase 0 deep audit also found that P0-08 has lifecycle-state polling on all three clients but no shared processing-progress metric; P0-14 has stronger Android disclosures than Web/iOS; and P0-17 had an inaccurate iOS API-URL description, now corrected. The API data-flow map's retention section was reconciled with the hosted final-transcript marker schema and worker gate. The iOS post-merge CI run 46679339850 ended with its build job cancelled; no successful post-merge iOS build is claimed. See `partial-feature-delivery-status.csv` for per-feature stage evidence.
+The Phase 0 deep audit also found that P0-08 has lifecycle-state polling on all three clients but no shared processing-progress metric; P0-14 has stronger Android disclosures than Web/iOS; and P0-17 had an inaccurate iOS API-URL description, now corrected. The API data-flow map's retention section was reconciled with the hosted final-transcript marker schema and worker gate. The iOS post-merge CI run 46691570760 completed successfully with its build job passing; physical-device acceptance remains open. See `partial-feature-delivery-status.csv` for per-feature stage evidence.
 
 
 ### Phase 1 delivery-stage audit
 
 The nine Phase 1 features currently marked `Partial` have been classified in `partial-feature-delivery-status.csv`. Key distinctions: P1-03 has offline persistence/idempotent sync and retry code but still needs device interruption acceptance; P1-07/P1-08 have language-detection and optional diarization code but need representative quality evaluation; P1-16 preserves note timestamps but cross-client source-audio navigation is incomplete; P1-17 currently provides signed remote audio download links, not proven cross-device in-app playback; P1-21 deletes database rows from Android but explicitly does not remove Storage audio objects and lacks API/Web/iOS deletion parity; P1-27 cloud inference remains disabled with no separate consented routing path; P1-28 has an auth/RLS baseline but needs broader adversarial and encryption evidence; P1-32 has Android notice coverage but not Web/iOS parity. No production application deployment is claimed by this audit.
+
+
+### Phase 2 delivery-stage audit — refreshed 1 Dec 2026
+
+All 14 Phase 2 features marked Partial have now been individually reviewed against API/Android source, implementation notes, available tests, and platform-main CI. Their development, merge, automated-test, deployment and acceptance stages are recorded in `partial-feature-delivery-status.csv`. No implementation statuses were bulk-promoted.
+
+Key findings:
+- **P2-02/P2-03:** Android filter logic is implemented and unit-tested; API search/filter primitives exist. Recordings-list UI wiring, synced facet integration and complete cross-platform parity remain.
+- **P2-06/P2-08:** Android non-destructive trim and WAV export are implemented/tested. Named clip authoring, server-side clip storage/sync and cross-client share workflows remain.
+- **P2-10:** Android speaker display-name overrides exist; cross-device synchronization and Web/iOS editing parity remain.
+- **P2-13:** API provider interface/registry exist, but no concrete alternative ASR provider is registered. This remains an abstraction, not an additional usable provider.
+- **P2-15:** Word timestamps and probability metadata are requested/persisted by the API; word-level UI and confidence evaluation remain.
+- **P2-17/P2-18:** Bookmark and human-note persistence exists in API/Android scope; Web/iOS bookmark parity, active-recording note capture and integrated acceptance remain.
+- **P2-21:** Custom template list/create/delete API exists; update/edit endpoint and complete client CRUD are not evidenced.
+- **P2-27:** Notification inbox/preferences/push-subscription APIs exist, but transcription completion/failure event generation and actual push delivery are not evidenced.
+- **P2-29:** Draft tone choices exist; output-language selection and translation remain.
+- **P2-32:** Shared-GPU upload confirmation is not a participant consent kit. Participant notification, acknowledgement/evidence and legal review remain.
+- **P2-35:** Existing local-versus-Shared-GPU choice does not yet prove a persistent, enforced local-only mode. Network-level negative tests remain.
+
+Latest configured main CI evidence checked during this audit:
+- API run [46691560843](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46691560843): all four configured jobs passed.
+- Android run [46657419282](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46657419282): build passed; emulator acceptance was skipped.
+- Web run [46660065873](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46660065873): lint/typecheck/build and Playwright browser acceptance passed.
+- iOS run [46691570760](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46691570760): post-merge build passed. This is build evidence, not physical-device or Phase 2 UI acceptance.
+
+No production application deployment is claimed. No Vercel deployment was triggered.
