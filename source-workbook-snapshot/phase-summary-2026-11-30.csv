@@ -1,0 +1,9 @@
+index,Phase,Feature count,Implemented,Partial,Pending,Deferred,Unverified / Not implemented,Implementation note,Testing / release state
+0,Phase 0,22.0,1.0,21.0,0.0,0.0,0.0,"Foundation, identity, security, privacy, worker and release decisions.","Acceptance incomplete; cleanup, worker health, scheduler and baseline decisions remain."
+1,Phase 1,35.0,24.0,8.0,2.0,0.0,1.0,"Meeting capture, transcription, diarisation, structured summaries and exports.","Core capability exists; lifecycle, privacy and device acceptance remain."
+2,Phase 2,39.0,15.0,16.0,8.0,0.0,0.0,"Search, workspace organisation, templates, notes, actions and workflow fit.","Substantial feature work; gaps remain in privacy, translation, audio and platform parity."
+3,Phase 3,19.0,6.0,8.0,3.0,2.0,0.0,"Conversational Q&A, evidence citations, semantic/hybrid retrieval and reports.","Core architecture exists; GPU E2E, evaluation, full-library coverage and security tests remain."
+4,Phase 4,26.0,19.0,6.0,0.0,0.0,1.0,"Executive Memory, Decision Ledger, Commitment Ledger and briefings.",Major backend work and SQL checks exist; worker-to-client E2E and retention acceptance remain.
+5,Phase 5,22.0,13.0,9.0,0.0,0.0,0.0,"Bounded agents, workflow control plane, approvals, reminders and integrations.",Control plane and schedules exist; external providers and end-to-end action acceptance remain.
+6,Phase 6,10.0,7.0,3.0,0.0,0.0,0.0,"Contextual/location intelligence: consent, precision, manual venue, map handoff, snapshots, search, entity association, briefings, travel timeline, independent export/delete.",Web CI #222 and API CI #1035 passed; Android latest-head checks in progress. Cross-platform acceptance and conference/offsite + embedded-map scope remain open.
+7,Total P0–P6,,,,,,,,Counts refreshed from Master Tracker rows on 30 Nov 2026; Implemented is not the same as acceptance-complete.
