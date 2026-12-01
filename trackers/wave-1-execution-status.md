@@ -8,7 +8,7 @@
 
 - Web speaker-unavailable notice: merged to Web main after Web lint, typecheck, build and Playwright CI passed.
 - Structured API error handling: Web change merged after Web CI passed; Android and iOS implementation PRs are open and their CI is running/queued.
-- Upload-transfer disclosure: Web PR #5 merged after lint/typecheck/build/Playwright passed; iOS PR #4 now combines upload confirmation, notes-endpoint disclosure and speaker notice and remains open with CI queued. Android already has upload confirmation; notes-endpoint disclosure is in Android PR #4.
+- Upload-transfer disclosure (additional P0-14 work outside the 15-item Wave 1 list): Web PR #5 merged after lint/typecheck/build/Playwright passed; Android PR #4 merged after unit/lint/build passed; iOS combined PR #4 includes upload confirmation, notes-endpoint disclosure and speaker notice and remains open with CI queued.
 - Documentation consistency: Android README's stale "M2 preview API" description was corrected against the actual Gradle default and override behavior.
 - Phase 0 data-flow documentation: review date and current Web/iOS CI evidence refreshed. Runtime traceability remains open.
 - P0-11/P0-22 tracker evidence refreshed: Web main CI 46660065873 and iOS main CI 46691570760 passed configured build gates; device and end-to-end acceptance remain open.
@@ -42,7 +42,7 @@
 - [iOS #3 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/3) — closed as superseded by combined PR #4
 - [Web #5 — upload-transfer consent](https://github.com/SaurabhT2/meeting-intelligence-web/pull/5) — merged
 - [iOS #4 — upload consent, notes disclosure and speaker notice](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/4) — open
-- [Android #4 — notes-endpoint disclosure](https://github.com/SaurabhT2/meeting-intelligence-android/pull/4) — open
+- [Android #4 — notes-endpoint disclosure](https://github.com/SaurabhT2/meeting-intelligence-android/pull/4) — merged
 - [Web #6 — notes-endpoint disclosure](https://github.com/SaurabhT2/meeting-intelligence-web/pull/6) — open
 
 ## Current CI / acceptance runs
