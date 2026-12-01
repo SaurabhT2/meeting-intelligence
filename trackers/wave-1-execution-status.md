@@ -10,7 +10,7 @@
 - Structured API error handling: Web change merged after Web CI passed; Android and iOS implementation PRs are open and their CI is running/queued.
 - Upload-transfer disclosure (additional P0-14 work outside the 15-item Wave 1 list): Web PR #5 merged after lint/typecheck/build/Playwright passed; Android PR #4 merged after unit/lint/build passed; iOS combined PR #4 includes upload confirmation, notes-endpoint disclosure and speaker notice and remains open with CI queued.
 - Documentation consistency (P0-17): closed after correcting Android README/Gradle API URL wording, Web .env.example's stale feature-branch preview URL, and API contract docs' stale retention/M2 branch statements; iOS README/xcconfig and native-build references were reconciled.
-- Phase 0 data-flow documentation: review date and current Web/iOS CI evidence refreshed. Runtime traceability remains open.
+- P0-13 data-flow documentation: closed after reconciling Android local/Shared GPU, Web/iOS signed uploads, private Storage, local worker, notes/assistant inference and retention gates with current code.
 - P0-11/P0-22 tracker evidence refreshed: Web main CI 46660065873 and iOS main CI 46691570760 passed configured build gates; device and end-to-end acceptance remain open.
 
 ## Feature-level status
