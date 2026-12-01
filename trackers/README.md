@@ -8,8 +8,8 @@
 ## Current row-level counts
 
 Feature inventory: 173 rows.
-- Partial: 68
-- Implemented: 88
+- Partial: 70
+- Implemented: 86
 - Pending: 13
 - Unverified: 1
 - Deferred: 2
@@ -19,6 +19,28 @@ Feature inventory: 173 rows.
 - BEING_AUTOMATED: 148
 - NOT_AUTOMATED: 412
 - AUTOMATED: 30
+
+## Consolidated handover integration status
+
+The 1 December consolidated handover is present on feature branches in the new repositories, but has **not been merged into their base branches or main**. No pull requests were found for these branches at the time of this update.
+
+| Repository | Consolidated branch | Base branch | Current relationship |
+| --- | --- | --- | --- |
+| Android | `feature/phase1-6-consolidated` | `feature/phase6-contextual-location-intelligence` | 7 commits ahead, 0 behind |
+| API | `feature/phase4-6-consolidated` | `feature/phase6-location-intelligence` | 8 commits ahead, 0 behind |
+| Web | `feature/phase6-consolidated` | `feature/phase6-location-intelligence` | 2 commits ahead, 0 behind |
+| API tracker patch | `docs/tracker-phase4-status` | `feature/phase0-foundation-closure` | Diverged: 2 ahead, 2 behind |
+
+The uploaded bundle contains no iOS patch. The API Phase 0 and Phase 6 histories must remain separate until the CI workflow, seed data and five renamed/modified Phase 5 migrations are reconciled. Do not merge the API histories or promote the consolidated branches to main yet.
+
+### Consolidated handover validation gaps
+
+- Android: static checks only; no Gradle compile, unit tests, lint or assemble. Run `./gradlew testDebugUnitTest lintDebug assembleDebug`.
+- API: Ruff clean and 408 pytest tests pass; rerun Phase 4 and Phase 6 SQL/migration acceptance on the combined tree and apply both migrations to staging.
+- Web: TypeScript and ESLint clean; production build and Playwright were not run.
+- Cross-platform: physical-device and integrated end-to-end acceptance remain pending.
+
+Phase 4 rows P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24 remain Partial. Phase 6 rows P6-03, P6-04 and P6-08 remain Partial until the combined implementation and acceptance gaps above are closed. The canonical inventory records the evidence and remaining work.
 
 ## Known aggregate discrepancy
 
