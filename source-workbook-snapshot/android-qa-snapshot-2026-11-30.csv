@@ -1,0 +1,21 @@
+index,Metric,Value,Interpretation / evidence,Unnamed: 3,Unnamed: 4,Unnamed: 5
+0,Scenario catalogue rows,590,590 distinct Phase 0–6 scenario IDs in docs/android-p0-6-590-scenario-traceability.csv.,,,
+1,Automated,23,A matching executable test is mapped; this does not imply latest execution passed.,,,
+2,Being automated,34,Partial/helper coverage exists; full scenario layer is not complete.,,,
+3,Not automated,533,No sufficient executable mapping yet.,,,
+4,Cannot be automated,0,No scenario has been proven inherently impossible to automate.,,,
+5,QA branch head,b7113f4ca1a5ba4baa3f115e4eb94655fc799451,test/android-phase-wise-feature-coverage; PR #7 remains draft.,,,
+6,Latest QA workflow #346,In progress,Run ID 46359516417 on the current QA branch head.,,,
+7,Latest QA workflow #345,In progress,Run ID 46359509407 on the current QA branch head.,,,
+8,Previous hosted workflow #344,Passed on previous commit,"Run ID 46358653900 on d7715f172eb62333809badfaf9852f22a342df51; unit tests, lint, APK assembly and alignment passed. Not the current branch head.",,,
+9,Phase 6 Android scenarios,32,All 32 are currently NOT_AUTOMATED in the traceability CSV; map after Phase 6 integration/review.,,,
+10,,,,,,
+11,Phase,Scenario rows,Automated,Being automated,Not automated,Cannot be automated
+12,P0,110,12,8,90,0
+13,P1,156,10,16,130,0
+14,P2,125,1,9,115,0
+15,P3,58,0,0,58,0
+16,P4,61,0,1,60,0
+17,P5,48,0,0,48,0
+18,P6,32,0,0,32,0
+19,Total,590,23,34,533,0
