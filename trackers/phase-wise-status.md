@@ -14,7 +14,7 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 ## Consolidated handover integration status
 
-The consolidated Android, API and Web code changes are merged into their respective Phase 6 development branches in the new repositories, but **none has been merged into `main`**. Android hosted unit tests, lint, debug APK assembly and 16 KB alignment passed; self-hosted emulator acceptance remains queued. API lint, formatting, pytest and local Phase 6 Supabase acceptance passed; the API browser job was skipped because its cross-repository token was unavailable. Web ESLint, TypeScript, production build and Playwright acceptance passed; post-merge CI is being checked. The uploaded bundle contains no iOS patch.
+The consolidated Android, API and Web code changes are merged into their respective Phase 6 development branches in the new repositories, but **none has been merged into `main`**. Android hosted unit tests, lint, debug APK assembly and 16 KB alignment passed; self-hosted emulator acceptance remains queued. API lint, formatting, pytest and local Phase 6 Supabase acceptance passed; the API browser job was skipped because its cross-repository token was unavailable. Web ESLint, TypeScript, production build and Playwright acceptance passed; post-merge push CI also passed. Android post-merge hosted build is still running. The uploaded bundle contains no iOS patch.
 
 The API tracker patch branch remains unmerged because it diverges from the Phase 0 base. The central tracker in this repository remains authoritative. The API Phase 0 and Phase 6 histories must remain separate until the CI configuration, seed data and five Phase 5 migration conflicts are reconciled. No promotion to `main` is included in this integration.
 
