@@ -10,8 +10,8 @@
 ## Current row-level counts — refreshed 1 Dec 2026
 
 Feature inventory: **173 unique feature IDs** across Phases 0–6. The phase-wise table is derived from the row-level CSV and all 173 rows have exactly one valid implementation status.
-- Implemented: 90
-- Partial: 67
+- Implemented: 92
+- Partial: 65
 - Pending: 13
 - Deferred: 2
 - Unverified: 0
@@ -43,7 +43,7 @@ The 1 Dec `whisper-consolidated.zip` contains 4 Android commits, 3 API commits, 
 
 | Phase | Feature IDs | What the ZIP adds | Tracker treatment |
 | --- | --- | --- | --- |
-| 1 | P1-32 | Android notice when speaker labels are unavailable | Partial; Android implementation/test added, cross-client parity remains |
+| 1 | P1-32 | Notice when speaker labels are unavailable | **Implemented** after Wave 1 added Web and iOS parity to the original Android implementation; Android unit test, Web Playwright and iOS build CI passed. Physical UI acceptance remains. |
 | 2 | P2-02, P2-03 | Android entity/date/speaker/meeting filter logic | Partial; UI wiring and synced-data facets remain |
 | 2 | P2-04, P2-05 | True silence detection/skip toggle; decoded waveform, tap-to-seek and trim shading | **Implemented**; physical-device/UI acceptance remains |
 | 2 | P2-06, P2-08 | Non-destructive trim and WAV export of selected range | Partial; highlight UI/server clip support remains |
@@ -53,7 +53,7 @@ The 1 Dec `whisper-consolidated.zip` contains 4 Android commits, 3 API commits, 
 | 5 | P5-11, P5-12, P5-17, P5-22 | Android My Actions, notification/push client, approval controls, audit and rollback proposals | Partial; live API, Firebase sender/configuration and actual rollback/delivery remain |
 | 6 | P6-03, P6-04, P6-08 | Saved venues, tile-free in-record map and conference/offsite events with per-day briefing across Android/API/Web | Partial; device and integrated cross-platform acceptance remain |
 
-Only P2-04 and P2-05 moved from Partial to Implemented. P1-32 moved from Unverified to Partial. The remaining ZIP-affected rows stay Partial because the ZIP's own handover explicitly lists incomplete UI, provider configuration, migrations, device or real-data acceptance. This is an implementation-status tracker, not a claim that all acceptance is complete.
+At initial ZIP reconciliation, P2-04/P2-05 moved to Implemented and P1-32 moved from Unverified to Partial. Subsequent Wave 1 work completed P1-32 across Android, Web and iOS, so it is now Implemented. The remaining ZIP-affected rows stay Partial because their handover lists incomplete UI, provider configuration, migrations, device or real-data acceptance. This is an implementation-status tracker, not a claim that all acceptance is complete.
 
 ### Remaining validation and integration constraints — refreshed 1 Dec 2026
 
@@ -112,20 +112,20 @@ CI evidence checked in this audit: Android 46643246788 and 46644202951; API 4664
 
 ## Partial-feature delivery stage tracker
 
-The stage-level breakdown for every feature currently marked `Partial` is maintained in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) (67 feature rows). It tracks development, merge-to-main, automated testing, deployment, acceptance, and the next action/evidence separately. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
+The stage-level breakdown for every feature currently marked `Partial` is maintained in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) (65 feature rows). It tracks development, merge-to-main, automated testing, deployment, acceptance, and the next action/evidence separately. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
 
 
 ### Phase 0 delivery-stage audit
 
-The 18 Phase 0 features currently marked `Partial` have now been individually classified in `partial-feature-delivery-status.csv` across development, merge, automated testing, deployment and acceptance. This is a stage-level evidence audit, not a blanket release sign-off. In particular, no application production deployment is claimed; hosted schema migrations are called out separately, and device/GPU/live-workflow acceptance remains open where not executed. P0-08 and P0-14 remain evidence gaps requiring deeper implementation/documentation inspection. P0-13 has been closed after reconciling per-client data flows, worker/inference boundaries and retention behavior with current code; P0-17 has been closed after the cross-repository documentation/config audit. iOS post-merge CI run 46691570760 passed its build job; physical-device acceptance remains open.
+The 17 Phase 0 features currently marked `Partial` have now been individually classified in `partial-feature-delivery-status.csv` across development, merge, automated testing, deployment and acceptance. This is a stage-level evidence audit, not a blanket release sign-off. In particular, no application production deployment is claimed; hosted schema migrations are called out separately, and device/GPU/live-workflow acceptance remains open where not executed. P0-08 and P0-14 remain evidence gaps requiring deeper implementation/documentation inspection. P0-13 has been closed after reconciling per-client data flows, worker/inference boundaries and retention behavior with current code; P0-17 has been closed after the cross-repository documentation/config audit. iOS post-merge CI run 46691570760 passed its build job; physical-device acceptance remains open.
 
 
-The Phase 0 deep audit found that P0-08 has lifecycle-state polling on all three clients but no shared processing-progress metric; P0-14 has Android/Web upload-consent coverage, Android/Web notes-endpoint disclosure merged, and combined iOS PR #4 remains pending CI. P0-17's cross-repository audit found and corrected the iOS/Android API-host wording, the Web `.env.example` preview API URL, and stale API contract retention/M2 branch statements. The API data-flow map and API contract docs now match the hosted final-transcript marker schema and worker gate. P0-13 and P0-17 are both marked Implemented. API main CI 46701943567 passed quality/tests and worker-artifact packaging; Web main CI 46701586428 passed lint/typecheck/build/Playwright. The iOS post-merge main CI run 46691570760 passed its build job; physical-device acceptance remains open. See `partial-feature-delivery-status.csv` for per-feature stage evidence.
+The Phase 0 deep audit found that P0-08 has lifecycle-state polling on all three clients but no shared processing-progress metric; P0-14 has Android/Web upload-consent coverage, Android/Web notes-endpoint disclosure merged, and combined iOS PR #4 passed Xcode build and merged. P0-17's cross-repository audit found and corrected the iOS/Android API-host wording, the Web `.env.example` preview API URL, and stale API contract retention/M2 branch statements. The API data-flow map and API contract docs now match the hosted final-transcript marker schema and worker gate. P0-13, P0-17, P0-09 and P1-32 are now marked Implemented. API main CI 46701943567 passed quality/tests and worker-artifact packaging; its P6 local Supabase acceptance hit a transient port-54322 conflict and the failed job was queued for retry; Web main CI 46701586428 passed lint/typecheck/build/Playwright. The iOS main build run 46691570760 passed; combined Wave 1 iOS PR #4 run 46700747226 also passed Xcode build. Physical-device acceptance remains open. See `partial-feature-delivery-status.csv` for per-feature stage evidence.
 
 
 ### Phase 1 delivery-stage audit
 
-The nine Phase 1 features currently marked `Partial` have been classified in `partial-feature-delivery-status.csv`. Key distinctions: P1-03 has offline persistence/idempotent sync and retry code but still needs device interruption acceptance; P1-07/P1-08 have language-detection and optional diarization code but need representative quality evaluation; P1-16 preserves note timestamps but cross-client source-audio navigation is incomplete; P1-17 currently provides signed remote audio download links, not proven cross-device in-app playback; P1-21 deletes database rows from Android but explicitly does not remove Storage audio objects and lacks API/Web/iOS deletion parity; P1-27 cloud inference remains disabled with no separate consented routing path; P1-28 has an auth/RLS baseline but needs broader adversarial and encryption evidence; P1-32 has Android/Web notice coverage; Web PR #3 passed CI and merged, while the iOS notice is included in combined iOS PR #4, which remains pending CI. No production application deployment is claimed by this audit.
+The eight Phase 1 features currently marked `Partial` have been classified in `partial-feature-delivery-status.csv`. Key distinctions: P1-03 has offline persistence/idempotent sync and retry code but still needs device interruption acceptance; P1-07/P1-08 have language-detection and optional diarization code but need representative quality evaluation; P1-16 preserves note timestamps but cross-client source-audio navigation is incomplete; P1-17 currently provides signed remote audio download links, not proven cross-device in-app playback; P1-21 deletes database rows from Android but explicitly does not remove Storage audio objects and lacks API/Web/iOS deletion parity; P1-27 cloud inference remains disabled with no separate consented routing path; P1-28 has an auth/RLS baseline but needs broader adversarial and encryption evidence; P1-32 is now Implemented across Android/Web/iOS: Web PR #3 passed Playwright, and combined iOS PR #4 passed Xcode build and merged. No production application deployment is claimed by this audit.
 
 
 ### Phase 2 delivery-stage audit — refreshed 1 Dec 2026
