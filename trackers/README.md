@@ -3,6 +3,7 @@
 ## Canonical trackers
 
 - `phase-wise-status.md`: feature-level Phase 0–6 tables with current status and a concrete **Dependency / blocked on** column for every feature.
+- `parity-scorecard-proposal.md`: proposed P0-21 platform parity dimensions, weights, evidence scale and status bands; requires product-owner approval before any baseline is scored.
 - `wave-1-execution-status.md`: approved Wave 1 execution order, feature-by-feature progress, explicit dependencies, open acceptance gates and linked implementation PRs.
 
 - `master-feature-inventory.csv`: 173 feature rows (Phases 0–6), now including a row-level **Dependency / blocked on** field for every status, initially sourced from API repository `docs/phase0-6-feature-inventory.csv`, branch `feature/phase0-foundation-closure`, commit `6084ca3fd645f8e9f69054bbef75b270cf3dd8bf`, blob `20afe2e9bc3cb71f29e942b505cb6959f213072b`. Reconciled on 1 Dec 2026 against the `whisper-consolidated.zip` Android/API/Web patches and their documented acceptance limits.
