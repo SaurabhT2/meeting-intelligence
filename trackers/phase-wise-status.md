@@ -20,7 +20,7 @@ The consolidated ZIP's feature work is now visible in the canonical CSV across 2
 - **Phase 1:** P1-32 — Android unavailable-speaker notice added; Partial pending Web/iOS parity.
 - **Phase 2:** P2-02/P2-03 — filter logic added, UI/facets remain; P2-04/P2-05 — silence detection and waveform implemented (status moved to Implemented, device/UI acceptance remains); P2-06/P2-08 — non-destructive trim and WAV range export added, server/highlight gaps remain.
 - **Phase 3:** P3-07 — Android selected-meeting report workflow added; P3-13/P3-14 — Android Analyze/Ask surfaces model-flagged unanswered questions and possible contradictions. Live GPU/quality validation and iOS report UI remain.
-- **Phase 4:** P4-11/P4-16/P4-21/P4-22/P4-23/P4-24 — API decision-conflict, dashboard, priorities, promise-to-delivery, risk and escalation capabilities added; Web UI, staging migration and real-data evaluation remain.
+- **Phase 4:** P4-11/P4-16/P4-21/P4-22/P4-23/P4-24 — API decision-conflict, dashboard, priorities, promise-to-delivery, risk and escalation capabilities added; Web UI and real-data evaluation remain. The merged API branch's implementation-status document records a 62-migration local Postgres/PostgREST shim passing 37 SQL and 33 API E2E checks; hosted Supabase/PostgREST migration validation remains outstanding.
 - **Phase 5:** P5-11/P5-12/P5-17/P5-22 — Android My Actions, notification/push registration, approval and audit/rollback client workflows added; live API, Firebase sender/configuration and actual rollback/delivery remain.
 - **Phase 6:** P6-03/P6-04/P6-08 — saved venues, tile-free map and conference/offsite event briefing work added across Android/API/Web; physical-device and integrated acceptance remain.
 
@@ -29,7 +29,7 @@ Status changes from the prior inventory: P2-04 and P2-05 moved Partial → Imple
 
 ## Consolidated handover integration status
 
-The consolidated Android, API and Web code changes are merged into their respective Phase 6 development branches in the new repositories, but **none has been merged into `main`**. Android hosted unit tests, lint, debug APK assembly and 16 KB alignment passed; self-hosted emulator acceptance remains queued. API lint, formatting, pytest and local Phase 6 Supabase acceptance passed; the API browser job was skipped because its cross-repository token was unavailable. Web ESLint, TypeScript, production build and Playwright acceptance passed; post-merge push CI also passed. Android post-merge hosted build is still running. The uploaded bundle contains no iOS patch.
+The consolidated Android, API and Web code changes are merged into their respective Phase 6 development branches in the new repositories, but **none has been merged into `main`**. Android hosted unit tests, lint, debug APK assembly and 16 KB alignment passed on PR and post-merge run 46644202951; self-hosted emulator acceptance remains queued. API lint, formatting, pytest and local Phase 6 Supabase acceptance passed; the API browser job was skipped because its cross-repository token was unavailable. The merged API branch documents 37 SQL + 33 API E2E checks passing on its local shimmed Phase 4 harness; hosted Supabase/PostgREST validation remains outstanding. Web ESLint, TypeScript, production build and Playwright acceptance passed; post-merge push CI also passed. The uploaded bundle contains no iOS patch.
 
 The API tracker patch branch remains unmerged because it diverges from the Phase 0 base. The central tracker in this repository remains authoritative. The API Phase 0 and Phase 6 histories must remain separate until the CI configuration, seed data and five Phase 5 migration conflicts are reconciled. No promotion to `main` is included in this integration.
 
@@ -148,3 +148,7 @@ See [tracker definitions and source lineage](README.md) for PRs, merge commits, 
 - **Implemented** is an implementation assessment, not an acceptance or release sign-off.
 - **Partial**, **Pending**, **Deferred**, **Unverified** and **Not implemented** remain visible as distinct states.
 - Use the canonical CSV for full acceptance gaps, repository/layer, test references, execution status and priority.
+
+## Feature audit update (1 Dec 2026)
+
+The 23 consolidated feature IDs were checked against files and tests on the merged Android/API/Web Phase 6 development branches. No additional Partial rows were promoted: P1-32, P2-02/03/06/08, P3-07/13/14, P4-11/16/21/22/23/24, P5-11/12/17/22 and P6-03/04/08 remain Partial for their documented parity, UI, hosted migration, provider configuration, live inference, device or integrated acceptance gaps. P2-04 and P2-05 remain Implemented (implementation present; device/UI acceptance still open). P4 merged-branch documentation now records 37 SQL + 33 API E2E checks passing on a local shimmed stack; hosted Supabase validation and Web UI remain open. Android post-merge build passed; emulator acceptance is still queued. See the feature-by-feature audit in README.md and row-level evidence in master-feature-inventory.csv.
