@@ -1,0 +1,51 @@
+# Wave 1 execution status
+
+**Updated:** 1 December 2026  
+**Scope:** The 15 features in the approved Wave 1 execution order from the 69 Partial-feature backlog.  
+**Rule:** A feature is not marked complete merely because code exists or a CI build passes. Physical-device, local-GPU, real receiver, expiry-soak and owner-approval gates remain explicit.
+
+## Execution summary
+
+- Web speaker-unavailable notice: merged to Web main after Web lint, typecheck, build and Playwright CI passed.
+- Structured API error handling: Web change merged after Web CI passed; Android and iOS implementation PRs are open and their CI is running/queued.
+- Upload-transfer disclosure: Web and iOS implementation PRs are open; Web lint/typecheck/build passed and Playwright is running; iOS CI is queued. Android already has a per-upload confirmation.
+- Documentation consistency: Android README's stale "M2 preview API" description was corrected against the actual Gradle default and override behavior.
+- Phase 0 data-flow documentation: review date and current Web/iOS CI evidence refreshed. Runtime traceability remains open.
+- P0-11/P0-22 tracker evidence refreshed: Web main CI 46660065873 and iOS main CI 46691570760 passed configured build gates; device and end-to-end acceptance remain open.
+
+## Feature-level status
+
+| Execution order | Feature ID | Feature | Current status | Remaining gate / next action |
+|---:|---|---|---|---|
+| 1 | P0-03 | Migrations, RLS and storage policies | Acceptance pending | Run `scripts/accept_signed_upload_expiry_soak.py` against local Supabase. It intentionally waits for the actual two-hour signed-token expiry and refuses hosted Supabase URLs. |
+| 2 | P5-20 | Webhooks and external API | Acceptance pending | Run a controlled live HTTPS receiver test, verifying signature, idempotency, retry/lease expiry and SSRF protections. Mocked CI tests are not live-receiver evidence. |
+| 3 | P0-17 | Documentation matches code | In progress | Android README's stale preview-endpoint label corrected on main. Finish full API/config/migration/native-build consistency audit across all repositories. |
+| 4 | P0-13 | Document processing data flows | In progress | Data-flow map refreshed on 1 Dec with current CI evidence. Finish source-to-storage-to-worker trace for every client/mode and reconcile deployed runtime configuration. |
+| 5 | P0-21 | Parity scorecard baseline | Owner decision required | Approve dimensions, weights and measurement rubric before recording a baseline. |
+| 6 | P1-32 | Speakers unavailable message | Partially implemented | Web notice merged to main; iOS PR #2 open and CI queued; Android implementation/test already present. Merge iOS after CI and complete cross-client UI acceptance. |
+| 7 | P0-11 | iOS and Web integration verification | Build gates verified; acceptance pending | Web run 46660065873 and iOS run 46691570760 passed configured build gates. Complete authenticated API integration, browser acceptance with credentials and physical-device checks. |
+| 8 | P0-22 | Port hardening fixes to iOS | Build gate verified; acceptance pending | iOS run 46691570760 passed Xcode build. Physical-device recording/recovery/security and parity validation remain. |
+| 9 | P0-01 | Android live transcription V1 | Device acceptance pending | Test supported Android versions and at least two device classes through live chunks and final transcript. |
+| 10 | P0-12 | Crash reporting and recording recovery | Device acceptance pending | Force-stop/process-kill during recording; verify recovery marker, orphan handling and media-file integrity on physical devices. |
+| 11 | P0-04 | Offline recording and upload recovery | Device acceptance pending | Validate process death, network interruption, imported content URI persistence, retry exhaustion and cancellation on emulator/physical devices. |
+| 12 | P1-03 | Offline recording and reliable upload/sync | Device acceptance pending | Validate airplane-mode recording, reconnect, retry/backoff, duplicate prevention and one-server-meeting-per-client-event on devices. |
+| 13 | P0-07 | PC/GPU agent online-offline status | Runtime acceptance pending | Verify service-role heartbeat writes, freshness/stale transitions and Android/Web/iOS status banners against the running local worker. |
+| 14 | P0-09 | Structured error reporting | Implementation in review | Web PR #4 merged. Android PR #3 and iOS PR #3 open; CI running/queued. Verify retryability, stable code and request-ID behavior across clients after merge. |
+| 15 | P0-15 | Feature flags and release configuration | Implementation pending | Wire the typed `/api/v1/features` endpoint into Android/Web/iOS, gate optional features safely, and test fail-closed defaults per environment. |
+
+## Relevant pull requests
+
+- [Web #3 — speaker-unavailable notice](https://github.com/SaurabhT2/meeting-intelligence-web/pull/3) — merged
+- [Web #4 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-web/pull/4) — merged
+- [iOS #2 — speaker-unavailable notice](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/2) — open
+- [Android #3 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-android/pull/3) — open
+- [iOS #3 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/3) — open
+- [Web #5 — upload-transfer consent](https://github.com/SaurabhT2/meeting-intelligence-web/pull/5) — open
+- [iOS #4 — upload-transfer consent](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/4) — open
+
+## Deployment and safety
+
+- No Vercel deployment or preview deployment was triggered.
+- No hosted application release is claimed.
+- P0-03 soak is local-only by design; do not redirect it to hosted Supabase.
+- No external webhook receiver or email/task/CRM destination was sent data during this work.
