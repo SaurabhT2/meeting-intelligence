@@ -10,7 +10,11 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 | Phase 3 | 19 | 6 | 8 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 19 | 6 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
-| Phase 6 | 10 | 9 | 1 | 0 | 0 | 0 | 0 |
+| Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
+
+## Consolidated handover integration status
+
+The consolidated Android, API and Web changes are present on their dedicated feature branches, but are not yet merged into their base branches or `main`. The central feature inventory has been updated for the Phase 4 and Phase 6 rows touched by the handover. See [tracker definitions and source lineage](README.md) for branch relationships and validation gaps.
 
 ## Features requiring follow-through
 
