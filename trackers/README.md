@@ -10,8 +10,8 @@
 ## Current row-level counts — refreshed 1 Dec 2026
 
 Feature inventory: **173 unique feature IDs** across Phases 0–6. The phase-wise table is derived from the row-level CSV and all 173 rows have exactly one valid implementation status.
-- Implemented: 89
-- Partial: 68
+- Implemented: 90
+- Partial: 67
 - Pending: 13
 - Deferred: 2
 - Unverified: 0
@@ -112,15 +112,15 @@ CI evidence checked in this audit: Android 46643246788 and 46644202951; API 4664
 
 ## Partial-feature delivery stage tracker
 
-The stage-level breakdown for every feature currently marked `Partial` is maintained in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) (68 feature rows). It tracks development, merge-to-main, automated testing, deployment, acceptance, and the next action/evidence separately. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
+The stage-level breakdown for every feature currently marked `Partial` is maintained in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) (67 feature rows). It tracks development, merge-to-main, automated testing, deployment, acceptance, and the next action/evidence separately. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
 
 
 ### Phase 0 delivery-stage audit
 
-The 19 Phase 0 features currently marked `Partial` have now been individually classified in `partial-feature-delivery-status.csv` across development, merge, automated testing, deployment and acceptance. This is a stage-level evidence audit, not a blanket release sign-off. In particular, no application production deployment is claimed; hosted schema migrations are called out separately, and device/GPU/live-workflow acceptance remains open where not executed. P0-08, P0-13 and P0-14 remain evidence gaps requiring deeper implementation/documentation inspection. P0-17 has been closed after the cross-repository documentation/config audit. iOS post-merge CI run 46691570760 passed its build job; physical-device acceptance remains open.
+The 18 Phase 0 features currently marked `Partial` have now been individually classified in `partial-feature-delivery-status.csv` across development, merge, automated testing, deployment and acceptance. This is a stage-level evidence audit, not a blanket release sign-off. In particular, no application production deployment is claimed; hosted schema migrations are called out separately, and device/GPU/live-workflow acceptance remains open where not executed. P0-08 and P0-14 remain evidence gaps requiring deeper implementation/documentation inspection. P0-13 has been closed after reconciling per-client data flows, worker/inference boundaries and retention behavior with current code; P0-17 has been closed after the cross-repository documentation/config audit. iOS post-merge CI run 46691570760 passed its build job; physical-device acceptance remains open.
 
 
-The Phase 0 deep audit found that P0-08 has lifecycle-state polling on all three clients but no shared processing-progress metric; P0-14 has Android/Web upload-consent coverage, Android/Web notes-endpoint disclosure merged, and combined iOS PR #4 remains pending CI. P0-17's cross-repository audit found and corrected the iOS/Android API-host wording, the Web `.env.example` preview API URL, and stale API contract retention/M2 branch statements. The API data-flow map and API contract docs now match the hosted final-transcript marker schema and worker gate. API main CI 46701943567 passed quality/tests and worker-artifact packaging; Web main CI 46701586428 passed lint/typecheck/build/Playwright. The iOS post-merge main CI run 46691570760 passed its build job; physical-device acceptance remains open. See `partial-feature-delivery-status.csv` for per-feature stage evidence.
+The Phase 0 deep audit found that P0-08 has lifecycle-state polling on all three clients but no shared processing-progress metric; P0-14 has Android/Web upload-consent coverage, Android/Web notes-endpoint disclosure merged, and combined iOS PR #4 remains pending CI. P0-17's cross-repository audit found and corrected the iOS/Android API-host wording, the Web `.env.example` preview API URL, and stale API contract retention/M2 branch statements. The API data-flow map and API contract docs now match the hosted final-transcript marker schema and worker gate. P0-13 and P0-17 are both marked Implemented. API main CI 46701943567 passed quality/tests and worker-artifact packaging; Web main CI 46701586428 passed lint/typecheck/build/Playwright. The iOS post-merge main CI run 46691570760 passed its build job; physical-device acceptance remains open. See `partial-feature-delivery-status.csv` for per-feature stage evidence.
 
 
 ### Phase 1 delivery-stage audit
