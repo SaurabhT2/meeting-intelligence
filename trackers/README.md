@@ -111,3 +111,8 @@ CI evidence checked in this audit: Android 46643246788 and 46644202951; API 4664
 ## Partial-feature delivery stage tracker
 
 The stage-level breakdown for every feature currently marked `Partial` is maintained in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) (69 feature rows). It tracks development, merge-to-main, automated testing, deployment, acceptance, and the next action/evidence separately. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
+
+
+### Phase 0 delivery-stage audit
+
+The 20 Phase 0 features currently marked `Partial` have now been individually classified in `partial-feature-delivery-status.csv` across development, merge, automated testing, deployment and acceptance. This is a stage-level evidence audit, not a blanket release sign-off. In particular, no application production deployment is claimed; hosted schema migrations are called out separately, and device/GPU/live-workflow acceptance remains open where not executed. P0-08, P0-13, P0-14 and P0-17 remain evidence gaps requiring deeper implementation/documentation inspection before their development stages can be marked complete. iOS post-merge CI run 46679339850 was last known queued on attempt 2 and must be rechecked before closure.
