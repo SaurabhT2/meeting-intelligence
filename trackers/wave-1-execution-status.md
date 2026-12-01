@@ -6,7 +6,7 @@
 
 ## Execution summary
 
-- Web speaker-unavailable notice: merged to Web main after Web lint, typecheck, build and Playwright CI passed.
+- Speaker-unavailable notice (P1-32): Android and Web implementations are on main; combined iOS PR #4 passed Xcode build CI and merged. The feature is now implemented on all three clients.
 - Structured API error handling: Web change merged after Web CI passed; Android and iOS implementation PRs are open and their CI is running/queued.
 - Upload-transfer disclosure (additional P0-14 work outside the 15-item Wave 1 list): Web PR #5 merged after lint/typecheck/build/Playwright passed; Android PR #4 merged after unit/lint/build passed; iOS combined PR #4 includes upload confirmation, notes-endpoint disclosure and speaker notice and remains open with CI queued.
 - Documentation consistency (P0-17): closed after correcting Android README/Gradle API URL wording, Web .env.example's stale feature-branch preview URL, and API contract docs' stale retention/M2 branch statements; iOS README/xcconfig and native-build references were reconciled.
@@ -22,7 +22,7 @@
 | 3 | P0-17 | Documentation matches code | Closed | Reconciled API contracts/retention docs, Android README and Gradle API URL, iOS README/xcconfig, Web .env.example and main CI artifact packaging. Corrected stale preview URL/branch/retention claims; API and Web CI passed. Runtime endpoint health/release approval remains separately tracked under P0-06. |
 | 4 | P0-13 | Document processing data flows | In progress | Data-flow map refreshed on 1 Dec with current CI evidence. Finish source-to-storage-to-worker trace for every client/mode and reconcile deployed runtime configuration. |
 | 5 | P0-21 | Parity scorecard baseline | Owner decision required | Approve dimensions, weights and measurement rubric before recording a baseline. |
-| 6 | P1-32 | Speakers unavailable message | Android/Web implemented; iOS in review | Web notice merged to main; iOS PR #2 was closed as superseded and the notice is now included in combined iOS PR #4; Android implementation/test already present. Merge iOS after CI and complete cross-client UI acceptance. |
+| 6 | P1-32 | Speakers unavailable message | Closed — implemented on Android, Web and iOS | Android notice/unit test on main; Web PR #3 passed lint/typecheck/build/Playwright; combined iOS PR #4 passed Xcode build CI and merged. Physical-device/browser visual acceptance remains a release check, not an implementation blocker. |
 | 7 | P0-11 | iOS and Web integration verification | Build gates verified; acceptance pending | Web run 46660065873 and iOS run 46691570760 passed configured build gates. Complete authenticated API integration, browser acceptance with credentials and physical-device checks. |
 | 8 | P0-22 | Port hardening fixes to iOS | Build gate verified; acceptance pending | iOS run 46691570760 passed Xcode build. Physical-device recording/recovery/security and parity validation remain. |
 | 9 | P0-01 | Android live transcription V1 | Device acceptance pending | Test supported Android versions and at least two device classes through live chunks and final transcript. |
@@ -30,7 +30,7 @@
 | 11 | P0-04 | Offline recording and upload recovery | Build passed; emulator acceptance queued; device acceptance pending | Wave 1 self-hosted emulator run 46699497918 has passed its hosted build job and is queued for the owner-controlled runner; validate process death, network interruption, imported content URI persistence, retry exhaustion and cancellation. Physical-device acceptance remains separate. |
 | 12 | P1-03 | Offline recording and reliable upload/sync | Emulator acceptance running; device acceptance pending | Wave 1 self-hosted emulator run 46699497918 is in progress; validate airplane-mode recording, reconnect, retry/backoff, duplicate prevention and one-server-meeting-per-client-event. Physical-device acceptance remains separate. |
 | 13 | P0-07 | PC/GPU agent online-offline status | Worker artifact ready; runtime acceptance pending | API main CI 46701943567 packaged artifact meeting-workspace-local-agent (artifact ID 15516047033). Download it, run Start-MeetingWorkspace.ps1 on the owner-controlled Windows/WSL2 workstation, then verify service-role heartbeat writes, freshness/stale transitions and Android/Web/iOS status banners. |
-| 14 | P0-09 | Structured error reporting | Web/Android merged; iOS in review | Web PR #4 and Android PR #3 merged after configured CI passed. iOS structured-error parsing is included in combined PR #4; verify retryability, stable code and request-ID behavior across clients after merge. |
+| 14 | P0-09 | Structured error reporting | Closed — structured parsing implemented on Android, Web and iOS | API error contract tests passed; Web PR #4 passed full Web CI; Android PR #3 passed unit/lint/build; combined iOS PR #4 passed Xcode build. Cross-client failure-path recovery and support-flow acceptance remain separate operational checks. |
 | 15 | P0-15 | Feature flags and release configuration | Implementation pending | Wire the typed `/api/v1/features` endpoint into Android/Web/iOS, gate optional features safely, and test fail-closed defaults per environment. |
 
 ## Relevant pull requests
