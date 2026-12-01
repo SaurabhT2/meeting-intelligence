@@ -22,25 +22,24 @@ Feature inventory: 173 rows.
 
 ## Consolidated handover integration status
 
-The 1 December consolidated handover is present on feature branches in the new repositories, but has **not been merged into their base branches or main**. No pull requests were found for these branches at the time of this update.
+The three code changes in the 1 December consolidated handover have been merged into the corresponding Phase 6 development branches in the new repositories. **None has been merged into `main`.** The uploaded bundle contains no iOS patch.
 
-| Repository | Consolidated branch | Base branch | Current relationship |
+| Repository | Consolidated branch | Integration target | Result |
 | --- | --- | --- | --- |
-| Android | `feature/phase1-6-consolidated` | `feature/phase6-contextual-location-intelligence` | 7 commits ahead, 0 behind |
-| API | `feature/phase4-6-consolidated` | `feature/phase6-location-intelligence` | 8 commits ahead, 0 behind |
-| Web | `feature/phase6-consolidated` | `feature/phase6-location-intelligence` | 2 commits ahead, 0 behind |
-| API tracker patch | `docs/tracker-phase4-status` | `feature/phase0-foundation-closure` | Diverged: 2 ahead, 2 behind |
+| Android | `feature/phase1-6-consolidated` | `feature/phase6-contextual-location-intelligence` | Merged by PR #1; merge commit `ff7f31c`. Hosted unit tests, lint, debug APK assembly and 16 KB native-library alignment passed. Post-merge build is running; self-hosted emulator acceptance remains queued/not verified. |
+| API | `feature/phase4-6-consolidated` | `feature/phase6-location-intelligence` | Merged by PR #1; merge commit `44979b0`. Ruff, format, pytest and local Supabase Phase 6 location/venue/event acceptance passed on PR and post-merge CI. Browser acceptance was skipped because `PHASE5_CROSS_REPO_TOKEN` was unavailable. |
+| Web | `feature/phase6-consolidated` | `feature/phase6-location-intelligence` | Merged by PR #1; merge commit `19e0850`. ESLint, TypeScript, production build and Playwright browser acceptance passed on validation run `46643582372`; post-merge CI was still running at the last check. Temporary validation-only PR #2 was closed without merging. |
+| API tracker patch | `docs/tracker-phase4-status` | `feature/phase0-foundation-closure` | Not merged. The branch is 2 commits ahead and 2 behind; keep the central tracker in this repository authoritative rather than merging the divergent API source copy. |
 
-The uploaded bundle contains no iOS patch. The API Phase 0 and Phase 6 histories must remain separate until the CI workflow, seed data and five renamed/modified Phase 5 migrations are reconciled. Do not merge the API histories or promote the consolidated branches to main yet.
+### Remaining validation and integration constraints
 
-### Consolidated handover validation gaps
+- Android's hosted build gates passed on PR #1. Emulator acceptance uses the self-hosted Windows runner and has not yet completed; real-device acceptance remains outstanding.
+- API's Phase 4 local harness reported 37 SQL checks and 33 API end-to-end checks passing in the supplied handover. This used a shimmed local stack; hosted Supabase/PostgREST migration validation remains outstanding. The API CI browser job was skipped, not passed.
+- Web PR validation passed ESLint, TypeScript, production build and Playwright. Verify the post-merge push workflow completes successfully.
+- No real-meeting cross-platform end-to-end acceptance has been evidenced.
+- The API Phase 0 and Phase 6 histories remain separate. The handover records conflicts in CI configuration, `supabase/seed.sql` and five Phase 5 migrations. Do not merge those histories or promote any of these branches to `main` until separately reconciled and approved.
 
-- Android: static checks only; no Gradle compile, unit tests, lint or assemble. Run `./gradlew testDebugUnitTest lintDebug assembleDebug`.
-- API: Ruff clean and 408 pytest tests pass; rerun Phase 4 and Phase 6 SQL/migration acceptance on the combined tree and apply both migrations to staging.
-- Web: TypeScript and ESLint clean; production build and Playwright were not run.
-- Cross-platform: physical-device and integrated end-to-end acceptance remain pending.
-
-Phase 4 rows P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24 remain Partial. Phase 6 rows P6-03, P6-04 and P6-08 remain Partial until the combined implementation and acceptance gaps above are closed. The canonical inventory records the evidence and remaining work.
+Feature statuses remain evidence-based: merging code does not automatically change Partial to Implemented. In particular, Phase 4 rows P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24, and Phase 6 rows P6-03, P6-04 and P6-08 remain Partial until their remaining acceptance and hosted validation work is closed.
 
 ## Known aggregate discrepancy
 
