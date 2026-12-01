@@ -27,7 +27,7 @@
 | 8 | P0-22 | Port hardening fixes to iOS | Build gate verified; acceptance pending | iOS run 46691570760 passed Xcode build. Physical-device recording/recovery/security and parity validation remain. |
 | 9 | P0-01 | Android live transcription V1 | Device acceptance pending | Test supported Android versions and at least two device classes through live chunks and final transcript. |
 | 10 | P0-12 | Crash reporting and recording recovery | Device acceptance pending | Force-stop/process-kill during recording; verify recovery marker, orphan handling and media-file integrity on physical devices. |
-| 11 | P0-04 | Offline recording and upload recovery | Emulator acceptance running; device acceptance pending | Wave 1 self-hosted emulator run 46699497918 is in progress; validate process death, network interruption, imported content URI persistence, retry exhaustion and cancellation. Physical-device acceptance remains separate. |
+| 11 | P0-04 | Offline recording and upload recovery | Build passed; emulator acceptance queued; device acceptance pending | Wave 1 self-hosted emulator run 46699497918 has passed its hosted build job and is queued for the owner-controlled runner; validate process death, network interruption, imported content URI persistence, retry exhaustion and cancellation. Physical-device acceptance remains separate. |
 | 12 | P1-03 | Offline recording and reliable upload/sync | Emulator acceptance running; device acceptance pending | Wave 1 self-hosted emulator run 46699497918 is in progress; validate airplane-mode recording, reconnect, retry/backoff, duplicate prevention and one-server-meeting-per-client-event. Physical-device acceptance remains separate. |
 | 13 | P0-07 | PC/GPU agent online-offline status | Runtime acceptance pending | Verify service-role heartbeat writes, freshness/stale transitions and Android/Web/iOS status banners against the running local worker. |
 | 14 | P0-09 | Structured error reporting | Web/Android merged; iOS in review | Web PR #4 and Android PR #3 merged after configured CI passed. iOS PR #3 remains open with CI queued; verify retryability, stable code and request-ID behavior across clients after merge. |
@@ -52,7 +52,7 @@
 - [Web upload-consent PR CI 46698617801](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46698617801) — lint, typecheck, build and Playwright passed; PR #5 merged.
 - [Android PR #3 CI 46698469646](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46698469646) — build/unit tests/lint passed; emulator acceptance skipped for this PR.
 - [Android main CI 46699401918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699401918) — in progress after Android PR #3 merge.
-- [Android Wave 1 emulator run 46699497918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699497918) — in progress on owner-controlled Samvad runner.
+- [Android Wave 1 emulator run 46699497918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699497918) — hosted build passed; emulator job queued on owner-controlled Samvad runner.
 - iOS PR #3 and combined PR #4 checks remain queued; no iOS pass is claimed for the new Wave 1 changes.
 - [Web notes-disclosure PR CI 46700332737](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46700332737) and [Android notes-disclosure PR CI 46700325799](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46700325799) are in progress.
 
