@@ -4,7 +4,7 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 | Phase | Total | Implemented | Partial | Pending | Deferred | Unverified | Not implemented |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Phase 0 | 22 | 2 | 20 | 0 | 0 | 0 | 0 |
+| Phase 0 | 22 | 3 | 19 | 0 | 0 | 0 | 0 |
 | Phase 1 | 35 | 24 | 9 | 2 | 0 | 0 | 0 |
 | Phase 2 | 39 | 17 | 14 | 8 | 0 | 0 | 0 |
 | Phase 3 | 19 | 6 | 8 | 3 | 2 | 0 | 0 |
@@ -23,7 +23,7 @@ Total feature rows: **173**. The tables below include every feature, not only th
 
 ### Phase 0 — 22 features
 
-<text>Implemented: 2 · Partial: 20</text>
+<text>Implemented: 3 · Partial: 19</text>
 
 | Feature ID | Feature | Status |
 |---|---|---|
@@ -43,7 +43,7 @@ Total feature rows: **173**. The tables below include every feature, not only th
 | P0-14 | Privacy copy matches processing | **Partial** |
 | P0-15 | Feature flags and release configuration | **Partial** |
 | P0-16 | Record Phase 0 decisions | **Implemented** |
-| P0-17 | Documentation matches code | **Partial** |
+| P0-17 | Documentation matches code | **Implemented** |
 | P0-18 | Scheduler v2 and VRAM measurement | **Partial** |
 | P0-19 | Server-side live-chunk retention | **Partial** |
 | P0-20 | Golden-meeting evaluation set | **Partial** |
@@ -284,7 +284,7 @@ See [tracker definitions and source lineage](README.md) for PRs, merge commits, 
 - **P0-13 — Document processing data flows:** Partial
 - **P0-14 — Privacy copy matches processing:** Partial
 - **P0-15 — Feature flags and release configuration:** Partial
-- **P0-17 — Documentation matches code:** Partial
+- **P0-17 — Documentation matches code:** Implemented after correcting Android README API-host wording, Web .env.example preview API URL, and API contract retention/M2 branch statements; cross-repository config, migration and native-build evidence was reconciled.
 - **P0-18 — Scheduler v2 and VRAM measurement:** Partial
 - **P0-19 — Server-side live-chunk retention:** Partial
 - **P0-20 — Golden-meeting evaluation set:** Partial
@@ -414,7 +414,7 @@ iOS post-merge CI run 46691570760 completed successfully with its build job pass
 
 ## Delivery-stage audit update — 1 Dec 2026
 
-All **26 Partial features in Phases 3–6** now have individual development, merge, automated-test, deployment, acceptance and next-action assessments in the canonical `partial-feature-delivery-status.csv`. Test-execution evidence was refreshed in `master-feature-inventory.csv`. The 173 feature statuses and phase totals remain unchanged; no Partial feature was promoted based solely on merged code or CI.
+All **26 Partial features in Phases 3–6** now have individual development, merge, automated-test, deployment, acceptance and next-action assessments in the canonical `partial-feature-delivery-status.csv`. Test-execution evidence was refreshed in `master-feature-inventory.csv`. P0-17 was promoted from Partial to Implemented only after a cross-repository documentation/config audit and successful relevant build/test evidence. The canonical inventory now has 89 Implemented and 68 Partial features; the total remains 173.
 
 | Phase | Partial features audited | Main findings |
 |---|---:|---|
