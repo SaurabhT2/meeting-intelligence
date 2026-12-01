@@ -15,7 +15,7 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 ## Feature-level status by phase — canonical 173-feature inventory
 
-This is the feature-level view requested for the tracker. Each row below is sourced directly from `master-feature-inventory.csv`; statuses are not inferred from phase totals. Use the acceptance / remaining-work, repository / layer, test-reference and test-execution columns in the CSV for detailed evidence.
+This is the feature-level view requested for the tracker. Each row below is sourced directly from `master-feature-inventory.csv`; the **Dependency / blocked on** field states the concrete prerequisite for every Partial, Pending, Deferred or Not implemented item.
 
 **Legend:** Implemented · Partial · Pending · Deferred · Unverified · Not implemented
 
@@ -25,223 +25,223 @@ Total feature rows: **173**. The tables below include every feature, not only th
 
 <text>Implemented: 5 · Partial: 17</text>
 
-| Feature ID | Feature | Status |
-|---|---|---|
-| P0-01 | Android live transcription V1 | **Partial** |
-| P0-02 | Live-chunk backend E2E | **Partial** |
-| P0-03 | Migrations, RLS and storage policies | **Partial** |
-| P0-04 | Offline recording and upload recovery | **Partial** |
-| P0-05 | GPU worker processing and recovery | **Partial** |
-| P0-06 | Production API configuration | **Partial** |
-| P0-07 | PC/GPU agent online-offline status | **Partial** |
-| P0-08 | Processing progress and job visibility | **Partial** |
-| P0-09 | Structured error reporting | **Implemented** |
-| P0-10 | Android CI, lint, unit tests, APK and alignment | **Implemented** |
-| P0-11 | iOS and Web integration verification | **Partial** |
-| P0-12 | Crash reporting and recording recovery | **Partial** |
-| P0-13 | Document processing data flows | **Implemented** |
-| P0-14 | Privacy copy matches processing | **Partial** |
-| P0-15 | Feature flags and release configuration | **Partial** |
-| P0-16 | Record Phase 0 decisions | **Implemented** |
-| P0-17 | Documentation matches code | **Implemented** |
-| P0-18 | Scheduler v2 and VRAM measurement | **Partial** |
-| P0-19 | Server-side live-chunk retention | **Partial** |
-| P0-20 | Golden-meeting evaluation set | **Partial** |
-| P0-21 | Parity scorecard baseline | **Partial** |
-| P0-22 | Port hardening fixes to iOS | **Partial** |
+| Feature ID | Feature | Status | Dependency / blocked on |
+|---|---|---|---|
+| P0-01 | Android live transcription V1 | **Partial** | Awaiting: Multi-device and supported-Android-version acceptance; final release gates |
+| P0-02 | Live-chunk backend E2E | **Partial** | Awaiting: Run scripts/accept_live_chunk_pipeline.py with consent-cleared speech audio, an authenticated test user and the local GPU worker; verify session closure, detected language, every chunk terminal/succeeded with non-empty text, then verify Android live/final transcript. Chunk-window logic and index-contiguity checks are covered by committed tests; the E2E script now rejects HTTP 409 duplicate uploads/rows rather than counting them as successful, with explicit status-contract tests |
+| P0-03 | Migrations, RLS and storage policies | **Partial** | Awaiting: Clean Supabase migration reset and Phase 0 security acceptance now pass in main-branch CI. The signed-upload contract verifies the private bucket, two-hour expiry claim, path binding and fresh upload. The actual HTTP rejection after the two-hour expiry window still requires the dedicated soak test (`scripts/accept_signed_upload_expiry_soak.py`) |
+| P0-04 | Offline recording and upload recovery | **Partial** | Awaiting: Validate physical-device process-death/network interruption, imported content-URI persistence, retry exhaustion and cancellation behavior |
+| P0-05 | GPU worker processing and recovery | **Partial** | Awaiting: Validate long-running large-v3 inference, VRAM headroom and interactive concurrency on the target workstation |
+| P0-06 | Production API configuration | **Partial** | Awaiting: Production API configuration and release-client verification |
+| P0-07 | PC/GPU agent online-offline status | **Partial** | Awaiting: API heartbeat persistence and Android/Web/iOS status banners are implemented; verify migration application, live PostgREST heartbeat freshness and cross-client/device acceptance |
+| P0-08 | Processing progress and job visibility | **Partial** | Awaiting: Consistent progress visibility on all clients |
+| P0-09 | Structured error reporting | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P0-10 | Android CI, lint, unit tests, APK and alignment | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P0-11 | iOS and Web integration verification | **Partial** | Awaiting: Successful Web and iOS main-branch builds are verified; complete authenticated API integration and physical-device/browser acceptance |
+| P0-12 | Crash reporting and recording recovery | **Partial** | Awaiting: Validate force-stop/process-crash behavior and interrupted MediaRecorder file readability on physical devices; retain local-only diagnostics |
+| P0-13 | Document processing data flows | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P0-14 | Privacy copy matches processing | **Partial** | Awaiting: Verify live-chunk and retention disclosures across clients |
+| P0-15 | Feature flags and release configuration | **Partial** | Awaiting: Web PR #7 merged. Typed Android/iOS feature flag fetch and fail-closed gates remain in PRs #5; API server defaults now fail closed in PR #6. Await all remaining CI/merges, then validate all five switches and runtime fail-closed behavior across clients. No Vercel deployment |
+| P0-16 | Record Phase 0 decisions | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P0-17 | Documentation matches code | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P0-18 | Scheduler v2 and VRAM measurement | **Partial** | Awaiting: GPU semaphore, strict priority and measured VRAM contention controls |
+| P0-19 | Server-side live-chunk retention | **Partial** | Awaiting: The final-transcript marker migration is applied to hosted Whisper and its owner-validated FK/timestamp plus service-role-only idempotent marker RPC are catalog-verified. Retention requires a closed session, a non-null marker older than 24 hours and all chunks terminal; missing markers fail closed. Wire the marker RPC into final-transcript completion and keep cleanup disabled until the full retention gate passes |
+| P0-20 | Golden-meeting evaluation set | **Partial** | Awaiting: Ten synthetic text-only fixtures exist; add consent-cleared/synthetic audio and approve languages plus human-review annotations before ASR-quality gates |
+| P0-21 | Parity scorecard baseline | **Partial** | Awaiting: Proposed nine-capability scorecard exists; approve weights and establish a measured baseline |
+| P0-22 | Port hardening fixes to iOS | **Partial** | Awaiting: iOS hardening fixes are merged and successful post-merge Xcode build is verified; complete physical-device recovery/security and cross-platform parity acceptance |
 
 ### Phase 1 — 35 features
 
 <text>Implemented: 25 · Partial: 8 · Pending: 2</text>
 
-| Feature ID | Feature | Status |
-|---|---|---|
-| P1-01 | Native recording, pause/resume/background capture | **Implemented** |
-| P1-02 | Import existing audio | **Implemented** |
-| P1-03 | Offline recording and reliable upload/sync | **Partial** |
-| P1-04 | Live transcription beta | **Implemented** |
-| P1-05 | Whisper and on-device transcription | **Implemented** |
-| P1-06 | Shared GPU transcription | **Implemented** |
-| P1-07 | Multilingual transcription and language detection | **Partial** |
-| P1-08 | Speaker diarisation | **Partial** |
-| P1-09 | Executive Summary | **Implemented** |
-| P1-10 | Key discussion points | **Implemented** |
-| P1-11 | Decisions | **Implemented** |
-| P1-12 | Action items | **Implemented** |
-| P1-13 | Open questions | **Implemented** |
-| P1-14 | Risks and blockers | **Implemented** |
-| P1-15 | Next steps | **Implemented** |
-| P1-16 | Timestamp-linked notes | **Partial** |
-| P1-17 | Full audio playback | **Partial** |
-| P1-18 | Timestamp-to-audio seeking | **Implemented** |
-| P1-19 | Highlight active transcript segment | **Implemented** |
-| P1-20 | Search within current transcript | **Implemented** |
-| P1-21 | Rename and delete meeting | **Partial** |
-| P1-22 | Basic sharing of notes | **Implemented** |
-| P1-23 | Export transcript and notes | **Implemented** |
-| P1-24 | Markdown, PDF and JSON export | **Implemented** |
-| P1-25 | Local-only processing | **Implemented** |
-| P1-26 | Optional Shared GPU processing | **Implemented** |
-| P1-27 | Optional cloud processing with consent | **Partial** |
-| P1-28 | Authentication, isolation, encryption and RLS | **Partial** |
-| P1-29 | Retention and live-chunk cleanup | **Pending** |
-| P1-30 | Recording integrity and idempotent sync | **Implemented** |
-| P1-31 | Generalised notes contract | **Implemented** |
-| P1-32 | Speakers unavailable message | **Implemented** |
-| P1-33 | Language-picker limitation | **Implemented** |
-| P1-34 | Client job cancellation | **Implemented** |
-| P1-35 | Split MainActivity into per-screen files | **Pending** |
+| Feature ID | Feature | Status | Dependency / blocked on |
+|---|---|---|---|
+| P1-01 | Native recording, pause/resume/background capture | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-02 | Import existing audio | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-03 | Offline recording and reliable upload/sync | **Partial** | Awaiting: Offline audio recovery and interruption tests |
+| P1-04 | Live transcription beta | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-05 | Whisper and on-device transcription | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-06 | Shared GPU transcription | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-07 | Multilingual transcription and language detection | **Partial** | Awaiting: Hindi, Marathi, Hinglish and English benchmark |
+| P1-08 | Speaker diarisation | **Partial** | Awaiting: Accuracy evaluation |
+| P1-09 | Executive Summary | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-10 | Key discussion points | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-11 | Decisions | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-12 | Action items | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-13 | Open questions | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-14 | Risks and blockers | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-15 | Next steps | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-16 | Timestamp-linked notes | **Partial** | Awaiting: Source-audio validation across devices |
+| P1-17 | Full audio playback | **Partial** | Awaiting: Remote playback for recordings from other devices |
+| P1-18 | Timestamp-to-audio seeking | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-19 | Highlight active transcript segment | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-20 | Search within current transcript | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-21 | Rename and delete meeting | **Partial** | Awaiting: Storage audio-object deletion and cascade verification |
+| P1-22 | Basic sharing of notes | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-23 | Export transcript and notes | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-24 | Markdown, PDF and JSON export | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-25 | Local-only processing | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-26 | Optional Shared GPU processing | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-27 | Optional cloud processing with consent | **Partial** | Awaiting: Separate cloud-model routing and consent decision |
+| P1-28 | Authentication, isolation, encryption and RLS | **Partial** | Awaiting: Adversarial security and encryption verification |
+| P1-29 | Retention and live-chunk cleanup | **Pending** | Awaiting: Server-side cleanup and retention acceptance |
+| P1-30 | Recording integrity and idempotent sync | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-31 | Generalised notes contract | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-32 | Speakers unavailable message | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-33 | Language-picker limitation | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-34 | Client job cancellation | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P1-35 | Split MainActivity into per-screen files | **Pending** | Awaiting: Refactoring and regression checks |
 
 ### Phase 2 — 39 features
 
 <text>Implemented: 17 · Partial: 14 · Pending: 8</text>
 
-| Feature ID | Feature | Status |
-|---|---|---|
-| P2-01 | Global meeting search | **Implemented** |
-| P2-02 | Topic, participant, customer and project search | **Partial** |
-| P2-03 | Date, speaker and meeting filters | **Partial** |
-| P2-04 | Playback speed and skip silence | **Implemented** |
-| P2-05 | Speaker navigation and waveform | **Implemented** |
-| P2-06 | Trim recording and audio highlights | **Partial** |
-| P2-07 | Folders, tags and categories | **Implemented** |
-| P2-08 | Audio export and shareable clips | **Partial** |
-| P2-09 | Editable transcript | **Implemented** |
-| P2-10 | Rename and correct speaker labels | **Partial** |
-| P2-11 | Custom vocabulary and jargon | **Implemented** |
-| P2-12 | Language-specific model selection | **Implemented** |
-| P2-13 | Alternative ASR adapters | **Partial** |
-| P2-14 | Transcript translation | **Pending** |
-| P2-15 | Word-level timestamps and confidence | **Partial** |
-| P2-16 | Noise reduction and audio-quality checks | **Pending** |
-| P2-17 | Bookmarks and timestamped highlights | **Partial** |
-| P2-18 | Human text notes during recording | **Partial** |
-| P2-19 | Built-in summary templates | **Implemented** |
-| P2-20 | Multiple summaries per recording | **Implemented** |
-| P2-21 | User-created templates | **Partial** |
-| P2-22 | Template auto-detection with override | **Pending** |
-| P2-23 | 1:1, sales, interview and project templates | **Implemented** |
-| P2-24 | Stand-up, lecture, SOAP, customer and leadership templates | **Implemented** |
-| P2-25 | Human notes combined with AI notes | **Implemented** |
-| P2-26 | Automatic transcription-to-summary pipeline | **Implemented** |
-| P2-27 | Completion and failure notifications | **Partial** |
-| P2-28 | Follow-up email and message drafts | **Implemented** |
-| P2-29 | Tone and language selection | **Partial** |
-| P2-30 | Share-sheet handoff | **Implemented** |
-| P2-31 | Privacy centre and data-flow view | **Pending** |
-| P2-32 | Consent kit and participant notification | **Partial** |
-| P2-33 | Independent audio/transcript/embedding retention | **Pending** |
-| P2-34 | Export-all and delete-all | **Pending** |
-| P2-35 | Explicit local-only mode UX | **Partial** |
-| P2-36 | Search indexing foundation | **Implemented** |
-| P2-37 | My Actions with reminders | **Implemented** |
-| P2-38 | Default-on shared-GPU diarization | **Pending** |
-| P2-39 | Photos attached to recording | **Pending** |
+| Feature ID | Feature | Status | Dependency / blocked on |
+|---|---|---|---|
+| P2-01 | Global meeting search | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-02 | Topic, participant, customer and project search | **Partial** | Awaiting: Android HistoryFilters now supports participant, customer, project, topic, tag and folder criteria and is unit-tested. Filter UI wiring and facet data from synced workspace records remain |
+| P2-03 | Date, speaker and meeting filters | **Partial** | Awaiting: Android HistoryFilters implements time-zone-aware date range, speaker and meeting criteria and is unit-tested. Recordings-list UI wiring and full Android/iOS parity remain |
+| P2-04 | Playback speed and skip silence | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-05 | Speaker navigation and waveform | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-06 | Trim recording and audio highlights | **Partial** | Awaiting: Android non-destructive trim is persisted in an audio sidecar JSON file; playback and seeking are constrained to the trim window. Named highlight-clip UI and server synchronization remain |
+| P2-07 | Folders, tags and categories | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-08 | Audio export and shareable clips | **Partial** | Awaiting: Android can export the trimmed range as a WAV clip through the system file picker without altering the original recording. Server-side clip storage and broader shareable-clip workflows remain |
+| P2-09 | Editable transcript | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-10 | Rename and correct speaker labels | **Partial** | Awaiting: Web/iOS parity |
+| P2-11 | Custom vocabulary and jargon | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-12 | Language-specific model selection | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-13 | Alternative ASR adapters | **Partial** | Awaiting: Additional ASR providers |
+| P2-14 | Transcript translation | **Pending** | Awaiting: Translation pipeline and UX |
+| P2-15 | Word-level timestamps and confidence | **Partial** | Awaiting: Word-level UI and confidence benchmarks |
+| P2-16 | Noise reduction and audio-quality checks | **Pending** | Awaiting: Audio enhancement and quality analysis |
+| P2-17 | Bookmarks and timestamped highlights | **Partial** | Awaiting: Web/iOS UI and acceptance |
+| P2-18 | Human text notes during recording | **Partial** | Awaiting: Active-recording capture validation |
+| P2-19 | Built-in summary templates | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-20 | Multiple summaries per recording | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-21 | User-created templates | **Partial** | Awaiting: Complete edit/delete UX |
+| P2-22 | Template auto-detection with override | **Pending** | Awaiting: Classifier and manual override |
+| P2-23 | 1:1, sales, interview and project templates | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-24 | Stand-up, lecture, SOAP, customer and leadership templates | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-25 | Human notes combined with AI notes | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-26 | Automatic transcription-to-summary pipeline | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-27 | Completion and failure notifications | **Partial** | Awaiting: Processing notification validation |
+| P2-28 | Follow-up email and message drafts | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-29 | Tone and language selection | **Partial** | Awaiting: Language selection and translation |
+| P2-30 | Share-sheet handoff | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-31 | Privacy centre and data-flow view | **Pending** | Awaiting: User-facing privacy centre |
+| P2-32 | Consent kit and participant notification | **Partial** | Awaiting: Participant consent kit and legal review |
+| P2-33 | Independent audio/transcript/embedding retention | **Pending** | Awaiting: Independent policies and cleanup |
+| P2-34 | Export-all and delete-all | **Pending** | Awaiting: Account-wide operations |
+| P2-35 | Explicit local-only mode UX | **Partial** | Awaiting: Complete privacy controls and verification |
+| P2-36 | Search indexing foundation | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-37 | My Actions with reminders | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P2-38 | Default-on shared-GPU diarization | **Pending** | Awaiting: Accuracy measurement before default activation |
+| P2-39 | Photos attached to recording | **Pending** | Awaiting: Photo attachment support |
 
 ### Phase 3 — 19 features
 
 <text>Implemented: 6 · Partial: 8 · Pending: 3 · Deferred: 2</text>
 
-| Feature ID | Feature | Status |
-|---|---|---|
-| P3-01 | Ask questions about one meeting | **Implemented** |
-| P3-02 | Ask across permitted meetings | **Partial** |
-| P3-03 | Evidence-linked answers | **Implemented** |
-| P3-04 | Click evidence to play source audio | **Implemented** |
-| P3-05 | Abstain without sufficient evidence | **Implemented** |
-| P3-06 | Save answers as notes/reports | **Implemented** |
-| P3-07 | Reports from selected meetings | **Partial** |
-| P3-08 | Semantic search | **Partial** |
-| P3-09 | Hybrid lexical/vector retrieval | **Implemented** |
-| P3-10 | Multilingual semantic retrieval | **Pending** |
-| P3-11 | Real-time meeting Q&A | **Deferred** |
-| P3-12 | Ask while recording | **Deferred** |
-| P3-13 | Detect unanswered questions | **Partial** |
-| P3-14 | Contradiction detection | **Partial** |
-| P3-15 | Retrieval permissions and isolation | **Partial** |
-| P3-16 | Evaluation harness | **Partial** |
-| P3-17 | Prompt versioning and output validation | **Partial** |
-| P3-18 | Interactive job priority | **Pending** |
-| P3-19 | Optional cloud model | **Pending** |
+| Feature ID | Feature | Status | Dependency / blocked on |
+|---|---|---|---|
+| P3-01 | Ask questions about one meeting | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P3-02 | Ask across permitted meetings | **Partial** | Awaiting: Full-library candidate coverage |
+| P3-03 | Evidence-linked answers | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P3-04 | Click evidence to play source audio | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P3-05 | Abstain without sufficient evidence | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P3-06 | Save answers as notes/reports | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P3-07 | Reports from selected meetings | **Partial** | Awaiting: Android Ask > Report supports up to 20 synced/transcribed meetings, Overview/Decisions/Actions/Risks, optional focus, durable local-inference jobs, evidence citations with source playback, and save/copy/Markdown share. iOS report UI, live GPU validation and Compose UI automation remain |
+| P3-08 | Semantic search | **Partial** | Awaiting: Local-worker E2E and full-library indexing |
+| P3-09 | Hybrid lexical/vector retrieval | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P3-10 | Multilingual semantic retrieval | **Pending** | Awaiting: Multilingual embedding validation |
+| P3-11 | Real-time meeting Q&A | **Deferred** | Deferred — Future capability. |
+| P3-12 | Ask while recording | **Deferred** | Deferred — Future capability. |
+| P3-13 | Detect unanswered questions | **Partial** | Awaiting: Android Ask > Analyze surfaces model-flagged unanswered questions with evidence for selected meetings; Ask responses also render returned unanswered questions. Real-meeting quality evaluation and live local-GPU validation remain |
+| P3-14 | Contradiction detection | **Partial** | Awaiting: Android Ask > Analyze and Ask responses display model-flagged possible contradictions with cited evidence. This is not ingestion-time detection; deterministic API decision-conflict detection is tracked separately under P4-11. Quality evaluation remains |
+| P3-15 | Retrieval permissions and isolation | **Partial** | Awaiting: Adversarial cross-user tests |
+| P3-16 | Evaluation harness | **Partial** | Awaiting: Golden-meeting evaluation harness |
+| P3-17 | Prompt versioning and output validation | **Partial** | Awaiting: Versioned regression framework |
+| P3-18 | Interactive job priority | **Pending** | Awaiting: Phase 0 scheduler priority work |
+| P3-19 | Optional cloud model | **Pending** | Awaiting: Explicit Phase 0 decision and consent model |
 
 ### Phase 4 — 26 features
 
 <text>Implemented: 19 · Partial: 6 · Not implemented: 1</text>
 
-| Feature ID | Feature | Status |
-|---|---|---|
-| P4-01 | Personal Executive Memory | **Implemented** |
-| P4-02 | People Memory | **Implemented** |
-| P4-03 | Customer and Account Memory | **Implemented** |
-| P4-04 | Project Memory | **Implemented** |
-| P4-05 | Relationship Graph | **Implemented** |
-| P4-06 | Interaction Timeline | **Implemented** |
-| P4-07 | Decision Ledger | **Implemented** |
-| P4-08 | Decision ownership and approval | **Implemented** |
-| P4-09 | Decision lifecycle | **Implemented** |
-| P4-10 | Decision revision/reversal history | **Implemented** |
-| P4-11 | Decision contradiction detection | **Partial** |
-| P4-12 | Commitment Ledger | **Implemented** |
-| P4-13 | Commitment owner, recipient and due date | **Implemented** |
-| P4-14 | Commitment status and carry-forward | **Implemented** |
-| P4-15 | Commitment closure verification | **Implemented** |
-| P4-16 | Pending decision dashboard | **Partial** |
-| P4-17 | Historical context retrieval | **Implemented** |
-| P4-18 | Daily and weekly briefings | **Implemented** |
-| P4-19 | Customer and account briefing | **Implemented** |
-| P4-20 | Meeting preparation assistant | **Implemented** |
-| P4-21 | Strategic priority tracking | **Partial** |
-| P4-22 | Promise-to-delivery tracking | **Partial** |
-| P4-23 | Cross-meeting risk detection | **Partial** |
-| P4-24 | Commitment escalation suggestions | **Partial** |
-| P4-25 | Memory correction, export and deletion | **Implemented** |
-| P4-26 | Persistent speaker voiceprints | **Not implemented** |
+| Feature ID | Feature | Status | Dependency / blocked on |
+|---|---|---|---|
+| P4-01 | Personal Executive Memory | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-02 | People Memory | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-03 | Customer and Account Memory | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-04 | Project Memory | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-05 | Relationship Graph | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-06 | Interaction Timeline | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-07 | Decision Ledger | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-08 | Decision ownership and approval | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-09 | Decision lifecycle | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-10 | Decision revision/reversal history | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-11 | Decision contradiction detection | **Partial** | Awaiting: Hosted Phase 4 schema migration is applied and catalog-verified. API conflict-candidate ingestion and review endpoints are implemented. Remaining: real-meeting precision/recall evaluation and Web review UI |
+| P4-12 | Commitment Ledger | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-13 | Commitment owner, recipient and due date | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-14 | Commitment status and carry-forward | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-15 | Commitment closure verification | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-16 | Pending decision dashboard | **Partial** | Awaiting: Hosted schema migration is applied and catalog-verified. API dashboard endpoint exposes age buckets, stale flags, open conflicts and throughput. Remaining: Web dashboard UI and authenticated browser acceptance |
+| P4-17 | Historical context retrieval | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-18 | Daily and weekly briefings | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-19 | Customer and account briefing | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-20 | Meeting preparation assistant | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-21 | Strategic priority tracking | **Partial** | Awaiting: Hosted schema migration is applied and catalog-verified. API priority lifecycle and append-only events are implemented. Remaining: Web UI and meeting-derived priority extraction/evaluation if required |
+| P4-22 | Promise-to-delivery tracking | **Partial** | Awaiting: API promise-to-delivery endpoint reports on-time, late, overdue and dropped commitments, per-assignee and carry-forward depth. Remaining: real commitment-data validation and Web UI |
+| P4-23 | Cross-meeting risk detection | **Partial** | Awaiting: API risk endpoint aggregates overdue commitments, repeated carry-forward, stale decisions, conflicts, priorities at risk and recurring risk observations. Remaining: real-meeting precision evaluation and Web UI |
+| P4-24 | Commitment escalation suggestions | **Partial** | Awaiting: API suggestion-only escalation workflow supports generate, accept, dismiss and resolve; no external messages are sent. Hosted schema migration is applied. Remaining: Web UI, delivery-channel decision and approval-gated external delivery design |
+| P4-25 | Memory correction, export and deletion | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P4-26 | Persistent speaker voiceprints | **Not implemented** | Awaiting: Separate opt-in, consent, deletion and legal review |
 
 ### Phase 5 — 22 features
 
 <text>Implemented: 13 · Partial: 9</text>
 
-| Feature ID | Feature | Status |
-|---|---|---|
-| P5-01 | Meeting Agent | **Implemented** |
-| P5-02 | Executive Agent | **Implemented** |
-| P5-03 | Account Agent | **Implemented** |
-| P5-04 | Project Agent | **Implemented** |
-| P5-05 | Decision Agent | **Implemented** |
-| P5-06 | Commitment Agent | **Implemented** |
-| P5-07 | Follow-up Agent | **Implemented** |
-| P5-08 | Briefing Agent | **Implemented** |
-| P5-09 | Research Agent | **Implemented** |
-| P5-10 | Workflow and Escalation Agents | **Implemented** |
-| P5-11 | My Actions dashboard | **Partial** |
-| P5-12 | Due-date reminders and push notifications | **Partial** |
-| P5-13 | Calendar integration | **Partial** |
-| P5-14 | Email integration | **Partial** |
-| P5-15 | Task manager integration | **Partial** |
-| P5-16 | CRM integration | **Partial** |
-| P5-17 | Approved follow-up execution | **Partial** |
-| P5-18 | Automatic commitment carry-forward | **Implemented** |
-| P5-19 | ICS export and reminders | **Implemented** |
-| P5-20 | Webhooks and external API | **Partial** |
-| P5-21 | MCP server | **Implemented** |
-| P5-22 | Approval, audit and rollback | **Partial** |
+| Feature ID | Feature | Status | Dependency / blocked on |
+|---|---|---|---|
+| P5-01 | Meeting Agent | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-02 | Executive Agent | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-03 | Account Agent | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-04 | Project Agent | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-05 | Decision Agent | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-06 | Commitment Agent | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-07 | Follow-up Agent | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-08 | Briefing Agent | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-09 | Research Agent | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-10 | Workflow and Escalation Agents | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-11 | My Actions dashboard | **Partial** | Awaiting: Android Workflow screen consumes My Actions summary, urgency-ordered commitments, workflow actions and pending approvals. Cross-client integration and live API acceptance remain |
+| P5-12 | Due-date reminders and push notifications | **Partial** | Awaiting: Android adds notification list/dismiss, reminder-lead preferences, FCM token registration/rotation/unregister, messaging service and permission flow. Push remains inert until google-services.json and the API-side FCM HTTP v1 sender/credentials are configured |
+| P5-13 | Calendar integration | **Partial** | Awaiting: Real Calendar OAuth integration |
+| P5-14 | Email integration | **Partial** | Awaiting: Provider OAuth and approved email sending |
+| P5-15 | Task manager integration | **Partial** | Awaiting: Working task/project provider adapters |
+| P5-16 | CRM integration | **Partial** | Awaiting: One working CRM connector |
+| P5-17 | Approved follow-up execution | **Partial** | Awaiting: Android adds expiry-aware approve/reject controls with optional reason; the server remains authoritative. Live API execution and approved external follow-up acceptance remain |
+| P5-18 | Automatic commitment carry-forward | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-19 | ICS export and reminders | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-20 | Webhooks and external API | **Partial** | Awaiting: Real receiver delivery testing |
+| P5-21 | MCP server | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P5-22 | Approval, audit and rollback | **Partial** | Awaiting: Android adds per-action audit trail, execution-attempt visibility and rollback proposals requiring a reason and idempotency key; rollback still requires approval. Actual rollback execution and failure-recovery acceptance remain |
 
 ### Phase 6 — 10 features
 
 <text>Implemented: 7 · Partial: 3</text>
 
-| Feature ID | Feature | Status |
-|---|---|---|
-| P6-01 | Optional recording location tagging | **Implemented** |
-| P6-02 | Exact GPS or approximate locality | **Implemented** |
-| P6-03 | Venue identification | **Partial** |
-| P6-04 | Location map on meeting record | **Partial** |
-| P6-05 | Start/end location snapshots | **Implemented** |
-| P6-06 | Location-based meeting search/history | **Implemented** |
-| P6-07 | Associate location with customer/project | **Implemented** |
-| P6-08 | Location-aware briefing and conference/offsite mode | **Partial** |
-| P6-09 | Travel meeting timeline | **Implemented** |
-| P6-10 | Export and delete location metadata independently | **Implemented** |
+| Feature ID | Feature | Status | Dependency / blocked on |
+|---|---|---|---|
+| P6-01 | Optional recording location tagging | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P6-02 | Exact GPS or approximate locality | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P6-03 | Venue identification | **Partial** | Awaiting: Saved venue library and user-confirmed venue suggestions are implemented. Automatic reverse geocoding is intentionally absent; confirm manual-only scope or define an opt-in provider. API persistence is migrated; Android/Web/API main CI passed. Physical-device and integrated cross-platform venue acceptance remain open |
+| P6-04 | Location map on meeting record | **Partial** | Awaiting: Tile-free map plot is implemented; external map handoff is shown only after disclosure. API persistence is migrated and Android/Web/API main CI passed. Visual/device and integrated authenticated cross-platform acceptance remain open |
+| P6-05 | Start/end location snapshots | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P6-06 | Location-based meeting search/history | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P6-07 | Associate location with customer/project | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P6-08 | Location-aware briefing and conference/offsite mode | **Partial** | Awaiting: Conference/offsite event mode and per-day briefing are implemented. API persistence is migrated and Android/Web/API main CI passed. Complete time-zone, authenticated live workflow and physical-device cross-platform acceptance |
+| P6-09 | Travel meeting timeline | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
+| P6-10 | Export and delete location metadata independently | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 
 
 ## ZIP feature-level reconciliation (1 Dec 2026)
