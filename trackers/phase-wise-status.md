@@ -47,7 +47,7 @@ Total feature rows: **173**. The tables below include every feature, not only th
 | P0-18 | Scheduler v2 and VRAM measurement | **Partial** | Awaiting: GPU semaphore, strict priority and measured VRAM contention controls |
 | P0-19 | Server-side live-chunk retention | **Partial** | Awaiting: The final-transcript marker migration is applied to hosted Whisper and its owner-validated FK/timestamp plus service-role-only idempotent marker RPC are catalog-verified. Retention requires a closed session, a non-null marker older than 24 hours and all chunks terminal; missing markers fail closed. Wire the marker RPC into final-transcript completion and keep cleanup disabled until the full retention gate passes |
 | P0-20 | Golden-meeting evaluation set | **Partial** | Awaiting: Ten synthetic text-only fixtures exist; add consent-cleared/synthetic audio and approve languages plus human-review annotations before ASR-quality gates |
-| P0-21 | Parity scorecard baseline | **Partial** | Awaiting: Proposed nine-capability scorecard exists; approve weights and establish a measured baseline |
+| P0-21 | Parity scorecard baseline | **Partial** | Await product-owner approval of six dimensions/weights, 0–4 evidence scale, Green/Amber/Red thresholds and P0 override rules. |
 | P0-22 | Port hardening fixes to iOS | **Partial** | Awaiting: iOS hardening fixes are merged and successful post-merge Xcode build is verified; complete physical-device recovery/security and cross-platform parity acceptance |
 
 ### Phase 1 — 35 features
