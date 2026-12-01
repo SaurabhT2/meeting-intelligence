@@ -8,6 +8,8 @@ They are retained as a historical audit snapshot, not as independent live tracke
 
 The workbook's Android QA Snapshot tab reported 23 Automated / 34 Being automated / 533 Not automated. A row-level recount of the 590-scenario CSV imported from Android branch `test/android-phase-wise-feature-coverage` at commit `7d0014a1181777be4cf9da93e1bdea6cd87551eb` yields 30 / 148 / 412. The historic sheet is preserved unchanged to retain provenance; use the canonical row-level CSV and the recomputed counts in the root README for current traceability.
 
+The workbook's Phase Summary tab also differs from the canonical feature CSV for Phase 0 (1 Implemented / 21 Partial versus 2 / 20) and Phase 6 (7 / 3 versus 9 / 1). Use the derived [phase-wise status dashboard](../trackers/phase-wise-status.md) for current row-level counts.
+
 Exports:
 - `master-tracker-2026-11-30.csv`
 - `phase-summary-2026-11-30.csv`
