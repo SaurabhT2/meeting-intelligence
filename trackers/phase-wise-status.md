@@ -123,6 +123,8 @@ The consolidated Android, API and Web changes are present on their dedicated fea
 ### Phase 6
 
 - **P6-03 — Venue identification:** Partial
+- **P6-04 — Location map on meeting record:** Partial
+- **P6-08 — Location-aware briefing and conference/offsite mode:** Partial
 
 ## Interpretation
 
