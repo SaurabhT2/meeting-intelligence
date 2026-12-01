@@ -1,0 +1,127 @@
+# Phase-wise feature status
+
+Source: canonical [master feature inventory](master-feature-inventory.csv), 173 rows, imported from API branch `feature/phase0-foundation-closure` at commit `6084ca3fd645f8e9f69054bbef75b270cf3dd8bf`. Counts are computed directly from that CSV; this dashboard is a derived view.
+
+| Phase | Total | Implemented | Partial | Pending | Deferred | Unverified | Not implemented |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Phase 0 | 22 | 2 | 20 | 0 | 0 | 0 | 0 |
+| Phase 1 | 35 | 24 | 8 | 2 | 0 | 1 | 0 |
+| Phase 2 | 39 | 15 | 16 | 8 | 0 | 0 | 0 |
+| Phase 3 | 19 | 6 | 8 | 3 | 2 | 0 | 0 |
+| Phase 4 | 26 | 19 | 6 | 0 | 0 | 0 | 1 |
+| Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
+| Phase 6 | 10 | 9 | 1 | 0 | 0 | 0 | 0 |
+
+## Features requiring follow-through
+
+### Phase 0
+
+- **P0-01 — Android live transcription V1:** Partial
+- **P0-02 — Live-chunk backend E2E:** Partial
+- **P0-03 — Migrations, RLS and storage policies:** Partial
+- **P0-04 — Offline recording and upload recovery:** Partial
+- **P0-05 — GPU worker processing and recovery:** Partial
+- **P0-06 — Production API configuration:** Partial
+- **P0-07 — PC/GPU agent online-offline status:** Partial
+- **P0-08 — Processing progress and job visibility:** Partial
+- **P0-09 — Structured error reporting:** Partial
+- **P0-11 — iOS and Web integration verification:** Partial
+- **P0-12 — Crash reporting and recording recovery:** Partial
+- **P0-13 — Document processing data flows:** Partial
+- **P0-14 — Privacy copy matches processing:** Partial
+- **P0-15 — Feature flags and release configuration:** Partial
+- **P0-17 — Documentation matches code:** Partial
+- **P0-18 — Scheduler v2 and VRAM measurement:** Partial
+- **P0-19 — Server-side live-chunk retention:** Partial
+- **P0-20 — Golden-meeting evaluation set:** Partial
+- **P0-21 — Parity scorecard baseline:** Partial
+- **P0-22 — Port hardening fixes to iOS:** Partial
+
+### Phase 1
+
+- **P1-03 — Offline recording and reliable upload/sync:** Partial
+- **P1-07 — Multilingual transcription and language detection:** Partial
+- **P1-08 — Speaker diarisation:** Partial
+- **P1-16 — Timestamp-linked notes:** Partial
+- **P1-17 — Full audio playback:** Partial
+- **P1-21 — Rename and delete meeting:** Partial
+- **P1-27 — Optional cloud processing with consent:** Partial
+- **P1-28 — Authentication, isolation, encryption and RLS:** Partial
+- **P1-29 — Retention and live-chunk cleanup:** Pending
+- **P1-32 — Speakers unavailable message:** Unverified
+- **P1-35 — Split MainActivity into per-screen files:** Pending
+
+### Phase 2
+
+- **P2-02 — Topic, participant, customer and project search:** Partial
+- **P2-03 — Date, speaker and meeting filters:** Partial
+- **P2-04 — Playback speed and skip silence:** Partial
+- **P2-05 — Speaker navigation and waveform:** Partial
+- **P2-06 — Trim recording and audio highlights:** Partial
+- **P2-08 — Audio export and shareable clips:** Partial
+- **P2-10 — Rename and correct speaker labels:** Partial
+- **P2-13 — Alternative ASR adapters:** Partial
+- **P2-14 — Transcript translation:** Pending
+- **P2-15 — Word-level timestamps and confidence:** Partial
+- **P2-16 — Noise reduction and audio-quality checks:** Pending
+- **P2-17 — Bookmarks and timestamped highlights:** Partial
+- **P2-18 — Human text notes during recording:** Partial
+- **P2-21 — User-created templates:** Partial
+- **P2-22 — Template auto-detection with override:** Pending
+- **P2-27 — Completion and failure notifications:** Partial
+- **P2-29 — Tone and language selection:** Partial
+- **P2-31 — Privacy centre and data-flow view:** Pending
+- **P2-32 — Consent kit and participant notification:** Partial
+- **P2-33 — Independent audio/transcript/embedding retention:** Pending
+- **P2-34 — Export-all and delete-all:** Pending
+- **P2-35 — Explicit local-only mode UX:** Partial
+- **P2-38 — Default-on shared-GPU diarization:** Pending
+- **P2-39 — Photos attached to recording:** Pending
+
+### Phase 3
+
+- **P3-02 — Ask across permitted meetings:** Partial
+- **P3-07 — Reports from selected meetings:** Partial
+- **P3-08 — Semantic search:** Partial
+- **P3-10 — Multilingual semantic retrieval:** Pending
+- **P3-11 — Real-time meeting Q&A:** Deferred
+- **P3-12 — Ask while recording:** Deferred
+- **P3-13 — Detect unanswered questions:** Partial
+- **P3-14 — Contradiction detection:** Partial
+- **P3-15 — Retrieval permissions and isolation:** Partial
+- **P3-16 — Evaluation harness:** Partial
+- **P3-17 — Prompt versioning and output validation:** Partial
+- **P3-18 — Interactive job priority:** Pending
+- **P3-19 — Optional cloud model:** Pending
+
+### Phase 4
+
+- **P4-11 — Decision contradiction detection:** Partial
+- **P4-16 — Pending decision dashboard:** Partial
+- **P4-21 — Strategic priority tracking:** Partial
+- **P4-22 — Promise-to-delivery tracking:** Partial
+- **P4-23 — Cross-meeting risk detection:** Partial
+- **P4-24 — Commitment escalation suggestions:** Partial
+- **P4-26 — Persistent speaker voiceprints:** Not implemented
+
+### Phase 5
+
+- **P5-11 — My Actions dashboard:** Partial
+- **P5-12 — Due-date reminders and push notifications:** Partial
+- **P5-13 — Calendar integration:** Partial
+- **P5-14 — Email integration:** Partial
+- **P5-15 — Task manager integration:** Partial
+- **P5-16 — CRM integration:** Partial
+- **P5-17 — Approved follow-up execution:** Partial
+- **P5-20 — Webhooks and external API:** Partial
+- **P5-22 — Approval, audit and rollback:** Partial
+
+### Phase 6
+
+- **P6-03 — Venue identification:** Partial
+
+## Interpretation
+
+- **Implemented** is an implementation assessment, not an acceptance or release sign-off.
+- **Partial**, **Pending**, **Deferred**, **Unverified** and **Not implemented** remain visible as distinct states.
+- Use the canonical CSV for full acceptance gaps, repository/layer, test references, execution status and priority.
