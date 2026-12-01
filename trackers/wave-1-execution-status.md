@@ -43,7 +43,7 @@
 - [Web #5 — upload-transfer consent](https://github.com/SaurabhT2/meeting-intelligence-web/pull/5) — merged
 - [iOS #4 — upload consent, notes disclosure and speaker notice](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/4) — open
 - [Android #4 — notes-endpoint disclosure](https://github.com/SaurabhT2/meeting-intelligence-android/pull/4) — merged
-- [Web #6 — notes-endpoint disclosure](https://github.com/SaurabhT2/meeting-intelligence-web/pull/6) — open
+- [Web #6 — notes-endpoint disclosure](https://github.com/SaurabhT2/meeting-intelligence-web/pull/6) — merged
 
 ## Current CI / acceptance runs
 
@@ -54,7 +54,8 @@
 - [Android main CI 46699401918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699401918) — in progress after Android PR #3 merge.
 - [Android Wave 1 emulator run 46699497918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699497918) — hosted build passed; emulator job queued on owner-controlled Samvad runner.
 - Combined iOS PR #4 checks remain queued; no iOS pass is claimed for the new Wave 1 changes.
-- [Web notes-disclosure PR CI 46700332737](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46700332737) and [Android notes-disclosure PR CI 46700325799](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46700325799) are in progress.
+- [Web notes-disclosure PR CI 46700332737](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46700332737) passed lint/typecheck/build/Playwright and merged.
+- [Android notes-disclosure PR CI 46700266765](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46700266765) passed unit/lint/build and merged; emulator acceptance was skipped for the PR run.
 
 ## Deployment and safety
 
