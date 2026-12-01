@@ -9,6 +9,8 @@ This repository is the central documentation hub for the four Meeting Intelligen
 - [Combined Product Plan and Roadmap v3.0](docs/product/combined-product-plan-v3.md)
 - [Repository map and active branch snapshot](docs/architecture/repository-map.md)
 - [System architecture](docs/architecture/system-architecture.md)
+- [API contracts](docs/architecture/api-contracts.md)
+- [Data flows and privacy](docs/architecture/data-flows-and-privacy.md)
 - [Master feature inventory — 173 features](trackers/master-feature-inventory.csv)
 - [Phase-wise feature status dashboard](trackers/phase-wise-status.md)
 - [590-scenario automation traceability](trackers/automation-590-scenario-traceability.csv)
