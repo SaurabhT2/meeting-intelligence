@@ -1,0 +1,10 @@
+index,Evidence item,Repository / scope,Reference,Current status,Notes
+0,Phase 6 Android implementation,SaurabhT2/voice-transcriber-android,https://github.com/SaurabhT2/voice-transcriber-android/pull/6,Open draft PR,Latest head 5810949d; latest two workflow runs were in progress at snapshot.
+1,Phase 6 Web implementation,SaurabhT2/whisper-platform-web,https://github.com/SaurabhT2/whisper-platform-web/pull/4,Open draft PR,"Latest head fe9c9076; CI run #222 success (lint, typecheck, production build, Playwright)."
+2,Phase 6 API implementation,SaurabhT2/whisper-platform-api,https://github.com/SaurabhT2/whisper-platform-api/pull/14,Open draft PR,Latest head d95cd8b5; CI run #1035 success; Supabase migrations/RLS/trigger/index checks reported complete.
+3,Android QA automation PR,SaurabhT2/voice-transcriber-android,https://github.com/SaurabhT2/voice-transcriber-android/pull/7,Open draft PR,Branch test/android-phase-wise-feature-coverage; separate 590-scenario Android test catalogue and traceability CSV.
+4,Android QA automation workflow #346,SaurabhT2/voice-transcriber-android,https://github.com/SaurabhT2/voice-transcriber-android/actions/runs/46359516417,In progress,Latest QA branch head b7113f4ca1a5ba4baa3f115e4eb94655fc799451.
+5,Android QA automation workflow #345,SaurabhT2/voice-transcriber-android,https://github.com/SaurabhT2/voice-transcriber-android/actions/runs/46359509407,In progress,Latest QA branch head b7113f4ca1a5ba4baa3f115e4eb94655fc799451.
+6,Web CI workflow #222,SaurabhT2/whisper-platform-web,https://github.com/SaurabhT2/whisper-platform-web/actions/runs/46358575757,Passed,Latest Web PR head.
+7,API CI workflow #1035,SaurabhT2/whisper-platform-api,https://github.com/SaurabhT2/whisper-platform-api/actions/runs/46290521102,Passed,Latest API PR head.
+8,Android 590-scenario traceability CSV,Android QA branch,https://github.com/SaurabhT2/voice-transcriber-android/blob/test/android-phase-wise-feature-coverage/docs/android-p0-6-590-scenario-traceability.csv,590 rows present,Scenario automation counts are summarized in the Android QA Snapshot tab; automation does not mean execution/pass.
