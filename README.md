@@ -10,6 +10,7 @@ This repository is the central documentation hub for the four Meeting Intelligen
 - [Repository map and active branch snapshot](docs/architecture/repository-map.md)
 - [System architecture](docs/architecture/system-architecture.md)
 - [Master feature inventory — 173 features](trackers/master-feature-inventory.csv)
+- [Phase-wise feature status dashboard](trackers/phase-wise-status.md)
 - [590-scenario automation traceability](trackers/automation-590-scenario-traceability.csv)
 - [Tracker definitions and status rules](trackers/README.md)
 - [Test strategy](docs/testing/test-strategy.md)
