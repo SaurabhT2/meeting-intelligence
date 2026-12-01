@@ -119,3 +119,8 @@ The 20 Phase 0 features currently marked `Partial` have now been individually cl
 
 
 The Phase 0 deep audit also found that P0-08 has lifecycle-state polling on all three clients but no shared processing-progress metric; P0-14 has stronger Android disclosures than Web/iOS; and P0-17 had an inaccurate iOS API-URL description, now corrected. The API data-flow map's retention section was reconciled with the hosted final-transcript marker schema and worker gate. The iOS post-merge CI run 46679339850 ended with its build job cancelled; no successful post-merge iOS build is claimed. See `partial-feature-delivery-status.csv` for per-feature stage evidence.
+
+
+### Phase 1 delivery-stage audit
+
+The nine Phase 1 features currently marked `Partial` have been classified in `partial-feature-delivery-status.csv`. Key distinctions: P1-03 has offline persistence/idempotent sync and retry code but still needs device interruption acceptance; P1-07/P1-08 have language-detection and optional diarization code but need representative quality evaluation; P1-16 preserves note timestamps but cross-client source-audio navigation is incomplete; P1-17 currently provides signed remote audio download links, not proven cross-device in-app playback; P1-21 deletes database rows from Android but explicitly does not remove Storage audio objects and lacks API/Web/iOS deletion parity; P1-27 cloud inference remains disabled with no separate consented routing path; P1-28 has an auth/RLS baseline but needs broader adversarial and encryption evidence; P1-32 has Android notice coverage but not Web/iOS parity. No production application deployment is claimed by this audit.
