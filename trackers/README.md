@@ -106,3 +106,8 @@ This audit initially inspected the merged Phase 6 development branches, implemen
 | P6-03, P6-04, P6-08 | Android location models/UI/card, API locations/events services/routes/migrations, and Web /locations/venue/events/map panels are present. Hosted Phase 6 migration is applied and catalog-verified; API main CI run 46679536080 passed local Supabase location/venue/event acceptance, Web main CI run 46660065873 passed lint/typecheck/build/Playwright, and Android main CI run 46657419282 passed unit tests/lint/APK/16 KB alignment. | Android emulator/physical-device acceptance remains outstanding; visual, time-zone and integrated real-user cross-platform acceptance remain. iOS post-merge main CI run 46679339850 is queued on rerun attempt 2. Partial. |
 
 CI evidence checked in this audit: Android 46643246788 and 46644202951; API 46643256409 and 46643642142; Web 46643582372 and 46644037094. API browser functional acceptance was skipped because the cross-repository token was unavailable; it is not counted as passed. No Vercel deployment was run.
+
+
+## Partial-feature delivery stage tracker
+
+The stage-level breakdown for every feature currently marked `Partial` is maintained in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) (69 feature rows). It tracks development, merge-to-main, automated testing, deployment, acceptance, and the next action/evidence separately. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
