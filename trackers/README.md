@@ -28,14 +28,14 @@ The three code changes in the 1 December consolidated handover have been merged 
 | --- | --- | --- | --- |
 | Android | `feature/phase1-6-consolidated` | `feature/phase6-contextual-location-intelligence` | Merged by PR #1; merge commit `ff7f31c`. Hosted unit tests, lint, debug APK assembly and 16 KB native-library alignment passed. Post-merge build is running; self-hosted emulator acceptance remains queued/not verified. |
 | API | `feature/phase4-6-consolidated` | `feature/phase6-location-intelligence` | Merged by PR #1; merge commit `44979b0`. Ruff, format, pytest and local Supabase Phase 6 location/venue/event acceptance passed on PR and post-merge CI. Browser acceptance was skipped because `PHASE5_CROSS_REPO_TOKEN` was unavailable. |
-| Web | `feature/phase6-consolidated` | `feature/phase6-location-intelligence` | Merged by PR #1; merge commit `19e0850`. ESLint, TypeScript, production build and Playwright browser acceptance passed on validation run `46643582372`; post-merge CI was still running at the last check. Temporary validation-only PR #2 was closed without merging. |
+| Web | `feature/phase6-consolidated` | `feature/phase6-location-intelligence` | Merged by PR #1; merge commit `19e0850`. ESLint, TypeScript, production build and Playwright browser acceptance passed on validation run `46643582372`; post-merge push CI also completed successfully (run `46644037094`). Temporary validation-only PR #2 was closed without merging. |
 | API tracker patch | `docs/tracker-phase4-status` | `feature/phase0-foundation-closure` | Not merged. The branch is 2 commits ahead and 2 behind; keep the central tracker in this repository authoritative rather than merging the divergent API source copy. |
 
 ### Remaining validation and integration constraints
 
 - Android's hosted build gates passed on PR #1. Emulator acceptance uses the self-hosted Windows runner and has not yet completed; real-device acceptance remains outstanding.
 - API's Phase 4 local harness reported 37 SQL checks and 33 API end-to-end checks passing in the supplied handover. This used a shimmed local stack; hosted Supabase/PostgREST migration validation remains outstanding. The API CI browser job was skipped, not passed.
-- Web PR validation passed ESLint, TypeScript, production build and Playwright. Verify the post-merge push workflow completes successfully.
+- Web PR validation passed ESLint, TypeScript, production build and Playwright. The post-merge push workflow completed successfully (run `46644037094`).
 - No real-meeting cross-platform end-to-end acceptance has been evidenced.
 - The API Phase 0 and Phase 6 histories remain separate. The handover records conflicts in CI configuration, `supabase/seed.sql` and five Phase 5 migrations. Do not merge those histories or promote any of these branches to `main` until separately reconciled and approved.
 
