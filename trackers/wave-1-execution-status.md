@@ -9,7 +9,7 @@
 - Web speaker-unavailable notice: merged to Web main after Web lint, typecheck, build and Playwright CI passed.
 - Structured API error handling: Web change merged after Web CI passed; Android and iOS implementation PRs are open and their CI is running/queued.
 - Upload-transfer disclosure (additional P0-14 work outside the 15-item Wave 1 list): Web PR #5 merged after lint/typecheck/build/Playwright passed; Android PR #4 merged after unit/lint/build passed; iOS combined PR #4 includes upload confirmation, notes-endpoint disclosure and speaker notice and remains open with CI queued.
-- Documentation consistency: Android README's stale "M2 preview API" description was corrected against the actual Gradle default and override behavior.
+- Documentation consistency (P0-17): closed after correcting Android README/Gradle API URL wording, Web .env.example's stale feature-branch preview URL, and API contract docs' stale retention/M2 branch statements; iOS README/xcconfig and native-build references were reconciled.
 - Phase 0 data-flow documentation: review date and current Web/iOS CI evidence refreshed. Runtime traceability remains open.
 - P0-11/P0-22 tracker evidence refreshed: Web main CI 46660065873 and iOS main CI 46691570760 passed configured build gates; device and end-to-end acceptance remain open.
 
@@ -19,7 +19,7 @@
 |---:|---|---|---|---|
 | 1 | P0-03 | Migrations, RLS and storage policies | Acceptance pending | Run `scripts/accept_signed_upload_expiry_soak.py` against local Supabase. It intentionally waits for the actual two-hour signed-token expiry and refuses hosted Supabase URLs. |
 | 2 | P5-20 | Webhooks and external API | Acceptance pending | Run a controlled live HTTPS receiver test, verifying signature, idempotency, retry/lease expiry and SSRF protections. Mocked CI tests are not live-receiver evidence. |
-| 3 | P0-17 | Documentation matches code | In progress | Android README's stale preview-endpoint label corrected on main. Finish full API/config/migration/native-build consistency audit across all repositories. |
+| 3 | P0-17 | Documentation matches code | Closed | Reconciled API contracts/retention docs, Android README and Gradle API URL, iOS README/xcconfig, Web .env.example and main CI artifact packaging. Corrected stale preview URL/branch/retention claims; API and Web CI passed. Runtime endpoint health/release approval remains separately tracked under P0-06. |
 | 4 | P0-13 | Document processing data flows | In progress | Data-flow map refreshed on 1 Dec with current CI evidence. Finish source-to-storage-to-worker trace for every client/mode and reconcile deployed runtime configuration. |
 | 5 | P0-21 | Parity scorecard baseline | Owner decision required | Approve dimensions, weights and measurement rubric before recording a baseline. |
 | 6 | P1-32 | Speakers unavailable message | Android/Web implemented; iOS in review | Web notice merged to main; iOS PR #2 was closed as superseded and the notice is now included in combined iOS PR #4; Android implementation/test already present. Merge iOS after CI and complete cross-client UI acceptance. |
