@@ -5,32 +5,37 @@
 - `master-feature-inventory.csv`: 173 feature rows (Phases 0–6), initially sourced from API repository `docs/phase0-6-feature-inventory.csv`, branch `feature/phase0-foundation-closure`, commit `6084ca3fd645f8e9f69054bbef75b270cf3dd8bf`, blob `20afe2e9bc3cb71f29e942b505cb6959f213072b`. Reconciled on 1 Dec 2026 against the `whisper-consolidated.zip` Android/API/Web patches and their documented acceptance limits.
 - `automation-590-scenario-traceability.csv`: 590 scenario rows, copied without semantic edits from Android repository `docs/android-p0-6-590-scenario-traceability.csv`, branch `test/android-phase-wise-feature-coverage`, commit `7d0014a1181777be4cf9da93e1bdea6cd87551eb`, blob `0e6b5d7168c7eb90a86e99529c1b617c2da9796c`.
 
-## Current row-level counts
+## Current row-level counts — refreshed 1 Dec 2026
 
-Feature inventory: 173 rows (reconciled against the 1 Dec consolidated ZIP).
-- Partial: 69
+Feature inventory: **173 unique feature IDs** across Phases 0–6. The phase-wise table is derived from the row-level CSV and all 173 rows have exactly one valid implementation status.
 - Implemented: 88
+- Partial: 69
 - Pending: 13
-- Unverified: 0
 - Deferred: 2
+- Unverified: 0
 - Not implemented: 1
 
-590-scenario traceability: 590 rows and 590 unique IDs.
+The 590-scenario automation traceability file is a separate catalogue, not the denominator for feature implementation status. It contains 590 rows and 590 unique IDs:
 - BEING_AUTOMATED: 148
 - NOT_AUTOMATED: 412
 - AUTOMATED: 30
 
-## Consolidated handover integration status
+## Main-branch integration and CI status — refreshed 1 Dec 2026
 
-The three code changes in the 1 December consolidated handover have been merged into the corresponding Phase 6 development branches in the new repositories. **None has been merged into `main`.** The uploaded bundle contains no iOS patch.
+Phase 0–6 integration is now present on main across API, Android, Web and iOS. The canonical feature statuses have not been bulk-promoted merely because code was merged; remaining product, platform, hosted workflow, device and real-data acceptance gaps remain explicit.
 
-| Repository | Consolidated branch | Integration target | Result |
+| Repository | Main commit | Latest main CI | Result and remaining validation |
 | --- | --- | --- | --- |
-| Android | `feature/phase1-6-consolidated` | `feature/phase6-contextual-location-intelligence` | Merged by PR #1; merge commit `ff7f31c`. Hosted unit tests, lint, debug APK assembly and 16 KB native-library alignment passed on PR run 46643246788 and post-merge run 46644202951. The post-merge build job passed; self-hosted emulator acceptance remains queued/not verified. |
-| API | `feature/phase4-6-consolidated` | `feature/phase6-location-intelligence` | Merged by PR #1; merge commit `44979b0`. Ruff, format, pytest and local Supabase Phase 6 location/venue/event acceptance passed on PR and post-merge CI. Browser acceptance was skipped because `PHASE5_CROSS_REPO_TOKEN` was unavailable. |
-| Web | `feature/phase6-consolidated` | `feature/phase6-location-intelligence` | Merged by PR #1; merge commit `19e0850`. ESLint, TypeScript, production build and Playwright browser acceptance passed on validation run `46643582372`; post-merge push CI also completed successfully (run `46644037094`). Temporary validation-only PR #2 was closed without merging. |
-| API tracker patch | `docs/tracker-phase4-status` | `feature/phase0-foundation-closure` | Not merged. The branch is 2 commits ahead and 2 behind; keep the central tracker in this repository authoritative rather than merging the divergent API source copy. |
+| API | `c182ea47ee3e5fddec9adaf82e87d250fb202f8f` | [46679536080](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46679536080) | **Success**, all four jobs passed: quality/tests, Web browser functional acceptance, local Supabase Phase 0 security, and local Supabase Phase 6 location acceptance. Browser suite: 3 passed, 2 authenticated tests skipped because dedicated E2E credentials are not configured. |
+| Android | `41a10f3d8f9e244771833455b0cfaf6c2683fc0a` | [46657419282](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46657419282) | **Success**: hosted unit tests, lint, debug APK assembly and 16 KB native-library alignment passed. Emulator/physical-device acceptance remains outstanding. |
+| Web | `4c9d5a74f6ec59f4c1623ac9c67f5f971f09c97b` | [46660065873](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46660065873) | **Success**: lint, TypeScript, production build and Playwright browser acceptance passed. Authenticated scenarios remain skipped where dedicated credentials are unavailable. |
+| iOS | `3af19dee6d89a85aae9196a7dd83ec1ca87b5fb0` | [46679339850](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46679339850) | **Queued on rerun attempt 2** at the latest check; attempt 1 was cancelled. Do not count post-merge iOS CI as passed until a completed successful run is recorded. |
 
+Hosted Whisper migrations for Phase 6 venues/events, Phase 5 approval payload binding, Phase 4 partial feature closure and Phase 0 final-transcript marker were applied on 1 Dec 2026 and catalog-verified. Details and remaining acceptance gaps are recorded below and in the phase-wise status file.
+
+Branch snapshot: API, Android, Web and central tracker each have only main; iOS currently has main plus six feature branches awaiting separate cleanup review. No Vercel deployment was triggered.
+
+## ZIP feature-level changes reflected in the canonical inventory
 ### ZIP feature-level changes reflected in the canonical inventory
 
 The 1 Dec `whisper-consolidated.zip` contains 4 Android commits, 3 API commits, 1 Web commit and a separate API Phase 4 tracker patch. The canonical inventory now records the impact across 23 feature IDs:
@@ -49,15 +54,17 @@ The 1 Dec `whisper-consolidated.zip` contains 4 Android commits, 3 API commits, 
 
 Only P2-04 and P2-05 moved from Partial to Implemented. P1-32 moved from Unverified to Partial. The remaining ZIP-affected rows stay Partial because the ZIP's own handover explicitly lists incomplete UI, provider configuration, migrations, device or real-data acceptance. This is an implementation-status tracker, not a claim that all acceptance is complete.
 
-### Remaining validation and integration constraints
+### Remaining validation and integration constraints — refreshed 1 Dec 2026
 
-- Android's hosted build gates passed on PR #1 and post-merge run 46644202951 (unit tests, lint, debug APK, 16 KB alignment). Emulator acceptance uses the self-hosted Windows runner and remains queued; real-device acceptance remains outstanding.
-- API's Phase 4 local harness reported 37 SQL checks and 33 API end-to-end checks passing in the supplied handover. This used a shimmed local stack; hosted Supabase/PostgREST migration validation remains outstanding. The API CI browser job was skipped, not passed.
-- Web PR validation passed ESLint, TypeScript, production build and Playwright. The post-merge push workflow completed successfully (run `46644037094`).
-- No real-meeting cross-platform end-to-end acceptance has been evidenced.
-- The API Phase 0 and Phase 6 histories remain separate. The handover records conflicts in CI configuration, `supabase/seed.sql` and five Phase 5 migrations. Do not merge those histories or promote any of these branches to `main` until separately reconciled and approved.
+- **Hosted database migrations:** all four outstanding additive migrations were applied to the active Whisper Supabase project and catalog-verified. The seven new tables have RLS enabled and owner-scoped read policies; anon SELECT is absent. This closes the previous migration-not-applied blocker, but it does not by itself prove every application workflow end to end.
+- **API:** main CI run 46679536080 passed all four configured jobs. The browser acceptance suite reported 3 passed and 2 skipped; the skipped tests cover authenticated Executive Memory and Commitment Ledger paths because dedicated E2E credentials are not configured.
+- **Android:** main CI run 46657419282 passed unit tests, lint, debug APK assembly and 16 KB alignment. Emulator and physical-device recording/recovery acceptance remain outstanding.
+- **Web:** main CI run 46660065873 passed lint, typecheck, production build and Playwright browser acceptance.
+- **iOS:** Phase 0–6 is merged to main, but post-merge run 46679339850 is queued on rerun attempt 2. A completed successful main-branch run is still required.
+- **Real-world acceptance:** no complete authenticated, real-meeting, multi-platform recording-to-intelligence E2E has been evidenced. Physical-device acceptance remains separate from hosted CI.
+- **Deployment boundary:** no Vercel deployment was triggered.
 
-Feature statuses remain evidence-based: merging code does not automatically change Partial to Implemented. In particular, Phase 4 rows P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24, and Phase 6 rows P6-03, P6-04 and P6-08 remain Partial until their remaining acceptance and hosted validation work is closed.
+Feature statuses remain evidence-based. Phase 4 rows P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24 remain Partial because Web UI and/or real-meeting evaluation are open despite hosted schema migrations now being applied. Phase 6 rows P6-03, P6-04 and P6-08 remain Partial because physical-device, visual, time-zone and integrated cross-platform acceptance remain open.
 
 ## Known aggregate discrepancy
 
@@ -70,7 +77,7 @@ The 30 November workbook's eight sheets are preserved under [source-workbook-sna
 ## Additional phase-summary discrepancies
 
 
-The same workbook also contains phase-summary discrepancies against the imported row-level feature inventory: Phase 0 is 1 Implemented / 21 Partial in the workbook summary versus 2 / 20 in the canonical feature CSV; Phase 6 is 7 / 3 in the workbook summary versus 9 / 1 in the canonical feature CSV. The phase-wise dashboard is recomputed from the canonical 173-row feature CSV. The workbook sheets remain unchanged historical snapshots until a reviewed workbook refresh is prepared.
+The workbook's Phase 0 summary is 1 Implemented / 21 Partial versus 2 / 20 in the canonical feature CSV. The workbook's Phase 6 summary is 7 Implemented / 3 Partial, which matches the canonical feature CSV. The phase-wise dashboard is recomputed from the canonical 173-row feature CSV. The workbook sheets remain unchanged historical snapshots until a reviewed workbook refresh is prepared.
 
 ## Update rules
 
