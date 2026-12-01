@@ -13,6 +13,237 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
 
 
+## Feature-level status by phase — canonical 173-feature inventory
+
+This is the feature-level view requested for the tracker. Each row below is sourced directly from `master-feature-inventory.csv`; statuses are not inferred from phase totals. Use the acceptance / remaining-work, repository / layer, test-reference and test-execution columns in the CSV for detailed evidence.
+
+**Legend:** Implemented · Partial · Pending · Deferred · Unverified · Not implemented
+
+Total feature rows: **173**. The tables below include every feature, not only the current follow-through items.
+
+### Phase 0 — 22 features
+
+<text>Implemented: 2 · Partial: 20</text>
+
+| Feature ID | Feature | Status |
+|---|---|---|
+| P0-01 | Android live transcription V1 | **Partial** |
+| P0-02 | Live-chunk backend E2E | **Partial** |
+| P0-03 | Migrations, RLS and storage policies | **Partial** |
+| P0-04 | Offline recording and upload recovery | **Partial** |
+| P0-05 | GPU worker processing and recovery | **Partial** |
+| P0-06 | Production API configuration | **Partial** |
+| P0-07 | PC/GPU agent online-offline status | **Partial** |
+| P0-08 | Processing progress and job visibility | **Partial** |
+| P0-09 | Structured error reporting | **Partial** |
+| P0-10 | Android CI, lint, unit tests, APK and alignment | **Implemented** |
+| P0-11 | iOS and Web integration verification | **Partial** |
+| P0-12 | Crash reporting and recording recovery | **Partial** |
+| P0-13 | Document processing data flows | **Partial** |
+| P0-14 | Privacy copy matches processing | **Partial** |
+| P0-15 | Feature flags and release configuration | **Partial** |
+| P0-16 | Record Phase 0 decisions | **Implemented** |
+| P0-17 | Documentation matches code | **Partial** |
+| P0-18 | Scheduler v2 and VRAM measurement | **Partial** |
+| P0-19 | Server-side live-chunk retention | **Partial** |
+| P0-20 | Golden-meeting evaluation set | **Partial** |
+| P0-21 | Parity scorecard baseline | **Partial** |
+| P0-22 | Port hardening fixes to iOS | **Partial** |
+
+### Phase 1 — 35 features
+
+<text>Implemented: 24 · Partial: 9 · Pending: 2</text>
+
+| Feature ID | Feature | Status |
+|---|---|---|
+| P1-01 | Native recording, pause/resume/background capture | **Implemented** |
+| P1-02 | Import existing audio | **Implemented** |
+| P1-03 | Offline recording and reliable upload/sync | **Partial** |
+| P1-04 | Live transcription beta | **Implemented** |
+| P1-05 | Whisper and on-device transcription | **Implemented** |
+| P1-06 | Shared GPU transcription | **Implemented** |
+| P1-07 | Multilingual transcription and language detection | **Partial** |
+| P1-08 | Speaker diarisation | **Partial** |
+| P1-09 | Executive Summary | **Implemented** |
+| P1-10 | Key discussion points | **Implemented** |
+| P1-11 | Decisions | **Implemented** |
+| P1-12 | Action items | **Implemented** |
+| P1-13 | Open questions | **Implemented** |
+| P1-14 | Risks and blockers | **Implemented** |
+| P1-15 | Next steps | **Implemented** |
+| P1-16 | Timestamp-linked notes | **Partial** |
+| P1-17 | Full audio playback | **Partial** |
+| P1-18 | Timestamp-to-audio seeking | **Implemented** |
+| P1-19 | Highlight active transcript segment | **Implemented** |
+| P1-20 | Search within current transcript | **Implemented** |
+| P1-21 | Rename and delete meeting | **Partial** |
+| P1-22 | Basic sharing of notes | **Implemented** |
+| P1-23 | Export transcript and notes | **Implemented** |
+| P1-24 | Markdown, PDF and JSON export | **Implemented** |
+| P1-25 | Local-only processing | **Implemented** |
+| P1-26 | Optional Shared GPU processing | **Implemented** |
+| P1-27 | Optional cloud processing with consent | **Partial** |
+| P1-28 | Authentication, isolation, encryption and RLS | **Partial** |
+| P1-29 | Retention and live-chunk cleanup | **Pending** |
+| P1-30 | Recording integrity and idempotent sync | **Implemented** |
+| P1-31 | Generalised notes contract | **Implemented** |
+| P1-32 | Speakers unavailable message | **Partial** |
+| P1-33 | Language-picker limitation | **Implemented** |
+| P1-34 | Client job cancellation | **Implemented** |
+| P1-35 | Split MainActivity into per-screen files | **Pending** |
+
+### Phase 2 — 39 features
+
+<text>Implemented: 17 · Partial: 14 · Pending: 8</text>
+
+| Feature ID | Feature | Status |
+|---|---|---|
+| P2-01 | Global meeting search | **Implemented** |
+| P2-02 | Topic, participant, customer and project search | **Partial** |
+| P2-03 | Date, speaker and meeting filters | **Partial** |
+| P2-04 | Playback speed and skip silence | **Implemented** |
+| P2-05 | Speaker navigation and waveform | **Implemented** |
+| P2-06 | Trim recording and audio highlights | **Partial** |
+| P2-07 | Folders, tags and categories | **Implemented** |
+| P2-08 | Audio export and shareable clips | **Partial** |
+| P2-09 | Editable transcript | **Implemented** |
+| P2-10 | Rename and correct speaker labels | **Partial** |
+| P2-11 | Custom vocabulary and jargon | **Implemented** |
+| P2-12 | Language-specific model selection | **Implemented** |
+| P2-13 | Alternative ASR adapters | **Partial** |
+| P2-14 | Transcript translation | **Pending** |
+| P2-15 | Word-level timestamps and confidence | **Partial** |
+| P2-16 | Noise reduction and audio-quality checks | **Pending** |
+| P2-17 | Bookmarks and timestamped highlights | **Partial** |
+| P2-18 | Human text notes during recording | **Partial** |
+| P2-19 | Built-in summary templates | **Implemented** |
+| P2-20 | Multiple summaries per recording | **Implemented** |
+| P2-21 | User-created templates | **Partial** |
+| P2-22 | Template auto-detection with override | **Pending** |
+| P2-23 | 1:1, sales, interview and project templates | **Implemented** |
+| P2-24 | Stand-up, lecture, SOAP, customer and leadership templates | **Implemented** |
+| P2-25 | Human notes combined with AI notes | **Implemented** |
+| P2-26 | Automatic transcription-to-summary pipeline | **Implemented** |
+| P2-27 | Completion and failure notifications | **Partial** |
+| P2-28 | Follow-up email and message drafts | **Implemented** |
+| P2-29 | Tone and language selection | **Partial** |
+| P2-30 | Share-sheet handoff | **Implemented** |
+| P2-31 | Privacy centre and data-flow view | **Pending** |
+| P2-32 | Consent kit and participant notification | **Partial** |
+| P2-33 | Independent audio/transcript/embedding retention | **Pending** |
+| P2-34 | Export-all and delete-all | **Pending** |
+| P2-35 | Explicit local-only mode UX | **Partial** |
+| P2-36 | Search indexing foundation | **Implemented** |
+| P2-37 | My Actions with reminders | **Implemented** |
+| P2-38 | Default-on shared-GPU diarization | **Pending** |
+| P2-39 | Photos attached to recording | **Pending** |
+
+### Phase 3 — 19 features
+
+<text>Implemented: 6 · Partial: 8 · Pending: 3 · Deferred: 2</text>
+
+| Feature ID | Feature | Status |
+|---|---|---|
+| P3-01 | Ask questions about one meeting | **Implemented** |
+| P3-02 | Ask across permitted meetings | **Partial** |
+| P3-03 | Evidence-linked answers | **Implemented** |
+| P3-04 | Click evidence to play source audio | **Implemented** |
+| P3-05 | Abstain without sufficient evidence | **Implemented** |
+| P3-06 | Save answers as notes/reports | **Implemented** |
+| P3-07 | Reports from selected meetings | **Partial** |
+| P3-08 | Semantic search | **Partial** |
+| P3-09 | Hybrid lexical/vector retrieval | **Implemented** |
+| P3-10 | Multilingual semantic retrieval | **Pending** |
+| P3-11 | Real-time meeting Q&A | **Deferred** |
+| P3-12 | Ask while recording | **Deferred** |
+| P3-13 | Detect unanswered questions | **Partial** |
+| P3-14 | Contradiction detection | **Partial** |
+| P3-15 | Retrieval permissions and isolation | **Partial** |
+| P3-16 | Evaluation harness | **Partial** |
+| P3-17 | Prompt versioning and output validation | **Partial** |
+| P3-18 | Interactive job priority | **Pending** |
+| P3-19 | Optional cloud model | **Pending** |
+
+### Phase 4 — 26 features
+
+<text>Implemented: 19 · Partial: 6 · Not implemented: 1</text>
+
+| Feature ID | Feature | Status |
+|---|---|---|
+| P4-01 | Personal Executive Memory | **Implemented** |
+| P4-02 | People Memory | **Implemented** |
+| P4-03 | Customer and Account Memory | **Implemented** |
+| P4-04 | Project Memory | **Implemented** |
+| P4-05 | Relationship Graph | **Implemented** |
+| P4-06 | Interaction Timeline | **Implemented** |
+| P4-07 | Decision Ledger | **Implemented** |
+| P4-08 | Decision ownership and approval | **Implemented** |
+| P4-09 | Decision lifecycle | **Implemented** |
+| P4-10 | Decision revision/reversal history | **Implemented** |
+| P4-11 | Decision contradiction detection | **Partial** |
+| P4-12 | Commitment Ledger | **Implemented** |
+| P4-13 | Commitment owner, recipient and due date | **Implemented** |
+| P4-14 | Commitment status and carry-forward | **Implemented** |
+| P4-15 | Commitment closure verification | **Implemented** |
+| P4-16 | Pending decision dashboard | **Partial** |
+| P4-17 | Historical context retrieval | **Implemented** |
+| P4-18 | Daily and weekly briefings | **Implemented** |
+| P4-19 | Customer and account briefing | **Implemented** |
+| P4-20 | Meeting preparation assistant | **Implemented** |
+| P4-21 | Strategic priority tracking | **Partial** |
+| P4-22 | Promise-to-delivery tracking | **Partial** |
+| P4-23 | Cross-meeting risk detection | **Partial** |
+| P4-24 | Commitment escalation suggestions | **Partial** |
+| P4-25 | Memory correction, export and deletion | **Implemented** |
+| P4-26 | Persistent speaker voiceprints | **Not implemented** |
+
+### Phase 5 — 22 features
+
+<text>Implemented: 13 · Partial: 9</text>
+
+| Feature ID | Feature | Status |
+|---|---|---|
+| P5-01 | Meeting Agent | **Implemented** |
+| P5-02 | Executive Agent | **Implemented** |
+| P5-03 | Account Agent | **Implemented** |
+| P5-04 | Project Agent | **Implemented** |
+| P5-05 | Decision Agent | **Implemented** |
+| P5-06 | Commitment Agent | **Implemented** |
+| P5-07 | Follow-up Agent | **Implemented** |
+| P5-08 | Briefing Agent | **Implemented** |
+| P5-09 | Research Agent | **Implemented** |
+| P5-10 | Workflow and Escalation Agents | **Implemented** |
+| P5-11 | My Actions dashboard | **Partial** |
+| P5-12 | Due-date reminders and push notifications | **Partial** |
+| P5-13 | Calendar integration | **Partial** |
+| P5-14 | Email integration | **Partial** |
+| P5-15 | Task manager integration | **Partial** |
+| P5-16 | CRM integration | **Partial** |
+| P5-17 | Approved follow-up execution | **Partial** |
+| P5-18 | Automatic commitment carry-forward | **Implemented** |
+| P5-19 | ICS export and reminders | **Implemented** |
+| P5-20 | Webhooks and external API | **Partial** |
+| P5-21 | MCP server | **Implemented** |
+| P5-22 | Approval, audit and rollback | **Partial** |
+
+### Phase 6 — 10 features
+
+<text>Implemented: 7 · Partial: 3</text>
+
+| Feature ID | Feature | Status |
+|---|---|---|
+| P6-01 | Optional recording location tagging | **Implemented** |
+| P6-02 | Exact GPS or approximate locality | **Implemented** |
+| P6-03 | Venue identification | **Partial** |
+| P6-04 | Location map on meeting record | **Partial** |
+| P6-05 | Start/end location snapshots | **Implemented** |
+| P6-06 | Location-based meeting search/history | **Implemented** |
+| P6-07 | Associate location with customer/project | **Implemented** |
+| P6-08 | Location-aware briefing and conference/offsite mode | **Partial** |
+| P6-09 | Travel meeting timeline | **Implemented** |
+| P6-10 | Export and delete location metadata independently | **Implemented** |
+
+
 ## ZIP feature-level reconciliation (1 Dec 2026)
 
 The consolidated ZIP's feature work is now visible in the canonical CSV across 23 IDs:
