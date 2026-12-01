@@ -222,7 +222,7 @@ Total feature rows: **173**. The tables below include every feature, not only th
 | P5-17 | Approved follow-up execution | **Partial** | Awaiting: Android adds expiry-aware approve/reject controls with optional reason; the server remains authoritative. Live API execution and approved external follow-up acceptance remain |
 | P5-18 | Automatic commitment carry-forward | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P5-19 | ICS export and reminders | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P5-20 | Webhooks and external API | **Partial** | Await API PR #8 CI; then controlled public HTTPS receiver acceptance with production DNS validation and observed delivery/retry behavior. |
+| P5-20 | Webhooks and external API | **Partial** | Await remaining Supabase CI jobs and merge of PR #8; then controlled public HTTPS receiver acceptance with production DNS validation and observed retries. |
 | P5-21 | MCP server | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P5-22 | Approval, audit and rollback | **Partial** | Awaiting: Android adds per-action audit trail, execution-attempt visibility and rollback proposals requiring a reason and idempotency key; rollback still requires approval. Actual rollback execution and failure-recovery acceptance remain |
 
