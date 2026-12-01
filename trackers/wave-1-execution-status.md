@@ -8,7 +8,7 @@
 
 - Web speaker-unavailable notice: merged to Web main after Web lint, typecheck, build and Playwright CI passed.
 - Structured API error handling: Web change merged after Web CI passed; Android and iOS implementation PRs are open and their CI is running/queued.
-- Upload-transfer disclosure: Web and iOS implementation PRs are open; Web lint/typecheck/build passed and Playwright is running; iOS CI is queued. Android already has a per-upload confirmation.
+- Upload-transfer disclosure: Web PR #5 merged after lint/typecheck/build/Playwright passed; iOS PR #4 remains open with CI queued. Android already has a per-upload confirmation.
 - Documentation consistency: Android README's stale "M2 preview API" description was corrected against the actual Gradle default and override behavior.
 - Phase 0 data-flow documentation: review date and current Web/iOS CI evidence refreshed. Runtime traceability remains open.
 - P0-11/P0-22 tracker evidence refreshed: Web main CI 46660065873 and iOS main CI 46691570760 passed configured build gates; device and end-to-end acceptance remain open.
@@ -40,13 +40,14 @@
 - [iOS #2 — speaker-unavailable notice](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/2) — open
 - [Android #3 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-android/pull/3) — merged
 - [iOS #3 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/3) — open
-- [Web #5 — upload-transfer consent](https://github.com/SaurabhT2/meeting-intelligence-web/pull/5) — open
+- [Web #5 — upload-transfer consent](https://github.com/SaurabhT2/meeting-intelligence-web/pull/5) — merged
 - [iOS #4 — upload-transfer consent](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/4) — open
 
 ## Current CI / acceptance runs
 
 - [API main CI 46699186292](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46699186292) — all four jobs passed after data-flow documentation refresh.
 - [Web main CI 46698909828](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46698909828) — lint, typecheck, build and Playwright passed after Web PRs #3/#4 merged.
+- [Web upload-consent PR CI 46698617801](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46698617801) — lint, typecheck, build and Playwright passed; PR #5 merged.
 - [Android PR #3 CI 46698469646](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46698469646) — build/unit tests/lint passed; emulator acceptance skipped for this PR.
 - [Android main CI 46699401918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699401918) — in progress after Android PR #3 merge.
 - [Android Wave 1 emulator run 46699497918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699497918) — in progress on owner-controlled Samvad runner.
