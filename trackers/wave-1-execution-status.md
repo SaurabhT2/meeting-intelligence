@@ -14,6 +14,7 @@
 - **Additional P0-14 work outside the 15-item Wave 1 list:** Android/Web/iOS upload confirmation and notes-endpoint disclosure changes are merged. Full privacy/retention acceptance remains open.
 - **P0-07 — Local worker artifact:** main CI now packages the Git-free Windows GPU worker. Artifact meeting-workspace-local-agent (ID 15516047033) is available from API run 46701943567 for seven days. Runtime heartbeat acceptance still requires the owner-controlled workstation.
 - No Vercel deployment or preview deployment was triggered.
+- The Partial-feature delivery audit now has a **Dependency / blocked on** column for all 65 Partial features; 65 unique IDs and 11 columns were validated.
 
 ## Feature-level status
 
@@ -33,9 +34,13 @@
 | 12 | P1-03 | Offline recording and reliable upload/sync | Hosted build passed; emulator queued; device acceptance pending | Wave 1 self-hosted emulator run 46699497918 passed its hosted build job; emulator job is queued on the owner-controlled runner. Validate airplane-mode recording, reconnect, retry/backoff, duplicate prevention and one-server-meeting-per-client-event. |
 | 13 | P0-07 | PC/GPU agent online-offline status | Worker artifact ready; runtime acceptance pending | Download the meeting-workspace-local-agent artifact from API run 46701943567, run Start-MeetingWorkspace.ps1 on the owner-controlled Windows/WSL2 workstation, then verify service-role heartbeat writes, freshness/stale transitions and Android/Web/iOS status banners. |
 | 14 | P0-09 | Structured error reporting | Closed | Structured error parsing is implemented on Android, Web and iOS. Failure-path recovery and support-workflow acceptance remain separate operational checks. |
-| 15 | P0-15 | Feature flags and release configuration | Implementation pending | Wire the typed /api/v1/features endpoint into Android/Web/iOS, gate optional features safely, and test fail-closed defaults per environment. |
+| 15 | P0-15 | Feature flags and release configuration | Client wiring implemented on branches; CI/merge/acceptance pending | API endpoint and environment switches exist. Typed Web/Android/iOS clients now fetch the response and fail closed; optional notes, assistant, Shared GPU and live-transcription actions are gated. Await Web PR #7, Android PR #5 and iOS PR #5 CI/merge, then validate all five flags and endpoint-failure defaults. |
 
 ## Relevant pull requests
+
+- Web #7 — P0-15 typed feature flags and fail-closed UI gates — open; first CI run 46706143236 failed lint because of synchronous state reset in an effect; corrected in a follow-up commit, rerun status not yet observed.
+- Android #5 — P0-15 typed feature flags and backend enforcement — open; CI run 46706153271 in progress at last check.
+- iOS #5 — P0-15 typed feature flags and fail-closed gates — open; no PR-triggered CI run observed at last check.
 
 - Web #3 — speaker-unavailable notice — merged
 - Web #4 — structured API errors — merged
