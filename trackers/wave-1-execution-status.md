@@ -30,7 +30,7 @@
 | 11 | P0-04 | Offline recording and upload recovery | Build passed; emulator acceptance queued; device acceptance pending | Wave 1 self-hosted emulator run 46699497918 has passed its hosted build job and is queued for the owner-controlled runner; validate process death, network interruption, imported content URI persistence, retry exhaustion and cancellation. Physical-device acceptance remains separate. |
 | 12 | P1-03 | Offline recording and reliable upload/sync | Emulator acceptance running; device acceptance pending | Wave 1 self-hosted emulator run 46699497918 is in progress; validate airplane-mode recording, reconnect, retry/backoff, duplicate prevention and one-server-meeting-per-client-event. Physical-device acceptance remains separate. |
 | 13 | P0-07 | PC/GPU agent online-offline status | Runtime acceptance pending | Verify service-role heartbeat writes, freshness/stale transitions and Android/Web/iOS status banners against the running local worker. |
-| 14 | P0-09 | Structured error reporting | Web/Android merged; iOS in review | Web PR #4 and Android PR #3 merged after configured CI passed. iOS PR #3 remains open with CI queued; verify retryability, stable code and request-ID behavior across clients after merge. |
+| 14 | P0-09 | Structured error reporting | Web/Android merged; iOS in review | Web PR #4 and Android PR #3 merged after configured CI passed. iOS structured-error parsing is included in combined PR #4; verify retryability, stable code and request-ID behavior across clients after merge. |
 | 15 | P0-15 | Feature flags and release configuration | Implementation pending | Wire the typed `/api/v1/features` endpoint into Android/Web/iOS, gate optional features safely, and test fail-closed defaults per environment. |
 
 ## Relevant pull requests
@@ -39,7 +39,7 @@
 - [Web #4 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-web/pull/4) — merged
 - [iOS #2 — speaker-unavailable notice](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/2) — closed as superseded by combined PR #4
 - [Android #3 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-android/pull/3) — merged
-- [iOS #3 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/3) — open
+- [iOS #3 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/3) — closed as superseded by combined PR #4
 - [Web #5 — upload-transfer consent](https://github.com/SaurabhT2/meeting-intelligence-web/pull/5) — merged
 - [iOS #4 — upload consent, notes disclosure and speaker notice](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/4) — open
 - [Android #4 — notes-endpoint disclosure](https://github.com/SaurabhT2/meeting-intelligence-android/pull/4) — open
@@ -53,7 +53,7 @@
 - [Android PR #3 CI 46698469646](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46698469646) — build/unit tests/lint passed; emulator acceptance skipped for this PR.
 - [Android main CI 46699401918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699401918) — in progress after Android PR #3 merge.
 - [Android Wave 1 emulator run 46699497918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699497918) — hosted build passed; emulator job queued on owner-controlled Samvad runner.
-- iOS PR #3 and combined PR #4 checks remain queued; no iOS pass is claimed for the new Wave 1 changes.
+- Combined iOS PR #4 checks remain queued; no iOS pass is claimed for the new Wave 1 changes.
 - [Web notes-disclosure PR CI 46700332737](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46700332737) and [Android notes-disclosure PR CI 46700325799](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46700325799) are in progress.
 
 ## Deployment and safety
