@@ -112,7 +112,7 @@ CI evidence checked in this audit: Android 46643246788 and 46644202951; API 4664
 
 ## Partial-feature delivery stage tracker
 
-The stage-level breakdown for every feature currently marked `Partial` is maintained in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) (65 feature rows). It tracks development, merge-to-main, automated testing, deployment, acceptance, and the next action/evidence separately. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
+The stage-level breakdown for every feature currently marked `Partial` is maintained in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) (65 feature rows). It tracks development, merge-to-main, automated testing, deployment, acceptance, an explicit **Dependency / blocked on** column for the concrete prerequisite still preventing closure, and the next action/evidence separately. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
 
 
 ### Phase 0 delivery-stage audit
