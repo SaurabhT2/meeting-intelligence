@@ -4,8 +4,8 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 | Phase | Total | Implemented | Partial | Pending | Deferred | Unverified | Not implemented |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Phase 0 | 22 | 4 | 18 | 0 | 0 | 0 | 0 |
-| Phase 1 | 35 | 24 | 9 | 2 | 0 | 0 | 0 |
+| Phase 0 | 22 | 5 | 17 | 0 | 0 | 0 | 0 |
+| Phase 1 | 35 | 25 | 8 | 2 | 0 | 0 | 0 |
 | Phase 2 | 39 | 17 | 14 | 8 | 0 | 0 | 0 |
 | Phase 3 | 19 | 6 | 8 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 19 | 6 | 0 | 0 | 0 | 1 |
@@ -23,7 +23,7 @@ Total feature rows: **173**. The tables below include every feature, not only th
 
 ### Phase 0 — 22 features
 
-<text>Implemented: 4 · Partial: 18</text>
+<text>Implemented: 5 · Partial: 17</text>
 
 | Feature ID | Feature | Status |
 |---|---|---|
@@ -35,7 +35,7 @@ Total feature rows: **173**. The tables below include every feature, not only th
 | P0-06 | Production API configuration | **Partial** |
 | P0-07 | PC/GPU agent online-offline status | **Partial** |
 | P0-08 | Processing progress and job visibility | **Partial** |
-| P0-09 | Structured error reporting | **Partial** |
+| P0-09 | Structured error reporting | **Implemented** |
 | P0-10 | Android CI, lint, unit tests, APK and alignment | **Implemented** |
 | P0-11 | iOS and Web integration verification | **Partial** |
 | P0-12 | Crash reporting and recording recovery | **Partial** |
@@ -52,7 +52,7 @@ Total feature rows: **173**. The tables below include every feature, not only th
 
 ### Phase 1 — 35 features
 
-<text>Implemented: 24 · Partial: 9 · Pending: 2</text>
+<text>Implemented: 25 · Partial: 8 · Pending: 2</text>
 
 | Feature ID | Feature | Status |
 |---|---|---|
@@ -87,7 +87,7 @@ Total feature rows: **173**. The tables below include every feature, not only th
 | P1-29 | Retention and live-chunk cleanup | **Pending** |
 | P1-30 | Recording integrity and idempotent sync | **Implemented** |
 | P1-31 | Generalised notes contract | **Implemented** |
-| P1-32 | Speakers unavailable message | **Partial** |
+| P1-32 | Speakers unavailable message | **Implemented** |
 | P1-33 | Language-picker limitation | **Implemented** |
 | P1-34 | Client job cancellation | **Implemented** |
 | P1-35 | Split MainActivity into per-screen files | **Pending** |
@@ -414,7 +414,7 @@ iOS post-merge CI run 46691570760 completed successfully with its build job pass
 
 ## Delivery-stage audit update — 1 Dec 2026
 
-All **26 Partial features in Phases 3–6** now have individual development, merge, automated-test, deployment, acceptance and next-action assessments in the canonical `partial-feature-delivery-status.csv`. Test-execution evidence was refreshed in `master-feature-inventory.csv`. P0-13 and P0-17 were promoted from Partial to Implemented after the data-flow map and cross-repository documentation/config audit were reconciled with current main code and relevant CI evidence. The canonical inventory now has 90 Implemented and 67 Partial features; the total remains 173.
+All **26 Partial features in Phases 3–6** now have individual development, merge, automated-test, deployment, acceptance and next-action assessments in the canonical `partial-feature-delivery-status.csv`. Test-execution evidence was refreshed in `master-feature-inventory.csv`. P0-13 and P0-17 were promoted from Partial to Implemented after the data-flow map and cross-repository documentation/config audit were reconciled with current main code and relevant CI evidence. The canonical inventory now has 92 Implemented and 65 Partial features; the total remains 173. P0-09 structured-error parsing and P1-32 unavailable-speaker notices are implemented across Android, Web and iOS; physical-device/browser acceptance remains a separate gate.
 
 | Phase | Partial features audited | Main findings |
 |---|---:|---|
