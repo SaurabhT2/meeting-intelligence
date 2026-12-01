@@ -1,0 +1,22 @@
+index,Field,Rule / meaning
+0,Purpose,Single cross-repository implementation and acceptance tracker for Meeting Intelligence Phases 0–6.
+1,Baseline date,P0–P5 status baseline: 29 Nov 2026 (retained from prior independent review). P6 implementation snapshot: 30 Nov 2026.
+2,Source branch,feature/phase4-5-executive-memory-agents; validate exact head SHA in each repository before test execution.
+3,Repositories,SaurabhT2/voice-transcriber-android; SaurabhT2/whisper-platform-api; SaurabhT2/whisper-platform-web; SaurabhT2/meeting-workspace-ios.
+4,Status: Implemented,"Code or infrastructure is present in the reviewed branch. This does not imply integrated, tested or release-ready."
+5,Status: Partial,Some components exist; one or more stated capability gaps remain.
+6,Status: Pending,No sufficient implementation evidence was found for the required capability.
+7,Status: Deferred,Explicitly deferred and not a current phase exit requirement.
+8,Status: Unverified,Evidence is insufficient to confirm implementation or expected UX.
+9,Status: Not implemented,Feature is explicitly excluded or absent from current implementation.
+10,Test execution status,All P0/P1 cases are marked Not executed on frozen cross-repository baseline. Earlier unit/SQL/CI checks are historical evidence and do not replace the release run.
+11,P0/P1 suite,163 defined cases: 65 Phase 0 and 98 Phase 1. Exact steps and expected results remain in the source Markdown test suite.
+12,Phase 2-5 test suites,"Feature-level test references are proposed in the Master Tracker. Formal, phase-specific executable acceptance suites and execution evidence remain to be completed."
+13,Completion rule,"A feature can be marked COMPLETE only when implementation, integration, required platform coverage, acceptance cases and evidence are recorded."
+14,Data caution,"Statuses are a review baseline, not a fresh test execution. Reconcile with latest commits before using as a release sign-off."
+15,Scope added,Phase 6 rows P6-01 to P6-10 added from Combined Product Plan v3.0.
+16,P6 platform detail,"See P6 Platform Matrix for separate Android, Web and API/backend status and explicit scope gaps."
+17,Evidence register,"See Evidence Register for PRs, CI runs and Android QA branch references."
+18,Android QA snapshot,See Android QA Snapshot for the 590-scenario Phase 0–6 automation inventory; automated != executed/passed.
+19,Important limitation,P0–P5 statuses are preserved from the 29 Nov tracker audit and have not been independently re-audited row-by-row in this 30 Nov refresh.
+20,Phase 6 acceptance,P6 implementation is present in Android/Web/API PRs; Web/API CI passed; Android latest-head CI was in progress; cross-platform E2E remains open.
