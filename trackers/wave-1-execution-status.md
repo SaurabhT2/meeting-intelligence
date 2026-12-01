@@ -20,7 +20,7 @@
 
 | Order | Feature ID | Feature | Current status | Dependency / blocked on | Remaining gate / next action |
 |---:|---|---|---|---|
-| 1 | P0-03 | Migrations, RLS and storage policies | Acceptance pending | Local Supabase instance plus a two-hour expiry-soak window; hosted Supabase is explicitly not permitted for this test. | Run scripts/accept_signed_upload_expiry_soak.py against local Supabase. It waits for actual two-hour signed-token expiry and refuses hosted Supabase URLs. The shorter signed-upload contract test passed; the real expiry soak has not run. |
+| 1 | P0-03 | Migrations, RLS and storage policies | Actual two-hour local expiry soak running | Await API PR #7 CI run 46716580246: isolated local Supabase soak must observe expired-token HTTP rejection and successful synthetic-object cleanup. Hosted Supabase is explicitly not permitted. | Dedicated job 142890178619 starts fresh local Supabase, verifies private bucket, waits through JWT expiry + 5 seconds, tests actual HTTP rejection and cleans up. Merge only after full soak and all PR checks pass. |
 | 2 | P5-20 | Webhooks and external API | Acceptance pending | A controlled HTTPS receiver endpoint with signing verification and observable retry/idempotency behavior. | Run a controlled live HTTPS receiver test for signature verification, idempotency, retry/lease expiry and SSRF protections. Mocked CI tests are not live-receiver evidence; a controlled receiver endpoint is required. |
 | 3 | P0-17 | Documentation matches code | Closed | No implementation dependency; routine release review only. | Cross-repository API contract, environment, migration, README and native-build consistency audit completed. Runtime endpoint health/release approval remains separately tracked under P0-06. |
 | 4 | P0-13 | Document processing data flows | Closed | No implementation dependency; routine release review only. | Client-specific data flows, worker/inference boundaries, Storage and retention gates are documented and reconciled with current main code. |
@@ -34,13 +34,13 @@
 | 12 | P1-03 | Offline recording and reliable upload/sync | Hosted build passed; emulator queued; device acceptance pending | Bring the Samvad self-hosted emulator runner online, then validate airplane-mode/reconnect/retry on a physical Android device. | Wave 1 self-hosted emulator run 46699497918 passed its hosted build job; emulator job is queued on the owner-controlled runner. Validate airplane-mode recording, reconnect, retry/backoff, duplicate prevention and one-server-meeting-per-client-event. |
 | 13 | P0-07 | PC/GPU agent online-offline status | Worker artifact ready; runtime acceptance pending | Owner-controlled Windows/WSL2 workstation to run the worker artifact and generate a live service-role heartbeat. | Download the meeting-workspace-local-agent artifact from API run 46701943567, run Start-MeetingWorkspace.ps1 on the owner-controlled Windows/WSL2 workstation, then verify service-role heartbeat writes, freshness/stale transitions and Android/Web/iOS status banners. |
 | 14 | P0-09 | Structured error reporting | Closed | No implementation dependency; routine release review only. | Structured error parsing is implemented on Android, Web and iOS. Failure-path recovery and support-workflow acceptance remain separate operational checks. |
-| 15 | P0-15 | Feature flags and release configuration | API/Web/Android merged; iOS CI/merge pending | iOS #5 CI completion and merge; authenticated runtime checks for all five flags and false/missing/failed-fetch behavior across clients. | API #6, Web #7/#8 and Android #5 are merged with passing CI. iOS #5 implementation is ready; CI remains queued. Complete iOS CI/merge, then validate runtime flag states across all clients. |
+| 15 | P0-15 | Feature flags and release configuration | API/Web/Android merged; iOS CI/merge pending | iOS #5 CI completion and merge; runtime checks for all five flags and false/missing/failed-fetch behavior across clients. | API #6, Web #7/#8 and Android #5 are merged with passing CI. iOS #5 build was cancelled in its first attempt and its rerun is queued; merge only after a successful Xcode build, then validate runtime flag states. |
 
 ## Relevant pull requests
 
-- Web #7 — P0-15 typed feature flags and fail-closed UI gates — open; first CI run 46706143236 failed lint because of synchronous state reset in an effect; corrected in a follow-up commit, rerun status not yet observed.
-- Android #5 — P0-15 typed feature flags and backend enforcement — open; CI run 46706153271 in progress at last check.
-- iOS #5 — P0-15 typed feature flags and fail-closed gates — open; no PR-triggered CI run observed at last check.
+- Web #7 — P0-15 typed feature flags and fail-closed UI gates — merged; CI run 46706426749 passed all checks.
+- Android #5 — P0-15 typed feature flags and backend enforcement — merged; CI run 46707476049 build passed; emulator acceptance skipped.
+- iOS #5 — P0-15 typed feature flags and fail-closed gates — open; run 46706163049's first build was cancelled; job 142889151492 rerun is queued.
 
 - Web #3 — speaker-unavailable notice — merged
 - Web #4 — structured API errors — merged
