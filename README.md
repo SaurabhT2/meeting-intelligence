@@ -15,6 +15,7 @@ This repository is the central documentation hub for the four Meeting Intelligen
 - [Test strategy](docs/testing/test-strategy.md)
 - [Acceptance criteria](docs/testing/acceptance-criteria.md)
 - [CI validation matrix](trackers/ci-validation-matrix.md)
+- [Historical workbook sheet exports](source-workbook-snapshot/README.md)
 - [Decision register](docs/decisions/phase0-owner-decisions.md)
 - [Release and validation history](docs/releases/release-history.md)
 
