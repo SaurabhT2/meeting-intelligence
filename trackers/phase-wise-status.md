@@ -395,3 +395,19 @@ The 23 consolidated feature IDs were checked against files and tests on the merg
 - **Physical-device acceptance:** Android and iPhone install/record/upload tests remain unverified; hosted CI does not substitute for physical-device acceptance.
 - **Cross-platform recording-to-intelligence E2E:** remains blocked on authenticated test credentials, the outstanding hosted migrations, and live device/worker execution.
 - No Vercel deployment was triggered. No hosted database migration was applied. API branch cleanup is not complete; the API repository currently has 24 branches including `main`.
+
+
+## Hosted Whisper migration execution (1 Dec 2026)
+
+Approved by the user and applied successfully to Supabase project `nxkooahxizfbqgrsnvjd` (Whisper). All four outstanding additive migrations completed successfully and were recorded in hosted migration history:
+
+- `p6_venues_events` — migration history version `20261201153626`
+- `p5_approval_payload_hash_binding` — `20261201153629`
+- `p4_partial_feature_closure` — `20261201153632`
+- `p0_19_final_transcript_marker` — `20261201153636`
+
+Post-apply catalog verification confirmed the expected 7 tables, 3 columns, and 3 functions exist. The 7 new tables all have RLS enabled, exactly one owner-scoped read policy each, no anon SELECT privilege, authenticated SELECT, and service-role INSERT privilege. The approval hash constraint/function migration and final-transcript marker objects are present. No application data was written or changed by these migrations.
+
+Post-migration Supabase security advisor still reports leaked-password protection disabled and four RLS-enabled service-only tables without policies; their anon/authenticated table grants are absent, so they remain inaccessible to those roles. Performance advisor now reports 25 unindexed foreign keys (up from 22 before the migrations), including three introduced by the new migrations: `live_sessions.final_transcript_id`, `memory_decision_conflicts.decision_a_id`, and `memory_priority_events.priority_id`. These should receive covering indexes in a follow-up migration before production sign-off. The health advisor reports no issues.
+
+iOS post-merge CI run 46679339850 was still queued at the latest check. No Vercel deployment was triggered.
