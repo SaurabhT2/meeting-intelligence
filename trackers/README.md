@@ -28,14 +28,14 @@ Phase 0–6 integration is now present on main across API, Android, Web and iOS.
 
 | Repository | Main commit | Latest main CI | Result and remaining validation |
 | --- | --- | --- | --- |
-| API | `c182ea47ee3e5fddec9adaf82e87d250fb202f8f` | [46679536080](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46679536080) | **Success**, all four jobs passed: quality/tests, Web browser functional acceptance, local Supabase Phase 0 security, and local Supabase Phase 6 location acceptance. Browser suite: 3 passed, 2 authenticated tests skipped because dedicated E2E credentials are not configured. |
-| Android | `41a10f3d8f9e244771833455b0cfaf6c2683fc0a` | [46657419282](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46657419282) | **Success**: hosted unit tests, lint, debug APK assembly and 16 KB native-library alignment passed. Emulator/physical-device acceptance remains outstanding. |
-| Web | `4c9d5a74f6ec59f4c1623ac9c67f5f971f09c97b` | [46660065873](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46660065873) | **Success**: lint, TypeScript, production build and Playwright browser acceptance passed. Authenticated scenarios remain skipped where dedicated credentials are unavailable. |
+| API | `e1db127f00f5d141b31d43559b0e16e746d5674a` | [46699186292](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46699186292) | **Success**, all four jobs passed: quality/tests, Web browser functional acceptance, local Supabase Phase 0 security, and local Supabase Phase 6 location acceptance. This run includes the refreshed per-client data-flow map. |
+| Android | `b7e889cd70086824736c1bf20e417ced6b45a9b6` | [46699401918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699401918) | **In progress** on latest main after structured-error PR #3 merged; earlier main run 46698762228 passed unit tests, lint, APK assembly and 16 KB alignment. Wave 1 emulator acceptance run 46699497918 is also in progress on the owner-controlled runner. |
+| Web | `499aa33d026b2126dd6bc4b78b13bfa287b7a7b5` | [46698909828](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46698909828) | **Success**: lint, TypeScript, production build and Playwright browser acceptance passed after Wave 1 speaker-notice and structured-error PRs #3/#4 merged. Upload-consent PR #5 remains open pending its own Playwright check. |
 | iOS | `3af19dee6d89a85aae9196a7dd83ec1ca87b5fb0` (source); docs follow-up `fc5ed99c` | [46691570760](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46691570760) | **Success**: post-merge iOS build job completed successfully. Earlier run 46679339850 was cancelled/failed; physical-device acceptance remains open. |
 
 Hosted Whisper migrations for Phase 6 venues/events, Phase 5 approval payload binding, Phase 4 partial feature closure and Phase 0 final-transcript marker were applied on 1 Dec 2026 and catalog-verified. Details and remaining acceptance gaps are recorded below and in the phase-wise status file.
 
-Branch snapshot: API, Android, Web and central tracker each have only main; iOS currently has main plus six feature branches awaiting separate cleanup review. No Vercel deployment was triggered.
+Branch snapshot: central tracker and API remain on main; temporary Wave 1 implementation/acceptance branches are present in Android, Web and iOS while their PRs and CI checks are being completed. iOS also retains the six earlier phase branches awaiting separate cleanup review. Do not delete Wave 1 branches until PR merge and evidence reconciliation are complete. No Vercel deployment was triggered.
 
 ### ZIP feature-level changes reflected in the canonical inventory
 
