@@ -1,0 +1,35 @@
+# Tracker definitions and source lineage
+
+## Canonical trackers
+
+- `master-feature-inventory.csv`: 173 feature rows (Phases 0–6), copied without semantic edits from API repository `docs/phase0-6-feature-inventory.csv`, branch `feature/phase0-foundation-closure`, commit `6084ca3fd645f8e9f69054bbef75b270cf3dd8bf`, blob `20afe2e9bc3cb71f29e942b505cb6959f213072b`.
+- `automation-590-scenario-traceability.csv`: 590 scenario rows, copied without semantic edits from Android repository `docs/android-p0-6-590-scenario-traceability.csv`, branch `test/android-phase-wise-feature-coverage`, commit `7d0014a1181777be4cf9da93e1bdea6cd87551eb`, blob `0e6b5d7168c7eb90a86e99529c1b617c2da9796c`.
+
+## Current row-level counts
+
+Feature inventory: 173 rows.
+- Partial: 68
+- Implemented: 88
+- Pending: 13
+- Unverified: 1
+- Deferred: 2
+- Not implemented: 1
+
+590-scenario traceability: 590 rows and 590 unique IDs.
+- BEING_AUTOMATED: 148
+- NOT_AUTOMATED: 412
+- AUTOMATED: 30
+
+## Known aggregate discrepancy
+
+The 30 November Excel workbook's summary tab reports 23 Automated / 34 Being automated / 533 Not automated. The CSV it cites has 30 / 148 / 412 when counted row by row. The workbook summary is therefore not synchronized with the imported scenario CSV. This hub preserves the row-level CSV and reports counts recomputed from its rows. Do not copy the old summary counts into new dashboards without reconciliation.
+
+## Update rules
+
+1. Update the canonical CSV in this repository first.
+2. Validate row counts, unique feature IDs/case IDs, required columns and allowed status values before committing.
+3. Record the source branch/commit and the new evidence for every status change.
+4. Never bulk-convert Partial to Implemented based only on code presence.
+5. Never change automation status based only on a CI pass; automation status describes mapping, execution status describes run outcome.
+6. Preserve scenario IDs across edits. Add new IDs only through a reviewed catalogue change.
+7. Keep historical source copies in their original repositories until migration/reconciliation is explicitly approved.
