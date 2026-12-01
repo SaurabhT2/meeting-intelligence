@@ -5,12 +5,27 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 | Phase | Total | Implemented | Partial | Pending | Deferred | Unverified | Not implemented |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Phase 0 | 22 | 2 | 20 | 0 | 0 | 0 | 0 |
-| Phase 1 | 35 | 24 | 8 | 2 | 0 | 1 | 0 |
-| Phase 2 | 39 | 15 | 16 | 8 | 0 | 0 | 0 |
+| Phase 1 | 35 | 24 | 9 | 2 | 0 | 0 | 0 |
+| Phase 2 | 39 | 17 | 14 | 8 | 0 | 0 | 0 |
 | Phase 3 | 19 | 6 | 8 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 19 | 6 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
+
+
+## ZIP feature-level reconciliation (1 Dec 2026)
+
+The consolidated ZIP's feature work is now visible in the canonical CSV across 23 IDs:
+
+- **Phase 1:** P1-32 — Android unavailable-speaker notice added; Partial pending Web/iOS parity.
+- **Phase 2:** P2-02/P2-03 — filter logic added, UI/facets remain; P2-04/P2-05 — silence detection and waveform implemented (status moved to Implemented, device/UI acceptance remains); P2-06/P2-08 — non-destructive trim and WAV range export added, server/highlight gaps remain.
+- **Phase 3:** P3-07 — Android selected-meeting report workflow added; P3-13/P3-14 — Android Analyze/Ask surfaces model-flagged unanswered questions and possible contradictions. Live GPU/quality validation and iOS report UI remain.
+- **Phase 4:** P4-11/P4-16/P4-21/P4-22/P4-23/P4-24 — API decision-conflict, dashboard, priorities, promise-to-delivery, risk and escalation capabilities added; Web UI, staging migration and real-data evaluation remain.
+- **Phase 5:** P5-11/P5-12/P5-17/P5-22 — Android My Actions, notification/push registration, approval and audit/rollback client workflows added; live API, Firebase sender/configuration and actual rollback/delivery remain.
+- **Phase 6:** P6-03/P6-04/P6-08 — saved venues, tile-free map and conference/offsite event briefing work added across Android/API/Web; physical-device and integrated acceptance remain.
+
+Status changes from the prior inventory: P2-04 and P2-05 moved Partial → Implemented; P1-32 moved Unverified → Partial. Other affected rows remain Partial with the ZIP's specific remaining work captured in the canonical CSV. The bundle contains no iOS patch.
+
 
 ## Consolidated handover integration status
 
@@ -56,15 +71,13 @@ See [tracker definitions and source lineage](README.md) for PRs, merge commits, 
 - **P1-27 — Optional cloud processing with consent:** Partial
 - **P1-28 — Authentication, isolation, encryption and RLS:** Partial
 - **P1-29 — Retention and live-chunk cleanup:** Pending
-- **P1-32 — Speakers unavailable message:** Unverified
+- **P1-32 — Speakers unavailable message:** Partial
 - **P1-35 — Split MainActivity into per-screen files:** Pending
 
 ### Phase 2
 
 - **P2-02 — Topic, participant, customer and project search:** Partial
 - **P2-03 — Date, speaker and meeting filters:** Partial
-- **P2-04 — Playback speed and skip silence:** Partial
-- **P2-05 — Speaker navigation and waveform:** Partial
 - **P2-06 — Trim recording and audio highlights:** Partial
 - **P2-08 — Audio export and shareable clips:** Partial
 - **P2-10 — Rename and correct speaker labels:** Partial
