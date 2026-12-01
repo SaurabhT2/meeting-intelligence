@@ -41,7 +41,7 @@ Total feature rows: **173**. The tables below include every feature, not only th
 | P0-12 | Crash reporting and recording recovery | **Partial** | Awaiting: Validate force-stop/process-crash behavior and interrupted MediaRecorder file readability on physical devices; retain local-only diagnostics |
 | P0-13 | Document processing data flows | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-14 | Privacy copy matches processing | **Partial** | Awaiting: Verify live-chunk and retention disclosures across clients |
-| P0-15 | Feature flags and release configuration | **Partial** | Awaiting Web PR #8, Android PR #5, iOS PR #5 and API PR #6 CI completion and merge; then validate API reachability and false/missing/failed-fetch behavior across clients. |
+| P0-15 | Feature flags and release configuration | **Partial** | Awaiting iOS PR #5 CI completion and merge; then authenticated runtime checks for all five flags and false/missing/failed-fetch behavior across Android, Web and iOS. |
 | P0-16 | Record Phase 0 decisions | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-17 | Documentation matches code | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-18 | Scheduler v2 and VRAM measurement | **Partial** | Awaiting: GPU semaphore, strict priority and measured VRAM contention controls |
