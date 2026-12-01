@@ -8,7 +8,7 @@
 
 - Web speaker-unavailable notice: merged to Web main after Web lint, typecheck, build and Playwright CI passed.
 - Structured API error handling: Web change merged after Web CI passed; Android and iOS implementation PRs are open and their CI is running/queued.
-- Upload-transfer disclosure: Web PR #5 merged after lint/typecheck/build/Playwright passed; iOS PR #4 remains open with CI queued. Android already has a per-upload confirmation.
+- Upload-transfer disclosure: Web PR #5 merged after lint/typecheck/build/Playwright passed; iOS PR #4 now combines upload confirmation, notes-endpoint disclosure and speaker notice and remains open with CI queued. Android already has upload confirmation; notes-endpoint disclosure is in Android PR #4.
 - Documentation consistency: Android README's stale "M2 preview API" description was corrected against the actual Gradle default and override behavior.
 - Phase 0 data-flow documentation: review date and current Web/iOS CI evidence refreshed. Runtime traceability remains open.
 - P0-11/P0-22 tracker evidence refreshed: Web main CI 46660065873 and iOS main CI 46691570760 passed configured build gates; device and end-to-end acceptance remain open.
@@ -22,7 +22,7 @@
 | 3 | P0-17 | Documentation matches code | In progress | Android README's stale preview-endpoint label corrected on main. Finish full API/config/migration/native-build consistency audit across all repositories. |
 | 4 | P0-13 | Document processing data flows | In progress | Data-flow map refreshed on 1 Dec with current CI evidence. Finish source-to-storage-to-worker trace for every client/mode and reconcile deployed runtime configuration. |
 | 5 | P0-21 | Parity scorecard baseline | Owner decision required | Approve dimensions, weights and measurement rubric before recording a baseline. |
-| 6 | P1-32 | Speakers unavailable message | Partially implemented | Web notice merged to main; iOS PR #2 open and CI queued; Android implementation/test already present. Merge iOS after CI and complete cross-client UI acceptance. |
+| 6 | P1-32 | Speakers unavailable message | Android/Web implemented; iOS in review | Web notice merged to main; iOS PR #2 was closed as superseded and the notice is now included in combined iOS PR #4; Android implementation/test already present. Merge iOS after CI and complete cross-client UI acceptance. |
 | 7 | P0-11 | iOS and Web integration verification | Build gates verified; acceptance pending | Web run 46660065873 and iOS run 46691570760 passed configured build gates. Complete authenticated API integration, browser acceptance with credentials and physical-device checks. |
 | 8 | P0-22 | Port hardening fixes to iOS | Build gate verified; acceptance pending | iOS run 46691570760 passed Xcode build. Physical-device recording/recovery/security and parity validation remain. |
 | 9 | P0-01 | Android live transcription V1 | Device acceptance pending | Test supported Android versions and at least two device classes through live chunks and final transcript. |
@@ -37,11 +37,13 @@
 
 - [Web #3 — speaker-unavailable notice](https://github.com/SaurabhT2/meeting-intelligence-web/pull/3) — merged
 - [Web #4 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-web/pull/4) — merged
-- [iOS #2 — speaker-unavailable notice](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/2) — open
+- [iOS #2 — speaker-unavailable notice](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/2) — closed as superseded by combined PR #4
 - [Android #3 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-android/pull/3) — merged
 - [iOS #3 — structured API errors](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/3) — open
 - [Web #5 — upload-transfer consent](https://github.com/SaurabhT2/meeting-intelligence-web/pull/5) — merged
-- [iOS #4 — upload-transfer consent](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/4) — open
+- [iOS #4 — upload consent, notes disclosure and speaker notice](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/4) — open
+- [Android #4 — notes-endpoint disclosure](https://github.com/SaurabhT2/meeting-intelligence-android/pull/4) — open
+- [Web #6 — notes-endpoint disclosure](https://github.com/SaurabhT2/meeting-intelligence-web/pull/6) — open
 
 ## Current CI / acceptance runs
 
@@ -51,7 +53,8 @@
 - [Android PR #3 CI 46698469646](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46698469646) — build/unit tests/lint passed; emulator acceptance skipped for this PR.
 - [Android main CI 46699401918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699401918) — in progress after Android PR #3 merge.
 - [Android Wave 1 emulator run 46699497918](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46699497918) — in progress on owner-controlled Samvad runner.
-- iOS PR checks remain queued; no iOS pass is claimed for the new Wave 1 changes.
+- iOS PR #3 and combined PR #4 checks remain queued; no iOS pass is claimed for the new Wave 1 changes.
+- [Web notes-disclosure PR CI 46700332737](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46700332737) and [Android notes-disclosure PR CI 46700325799](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46700325799) are in progress.
 
 ## Deployment and safety
 
