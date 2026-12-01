@@ -150,3 +150,54 @@ Latest configured main CI evidence checked during this audit:
 - iOS run [46691570760](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46691570760): post-merge build passed. This is build evidence, not physical-device or Phase 2 UI acceptance.
 
 No production application deployment is claimed. No Vercel deployment was triggered.
+
+
+## Full Phase 3–6 partial-feature audit — 1 Dec 2026
+
+The remaining **26 Partial features** across Phases 3–6 have now been individually audited and written to `partial-feature-delivery-status.csv`. The master inventory's test-execution evidence was refreshed without changing any implementation status. All work was committed to the central tracker repository's `main` branch.
+
+### Phase 3 — 8 Partial features
+
+- **P3-02 Ask across permitted meetings:** hybrid lexical/vector retrieval is bounded to up to 20 candidates; full-library indexing/candidate coverage and recall benchmarking remain.
+- **P3-07 Reports from selected meetings:** durable report jobs and Android report workflow exist; iOS report UI, live local-GPU acceptance and automated UI tests remain.
+- **P3-08 Semantic search:** local Ollama embeddings and pgvector retrieval exist; full-library background indexing and local-worker E2E remain.
+- **P3-13/P3-14 unanswered questions and contradictions:** selected-meeting model analysis and Android display exist; reviewed quality datasets and precision/recall remain. P3-14 is not the same as deterministic P4-11 Decision Ledger conflict scanning.
+- **P3-15 retrieval isolation:** owner filtering and service-role-only vector/queue tables exist; dedicated adversarial two-owner leakage tests remain.
+- **P3-16 evaluation harness:** component unit tests exist; versioned golden-meeting evaluation runner and baseline metrics remain.
+- **P3-17 prompt versioning/output validation:** initial prompt version and exact-quote/evidence validation exist; broader version lifecycle and golden-set regression remain.
+
+### Phase 4 — 6 Partial features
+
+- **P4-11:** decision conflict scan/list/review API exists; Web conflict-review UI and real-meeting quality evaluation remain.
+- **P4-16:** pending-decision dashboard aggregation API exists; dedicated Web dashboard and authenticated browser acceptance remain.
+- **P4-21:** owner-scoped priority lifecycle and append-only events exist in API; Web UI and evidence-backed extraction/evaluation remain.
+- **P4-22:** promise-to-delivery analytics API exists; Web analytics UI and validation against reviewed real commitment data remain.
+- **P4-23:** cross-meeting risk aggregation API exists; Web review surface and measured risk quality remain.
+- **P4-24:** suggestion-only escalation lifecycle exists; Web review UI and approval-gated external delivery design remain. No external message is sent.
+
+### Phase 5 — 9 Partial features
+
+- **P5-11:** My Actions API and Android Workflow screen exist; complete Web/iOS parity and live authenticated acceptance remain.
+- **P5-12:** notification inbox/preferences, Android token registration and client plumbing exist; FCM sender credentials, processing terminal events and physical-device push delivery remain.
+- **P5-13:** ICS calendar export exists; Google/Microsoft OAuth and provider synchronization do not.
+- **P5-14:** Gmail/Outlook are catalogue placeholders; no working email OAuth/draft/send adapter is evidenced.
+- **P5-15:** Notion/Asana/Trello/Jira are catalogue placeholders; no task-manager adapter is evidenced.
+- **P5-16:** HubSpot/Salesforce are catalogue placeholders; no CRM adapter is evidenced.
+- **P5-17:** approval-bound internal follow-up draft execution exists; provider-backed external send is not implemented.
+- **P5-20:** HMAC-signed HTTPS webhook worker and subscription management exist; receiver tests are mocked, not live third-party acceptance.
+- **P5-22:** approval hash binding, immutable proposals, append-only audit and rollback proposals exist; compensation execution is not supported by the current worker.
+
+### Phase 6 — 3 Partial features
+
+- **P6-03:** saved/manual venue labels and venue suggestions exist across Android/Web/API; iOS manual labels exist but full venue-library parity is not evidenced. Automatic reverse geocoding is not implemented.
+- **P6-04:** Android/Web tile-free in-record map plots exist; iOS currently has coordinate/map-app handoff rather than equivalent in-record plot UI.
+- **P6-08:** event persistence and Android/Web conference/offsite briefing flows exist; equivalent iOS event-mode workflow, timezone validation and device acceptance remain.
+
+### Main-branch CI evidence checked
+
+- API [46691560843](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46691560843): four configured jobs passed, including quality/tests and local Supabase acceptance.
+- Android [46657419282](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46657419282): build passed; emulator acceptance was skipped.
+- Web [46660065873](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46660065873): lint, typecheck, production build and Playwright passed.
+- iOS [46691570760](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46691570760): post-merge build passed; this is not physical-device acceptance.
+
+No application production deployment is claimed. Hosted Supabase schema migration status is recorded separately from application deployment. No Vercel deployment was triggered.
