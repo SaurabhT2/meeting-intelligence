@@ -2,16 +2,16 @@
 
 ## Canonical trackers
 
-- `master-feature-inventory.csv`: 173 feature rows (Phases 0–6), copied without semantic edits from API repository `docs/phase0-6-feature-inventory.csv`, branch `feature/phase0-foundation-closure`, commit `6084ca3fd645f8e9f69054bbef75b270cf3dd8bf`, blob `20afe2e9bc3cb71f29e942b505cb6959f213072b`.
+- `master-feature-inventory.csv`: 173 feature rows (Phases 0–6), initially sourced from API repository `docs/phase0-6-feature-inventory.csv`, branch `feature/phase0-foundation-closure`, commit `6084ca3fd645f8e9f69054bbef75b270cf3dd8bf`, blob `20afe2e9bc3cb71f29e942b505cb6959f213072b`. Reconciled on 1 Dec 2026 against the `whisper-consolidated.zip` Android/API/Web patches and their documented acceptance limits.
 - `automation-590-scenario-traceability.csv`: 590 scenario rows, copied without semantic edits from Android repository `docs/android-p0-6-590-scenario-traceability.csv`, branch `test/android-phase-wise-feature-coverage`, commit `7d0014a1181777be4cf9da93e1bdea6cd87551eb`, blob `0e6b5d7168c7eb90a86e99529c1b617c2da9796c`.
 
 ## Current row-level counts
 
-Feature inventory: 173 rows.
-- Partial: 70
-- Implemented: 86
+Feature inventory: 173 rows (reconciled against the 1 Dec consolidated ZIP).
+- Partial: 69
+- Implemented: 88
 - Pending: 13
-- Unverified: 1
+- Unverified: 0
 - Deferred: 2
 - Not implemented: 1
 
@@ -30,6 +30,24 @@ The three code changes in the 1 December consolidated handover have been merged 
 | API | `feature/phase4-6-consolidated` | `feature/phase6-location-intelligence` | Merged by PR #1; merge commit `44979b0`. Ruff, format, pytest and local Supabase Phase 6 location/venue/event acceptance passed on PR and post-merge CI. Browser acceptance was skipped because `PHASE5_CROSS_REPO_TOKEN` was unavailable. |
 | Web | `feature/phase6-consolidated` | `feature/phase6-location-intelligence` | Merged by PR #1; merge commit `19e0850`. ESLint, TypeScript, production build and Playwright browser acceptance passed on validation run `46643582372`; post-merge push CI also completed successfully (run `46644037094`). Temporary validation-only PR #2 was closed without merging. |
 | API tracker patch | `docs/tracker-phase4-status` | `feature/phase0-foundation-closure` | Not merged. The branch is 2 commits ahead and 2 behind; keep the central tracker in this repository authoritative rather than merging the divergent API source copy. |
+
+### ZIP feature-level changes reflected in the canonical inventory
+
+The 1 Dec `whisper-consolidated.zip` contains 4 Android commits, 3 API commits, 1 Web commit and a separate API Phase 4 tracker patch. The canonical inventory now records the impact across 23 feature IDs:
+
+| Phase | Feature IDs | What the ZIP adds | Tracker treatment |
+| --- | --- | --- | --- |
+| 1 | P1-32 | Android notice when speaker labels are unavailable | Partial; Android implementation/test added, cross-client parity remains |
+| 2 | P2-02, P2-03 | Android entity/date/speaker/meeting filter logic | Partial; UI wiring and synced-data facets remain |
+| 2 | P2-04, P2-05 | True silence detection/skip toggle; decoded waveform, tap-to-seek and trim shading | **Implemented**; physical-device/UI acceptance remains |
+| 2 | P2-06, P2-08 | Non-destructive trim and WAV export of selected range | Partial; highlight UI/server clip support remains |
+| 3 | P3-07 | Android multi-meeting report mode with evidence citations, source playback, save/copy/Markdown share | Partial; iOS report UI and live GPU validation remain |
+| 3 | P3-13, P3-14 | Android Analyze/Ask displays model-flagged unanswered questions and possible contradictions | Partial; live quality evaluation remains; this is not ingestion-time contradiction detection |
+| 4 | P4-11, P4-16, P4-21–P4-24 | API decision conflicts/dashboard, priorities, promise-to-delivery, risks and escalation suggestions | Partial; Phase 4 migration/staging validation, Web UI and real-data evaluation remain |
+| 5 | P5-11, P5-12, P5-17, P5-22 | Android My Actions, notification/push client, approval controls, audit and rollback proposals | Partial; live API, Firebase sender/configuration and actual rollback/delivery remain |
+| 6 | P6-03, P6-04, P6-08 | Saved venues, tile-free in-record map and conference/offsite events with per-day briefing across Android/API/Web | Partial; device and integrated cross-platform acceptance remain |
+
+Only P2-04 and P2-05 moved from Partial to Implemented. P1-32 moved from Unverified to Partial. The remaining ZIP-affected rows stay Partial because the ZIP's own handover explicitly lists incomplete UI, provider configuration, migrations, device or real-data acceptance. This is an implementation-status tracker, not a claim that all acceptance is complete.
 
 ### Remaining validation and integration constraints
 
