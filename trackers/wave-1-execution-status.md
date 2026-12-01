@@ -48,7 +48,7 @@
 
 ## CI and acceptance evidence
 
-- API main CI 46701943567: quality/tests, Phase 0 security, browser acceptance and Git-free worker artifact packaging passed. P6 local Supabase acceptance initially failed because port 54322 was already in use; the failed job was queued for retry. Worker artifact ID 15516047033 is available for seven days.
+- API main CI 46701943567: all four jobs passed after retry — quality/tests, Phase 0 security, P6 local Supabase acceptance and Web browser acceptance. The first P6 attempt hit a transient port-54322 conflict; its rerun passed. Git-free worker artifact ID 15516047033 is available for seven days.
 - Web PR #6 CI 46700332737: lint, typecheck, build and Playwright passed.
 - Web main CI 46701586428: lint, typecheck, build and Playwright passed after the stable API URL correction.
 - Android PR #3 CI 46698469646: unit tests, lint and APK build passed.
