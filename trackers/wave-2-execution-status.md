@@ -59,12 +59,12 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 ### Active feature — P2-21
 
 - API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/10 — merged to `main` (merge commit `4020594`)
-- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/9
+- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/9 — merged to `main` (merge commit `5b1efcf`)
 - API changes: owner-scoped `PUT /api/v1/notes/templates/{template_id}`, validation schema, repository update method, and API tests for success, missing/non-owned template and invalid payload.
 - Web changes: custom-template edit form, owner-created template list, delete confirmation and API wiring; built-in templates remain read-only.
-- API CI: all four jobs passed (quality/tests, Web browser acceptance, local Supabase Phase 0 security and P6 local Supabase). API PR #10 merged to `main`.
-- Web latest CI: lint/typecheck/production build queued at update time.
-- API change is merged. Web PR #9 remains open; lint/typecheck/build passed and Playwright browser acceptance is still running. P2-21 remains Partial until Web merge and acceptance complete; no Vercel deployment was triggered.
+- API CI: all four jobs passed (quality/tests, Web browser acceptance, local Supabase Phase 0 security and P6 local Supabase).
+- Web CI: lint/typecheck/production build and browser acceptance both passed.
+- Both API and Web PRs are merged. P2-21 remains Partial only for targeted authenticated CRUD interaction coverage; no Vercel deployment was triggered.
 
 
 
