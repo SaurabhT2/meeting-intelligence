@@ -4,14 +4,14 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 | Phase | Total | Implemented | Partial | Pending | Deferred | Unverified | Not implemented |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Phase 0 | 22 | 7 | 15 | 0 | 0 | 0 | 0 |
+| Phase 0 | 22 | 8 | 14 | 0 | 0 | 0 | 0 |
 | Phase 1 | 35 | 25 | 8 | 2 | 0 | 0 | 0 |
 | Phase 2 | 39 | 25 | 6 | 8 | 0 | 0 | 0 |
 | Phase 3 | 19 | 8 | 6 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 25 | 0 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
-| **Total** | **173** | **110** | **47** | **13** | **2** | **0** | **1** |
+| **Total** | **173** | **111** | **46** | **13** | **2** | **0** | **1** |
 
 ## Wave 1 closure update (2 Dec 2026)
 
@@ -34,7 +34,7 @@ Supporting cross-wave closures completed during this effort:
 
 | Feature | Status | Evidence / remaining gate |
 |---|---|---|
-| P0-14 | Partial | iOS PR #11 notes consent, Android PR #14 notes consent and Web PR #26 notes consent are merged. iOS auto-summary disclosure refresh is in PR #13; retention wording must remain consistent with P0-19. |
+| P0-14 | Implemented | iOS upload/manual/automatic-notes disclosures, Android upload/live-chunk/notes disclosures and Web upload/notes disclosures are present. iOS PR #13 merged as `d53b520`; CI passed. Retention copy remains configuration-dependent. |
 | P0-19 | Partial | API PR #18 (`a0ebe91`) and Android PR #13 (`184c311`) are merged; API and Android CI passed. Marker retry is implemented; 24-hour retention and production runtime acceptance remain. Cleanup stays disabled. |
 | P1-28 | Partial | Live Supabase audit: 55/55 public tables RLS-enabled, private audio bucket, no direct anon SELECT grants; Auth leaked-password protection is disabled. See [P1-28 security assessment](p1-28-security-assessment.md). |
 | P3-15 | Implemented | API PR #17 and PR #19 merged; cross-owner Q&A, assistant-job, vector-chunk and saved-answer tests passed API CI run `46865437591`. |
@@ -51,17 +51,17 @@ Supporting cross-wave closures completed during this effort:
 
 The original execution allocation is a fixed baseline: Wave 1 (15), Wave 2 (16), Wave 3 (18) and Wave 4 (20), for 69 features. **Cell format: Completed / Remaining.** Completed means the canonical feature status is Implemented; Remaining means it is not yet Implemented (Partial, Pending, Deferred or Not implemented). The **Remaining** column is the live outstanding count and must decrease as features move to Implemented. The original allocation is retained only for traceability. Counts below are recalculated from the current 2 Dec 2026 master inventory.
 
-**Overall: 22 completed; 47 remaining out of the original 69.**
+**Overall: 23 completed; 46 remaining out of the original 69.**
 
 | Wave | Phase 0 | Phase 1 | Phase 2 | Phase 3 | Phase 4 | Phase 5 | Phase 6 | Original allocation | Completed | Remaining |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Wave 1 | 5 / 7 | 1 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 | 15 | 6 | **9** |
-| Wave 2 | 0 / 7 | 0 / 2 | 6 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 16 | 6 | **10** |
+| Wave 2 | 1 / 6 | 0 / 2 | 6 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 16 | 7 | **9** |
 | Wave 3 | 0 / 0 | 0 / 4 | 2 / 4 | 2 / 6 | 0 / 0 | 0 / 0 | 0 / 0 | 18 | 4 | **14** |
 | Wave 4 | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 0 | 6 / 0 | 0 / 8 | 0 / 3 | 20 | 6 | **14** |
-| **Total** | **5 / 15** | **1 / 8** | **8 / 6** | **2 / 6** | **6 / 0** | **0 / 9** | **0 / 3** | **69** | **22** | **47** |
+| **Total** | **6 / 14** | **1 / 8** | **8 / 6** | **2 / 6** | **6 / 0** | **0 / 9** | **0 / 3** | **69** | **23** | **46** |
 
-**Reconciliation note:** The original Wave 2 allocation has 16 features; six are now Implemented and ten remain. The separate Wave 2 fast-track execution stream contains 15 features and is complete (15/15 implementation slices accepted): six belong to original Wave 2, three were pulled forward from original Wave 3 and six from original Wave 4. Therefore, the 15/15 fast-track result must not be mistaken for 15 completed features in the original Wave 2 allocation. The original allocation is retained in the master inventory's `Wave / priority` column; fast-track execution details remain in `wave-2-execution-status.md`.
+**Reconciliation note:** The original Wave 2 allocation has 16 features; seven are now Implemented and nine remain. The separate Wave 2 fast-track execution stream contains 15 features and is complete (15/15 implementation slices accepted): six belong to original Wave 2, three were pulled forward from original Wave 3 and six from original Wave 4. Therefore, the 15/15 fast-track result must not be mistaken for 15 completed features in the original Wave 2 allocation. The original allocation is retained in the master inventory's `Wave / priority` column; fast-track execution details remain in `wave-2-execution-status.md`.
 
 ### Original feature IDs by wave
 
@@ -78,7 +78,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 
 ### Phase 0 — 22 features
 
-<text>Implemented: 7 · Partial: 15</text>
+<text>Implemented: 8 · Partial: 14</text>
 
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P0-11 | iOS and Web integration verification | **Partial** | Web P0-14 PR #26 passed lint/typecheck/build and Playwright acceptance (`46864878290`); iOS P0-15 PR #12 passed Xcode build (`46865712078`). Authenticated API integration and physical-device/browser acceptance remain. |
 | P0-12 | Crash reporting and recording recovery | **Partial** | Local recovery markers and JVM tests are present; Android PR #13 and main CI passed unit/lint/build. Force-stop/process-crash and interrupted MediaRecorder file readability still require emulator/physical-device acceptance. No third-party crash SDK is used. |
 | P0-13 | Document processing data flows | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P0-14 | Privacy copy matches processing | **Partial** | iOS PR #11, Android PR #14 and Web PR #26 notes-processing confirmations are merged; iOS auto-summary copy refresh is in PR #13. Upload consent is present across clients. Retention wording remains tied to P0-19. See [P0-14 disclosure matrix](p0-14-privacy-disclosure-matrix.md). |
+| P0-14 | Privacy copy matches processing | **Implemented** | iOS PR #11 and PR #13, Android PR #14 and Web PR #26 disclosures are merged; all clients have upload and notes consent, Android live chunks are disclosed, and retention copy is configuration-dependent. See [P0-14 disclosure matrix](p0-14-privacy-disclosure-matrix.md). |
 | P0-15 | Feature flags and release configuration | **Partial** | API enforcement, Android/Web wiring and iOS PR #12 (`f6e8c1d`) are merged; iOS build run `46865712078` passed. Authenticated cross-client runtime flag flips and direct API-bypass acceptance remain. |
 | P0-16 | Record Phase 0 decisions | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-17 | Documentation matches code | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
