@@ -9,22 +9,39 @@
 - `master-feature-inventory.csv`: 173 feature rows (Phases 0–6), now including a row-level **Dependency / blocked on** field for every status, initially sourced from API repository `docs/phase0-6-feature-inventory.csv`, branch `feature/phase0-foundation-closure`, commit `6084ca3fd645f8e9f69054bbef75b270cf3dd8bf`, blob `20afe2e9bc3cb71f29e942b505cb6959f213072b`. Reconciled on 1 Dec 2026 against the `whisper-consolidated.zip` Android/API/Web patches and their documented acceptance limits.
 - `automation-590-scenario-traceability.csv`: 590 scenario rows, copied without semantic edits from Android repository `docs/android-p0-6-590-scenario-traceability.csv`, branch `test/android-phase-wise-feature-coverage`, commit `7d0014a1181777be4cf9da93e1bdea6cd87551eb`, blob `0e6b5d7168c7eb90a86e99529c1b617c2da9796c`.
 
-## Current row-level counts — refreshed 1 Dec 2026
+## Current row-level counts — refreshed 2 Dec 2026
 
 Feature inventory: **173 unique feature IDs** across Phases 0–6. The phase-wise table is derived from the row-level CSV and all 173 rows have exactly one valid implementation status.
-- Implemented: 92
-- Partial: 65
+- Implemented: 107
+- Partial: 50
 - Pending: 13
 - Deferred: 2
 - Unverified: 0
 - Not implemented: 1
 
-The 590-scenario automation traceability file is a separate catalogue, not the denominator for feature implementation status. It contains 590 rows and 590 unique IDs:
+The 590-scenario automation traceability file is a separate catalogue, not the denominator for feature implementation status. It contains 590 rows and 590 unique IDs (recounted from the CSV on 2 Dec 2026):
 - BEING_AUTOMATED: 148
 - NOT_AUTOMATED: 412
 - AUTOMATED: 30
 
-## Main-branch integration and CI status — refreshed 1 Dec 2026
+
+## Four-wave plan — live outstanding counts (2 Dec 2026)
+
+The canonical inventory assigns 69 features to the original four waves. Counts below are derived from its `Wave / priority` and `Implementation status` columns; each row shows **Implemented / Remaining**.
+
+| Wave | Original allocation | Implemented | Remaining |
+|---|---:|---:|---:|
+| Wave 1 | 15 | 4 | **11** |
+| Wave 2 | 16 | 6 | **10** |
+| Wave 3 | 18 | 3 | **15** |
+| Wave 4 | 20 | 6 | **14** |
+| **Total** | **69** | **19** | **50** |
+
+The separate Wave 2 fast-track execution stream contains 15 features and is complete at **15/15 implementation slices accepted**. Those 15 comprise six features from the original Wave 2 allocation, three pulled forward from original Wave 3, and six from original Wave 4. Do not add the 15 fast-track items to the 69-feature denominator or count them as 15 original Wave 2 completions. The live phase-by-wave matrix is in [phase-wise-status.md](phase-wise-status.md).
+
+The stage-level delivery CSV retains the original cohort of 65 features that entered the Partial backlog: 15 have since moved to Implemented, and 50 remain Partial. It is a delivery-stage audit, not a second implementation-status source.
+
+## Main-branch integration and CI status — refreshed 2 Dec 2026
 
 Phase 0–6 integration is now present on main across API, Android, Web and iOS. The canonical feature statuses have not been bulk-promoted merely because code was merged; remaining product, platform, hosted workflow, device and real-data acceptance gaps remain explicit.
 
@@ -46,16 +63,16 @@ The 1 Dec `whisper-consolidated.zip` contains 4 Android commits, 3 API commits, 
 | Phase | Feature IDs | What the ZIP adds | Tracker treatment |
 | --- | --- | --- | --- |
 | 1 | P1-32 | Notice when speaker labels are unavailable | **Implemented** after Wave 1 added Web and iOS parity to the original Android implementation; Android unit test, Web Playwright and iOS build CI passed. Physical UI acceptance remains. |
-| 2 | P2-02, P2-03 | Android entity/date/speaker/meeting filter logic | Partial; UI wiring and synced-data facets remain |
+| 2 | P2-02, P2-03 | Android entity/date/speaker/meeting filter logic | **Implemented** across API, Android, Web and iOS; live hosted migration/release and physical-device validation remain separate gates |
 | 2 | P2-04, P2-05 | True silence detection/skip toggle; decoded waveform, tap-to-seek and trim shading | **Implemented**; physical-device/UI acceptance remains |
-| 2 | P2-06, P2-08 | Non-destructive trim and WAV export of selected range | Partial; highlight UI/server clip support remains |
+| 2 | P2-06, P2-08 | Non-destructive trim and WAV export of selected range | **Implemented** across API, Android, Web and iOS; physical-device validation and hosted deployment remain separate release gates |
 | 3 | P3-07 | Android multi-meeting report mode with evidence citations, source playback, save/copy/Markdown share | Partial; iOS report UI and live GPU validation remain |
 | 3 | P3-13, P3-14 | Android Analyze/Ask displays model-flagged unanswered questions and possible contradictions | Partial; live quality evaluation remains; this is not ingestion-time contradiction detection |
-| 4 | P4-11, P4-16, P4-21–P4-24 | API decision conflicts/dashboard, priorities, promise-to-delivery, risks and escalation suggestions | Partial; merged-branch local shim harness is documented passing (37 SQL + 33 API E2E checks); hosted schema migration is now applied and catalog-verified, while Web UI and real-data evaluation remain |
+| 4 | P4-11, P4-16, P4-21–P4-24 | API decision conflicts/dashboard, priorities, promise-to-delivery, risks and escalation suggestions | **Implemented** in the canonical inventory after API/Web workflows and configured acceptance were completed; real-meeting precision/recall remains a quality/release gate, not an implementation-status blocker |
 | 5 | P5-11, P5-12, P5-17, P5-22 | Android My Actions, notification/push client, approval controls, audit and rollback proposals | Partial; live API, Firebase sender/configuration and actual rollback/delivery remain |
 | 6 | P6-03, P6-04, P6-08 | Saved venues, tile-free in-record map and conference/offsite events with per-day briefing across Android/API/Web | Partial; device and integrated cross-platform acceptance remain |
 
-At initial ZIP reconciliation, P2-04/P2-05 moved to Implemented and P1-32 moved from Unverified to Partial. Subsequent Wave 1 work completed P1-32 across Android, Web and iOS, so it is now Implemented. The remaining ZIP-affected rows stay Partial because their handover lists incomplete UI, provider configuration, migrations, device or real-data acceptance. This is an implementation-status tracker, not a claim that all acceptance is complete.
+At initial ZIP reconciliation, P2-04/P2-05 moved to Implemented and P1-32 moved from Unverified to Partial. Subsequent work completed P1-32 across Android, Web and iOS. Since that initial audit, P2-02/P2-03, P2-06/P2-08 and all six listed Phase 4 features have also advanced to Implemented in the canonical inventory. The remaining ZIP-affected Partial rows are P3-07/P3-13/P3-14, P5-11/P5-12/P5-17/P5-22 and P6-03/P6-04/P6-08. Physical-device, provider, hosted-release and real-data quality gates remain separately recorded; an Implemented status is not a blanket production release sign-off.
 
 ### Remaining validation and integration constraints — refreshed 1 Dec 2026
 
@@ -67,7 +84,7 @@ At initial ZIP reconciliation, P2-04/P2-05 moved to Implemented and P1-32 moved 
 - **Real-world acceptance:** no complete authenticated, real-meeting, multi-platform recording-to-intelligence E2E has been evidenced. Physical-device acceptance remains separate from hosted CI.
 - **Deployment boundary:** no Vercel deployment was triggered.
 
-Feature statuses remain evidence-based. Phase 4 rows P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24 remain Partial because Web UI and/or real-meeting evaluation are open despite hosted schema migrations now being applied. Phase 6 rows P6-03, P6-04 and P6-08 remain Partial because physical-device, visual, time-zone and integrated cross-platform acceptance remain open.
+Current feature status is governed by the canonical inventory: P4-11, P4-16 and P4-21–P4-24 are Implemented; their real-meeting precision/recall evaluation remains a separate quality gate. P6-03, P6-04 and P6-08 remain Partial because physical-device, visual, time-zone and integrated cross-platform acceptance remain open.
 
 ## Known aggregate discrepancy
 
@@ -80,7 +97,7 @@ The 30 November workbook's eight sheets are preserved under [source-workbook-sna
 ## Additional phase-summary discrepancies
 
 
-The workbook's Phase 0 summary is 1 Implemented / 21 Partial versus 2 / 20 in the canonical feature CSV. The workbook's Phase 6 summary is 7 Implemented / 3 Partial, which matches the canonical feature CSV. The phase-wise dashboard is recomputed from the canonical 173-row feature CSV. The workbook sheets remain unchanged historical snapshots until a reviewed workbook refresh is prepared.
+The workbook's Phase 0 summary is a historical snapshot (1 Implemented / 21 Partial); the current canonical feature CSV is 5 Implemented / 17 Partial. The workbook's Phase 6 summary is 7 Implemented / 3 Partial, which matches the canonical feature CSV. The phase-wise dashboard is recomputed from the canonical 173-row feature CSV. The workbook sheets remain unchanged historical snapshots until a reviewed workbook refresh is prepared.
 
 ## Update rules
 
@@ -93,6 +110,8 @@ The workbook's Phase 0 summary is 1 Implemented / 21 Partial versus 2 / 20 in th
 7. Keep historical source copies in their original repositories until migration/reconciliation is explicitly approved.
 
 ## Feature-by-feature audit of the 23 consolidated IDs (1 Dec 2026)
+
+> Historical audit snapshot. Status conclusions below describe the evidence available on 1 Dec 2026 and are superseded by the live `master-feature-inventory.csv` and `phase-wise-status.md` for current implementation status.
 
 This audit initially inspected the consolidated Phase 6 development branches, implementation files, focused tests and recorded CI runs; the integrations are now on platform main branches. It does not treat a code merge or a green build as end-to-end acceptance. At initial ZIP reconciliation, P2-04/P2-05 were already Implemented and P1-32 was Partial. Subsequent Wave 1 work completed P1-32 across Android, Web and iOS; it is now Implemented. The remaining 20 ZIP-affected rows remain Partial because their product, platform, hosted-environment or acceptance gaps are still open.
 
@@ -114,7 +133,7 @@ CI evidence checked in this audit: Android 46643246788 and 46644202951; API 4664
 
 ## Partial-feature delivery stage tracker
 
-The stage-level breakdown for every feature currently marked `Partial` is maintained in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) (65 feature rows). It tracks development, merge-to-main, automated testing, deployment, acceptance, an explicit **Dependency / blocked on** column for the concrete prerequisite still preventing closure, and the next action/evidence separately. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
+The stage-level breakdown in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) retains the original cohort of 65 features that entered the Partial backlog. Fifteen of those features have since moved to Implemented and 50 remain Partial in the canonical inventory. The CSV tracks development, merge-to-main, automated testing, deployment, acceptance, an explicit **Dependency / blocked on** column and next action/evidence. It is a delivery-stage audit, not an independent source for implementation status. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
 
 
 ### Phase 0 delivery-stage audit
@@ -158,7 +177,9 @@ No production application deployment is claimed. No Vercel deployment was trigge
 
 ## Full Phase 3–6 partial-feature audit — 1 Dec 2026
 
-The remaining **26 Partial features** across Phases 3–6 have now been individually audited and written to `partial-feature-delivery-status.csv`. The master inventory's test-execution evidence was refreshed without changing any implementation status. All work was committed to the central tracker repository's `main` branch.
+> Historical audit snapshot. The 26-feature count and phase breakdown below are as of 1 Dec 2026; use the current canonical inventory for today's status (19 Partial features across Phases 3, 5 and 6; Phase 4 has no Partial features).
+
+The remaining **26 Partial features** across Phases 3–6 had been individually audited and written to `partial-feature-delivery-status.csv`. The master inventory's test-execution evidence was refreshed without changing any implementation status. All work was committed to the central tracker repository's `main` branch.
 
 ### Phase 3 — 8 Partial features
 
