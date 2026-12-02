@@ -7,13 +7,13 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 | Phase 0 | 22 | 5 | 17 | 0 | 0 | 0 | 0 |
 | Phase 1 | 35 | 25 | 8 | 2 | 0 | 0 | 0 |
 | Phase 2 | 39 | 17 | 14 | 8 | 0 | 0 | 0 |
-| Phase 3 | 19 | 6 | 8 | 3 | 2 | 0 | 0 |
+| Phase 3 | 19 | 7 | 7 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 24 | 1 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
-| **Total** | **173** | **97** | **60** | **13** | **2** | **0** | **1** |
+| **Total** | **173** | **98** | **59** | **13** | **2** | **0** | **1** |
 
-**Wave 2 delivery snapshot (2 Dec 2026):** Five feature slices are accepted (P4-16, P4-21, P4-22, P4-23 and P4-24). Four are active (P2-02/P2-03 shared filter slice, P2-21, P3-17 and P4-11); eight are not yet started. The live work tracker is [wave-2-execution-status.md](wave-2-execution-status.md), with stage-level detail in [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv). Cross-client parity, trusted metadata and real-meeting quality evaluation remain explicit acceptance gates.
+**Wave 2 delivery snapshot (2 Dec 2026):** Six feature slices are accepted (P3-17, P4-16, P4-21, P4-22, P4-23 and P4-24). Three are active (P2-02/P2-03 shared filter slice, P2-21 and P4-11); six are not yet started. The live work tracker is [wave-2-execution-status.md](wave-2-execution-status.md), with stage-level detail in [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv). Cross-client parity, trusted metadata and real-meeting quality evaluation remain explicit acceptance gates.
 
 ## Feature-level status by phase — canonical 173-feature inventory
 
