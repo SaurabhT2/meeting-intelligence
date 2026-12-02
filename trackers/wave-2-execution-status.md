@@ -3,7 +3,7 @@
 **Updated:** 2 December 2026  
 **Purpose:** Run a parallel fast-track against the remaining Partial backlog while Wave 1's hardware, external receiver and approval gates continue independently.  
 **Selection rule:** Prefer features with substantial code already present, work that can be completed in owned repositories, shared vertical slices, and automated CI/browser acceptance. Do not wait for third-party OAuth credentials, production deployments, customer data or physical-device availability to make code progress.  
-**Canonical inventory snapshot (2 Dec 2026):** 173 features — 97 Implemented, 60 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
+**Canonical inventory snapshot (2 Dec 2026):** 173 features — 102 Implemented, 55 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
 **Wave 2 scope:** 15 existing Partial features. No feature is promoted to Implemented until its stated implementation and acceptance evidence passes.
 
 ## Execution summary
@@ -18,8 +18,8 @@
 
 | Order | Feature ID | Feature | Current implementation position | Dependency / blocked on | Wave 2 completion target |
 |---:|---|---|---|---|---|
-| 1 | P2-02 | Topic, participant, customer and project search | Android PR #6 and Web PR #17 merged. Existing owner-scoped folder/tag/speaker facets plus validated date/meeting/speaker search are delivered. Participant/customer/project/topic facets remain unsourced. | Define trusted synced participant/customer/project/topic metadata and complete API/iOS parity and authenticated acceptance. | Filter UI backed by trusted facets, API query contract tests, Android/Web/iOS parity and acceptance. |
-| 2 | P2-03 | Date, speaker and meeting filters | Android PR #6 and Web PR #17 merged. Web tests verify existing date/meeting/speaker query parameters and reject reversed date ranges before a request. | Android timezone/device acceptance and iOS filter parity. | Filter UX and tests for date boundaries, time zones, speaker and meeting criteria. |
+| 1 | P2-02 | Topic, participant, customer and project search | API PR #13, Android PR #7, iOS PR #6 and Web PR #21 merged. Search filters use active owner-scoped person/account/project/topic entities linked only through owner-reviewed confirmed/corrected observations; Android loads a bounded batch of confirmed facets. | None for implementation. Users must create entities and confirm/correct the relevant memory observations before those facets appear; hosted migration/release remains separate. | API owner-scope/contract tests, local migration acceptance, Android/Web/iOS parity and authenticated browser acceptance passed. |
+| 2 | P2-03 | Date, speaker and meeting filters | Android PR #6, Web PR #17 and iOS PR #6 merged. Android retains timezone-aware local-date/speaker/meeting filters; Web and iOS now expose date/meeting/speaker search parity. | None for implementation. Android emulator acceptance was skipped by CI; physical-device validation can remain a release follow-up. | Android timezone/date-boundary unit tests, Web authenticated Playwright filter acceptance and iOS CI build passed. |
 | 3 | P2-06 | Trim recording and audio highlights | Android trim sidecar and WAV slicing/export primitives exist; Web/iOS and server named-clip support not complete. | Build named highlight clip UI, persistent owner-scoped storage/share contract, and cross-client acceptance without modifying source audio. | Create/list/play/export named clips without modifying source audio; tests for bounds and persistence. |
 | 4 | P2-08 | Audio export and shareable clips | Android trimmed-range WAV export exists. | Complete server-side clip storage and share workflow with owner-scoped access. | End-to-end clip create/export/share tests; source recording remains immutable. |
 | 5 | P2-10 | Rename and correct speaker labels | Android speaker display-name overrides exist. | Define owner-scoped synchronization and Web/iOS parity. | Persist overrides across devices and render consistent labels; tests for isolation and conflict behavior. |
@@ -45,24 +45,27 @@
 
 ## First execution batch
 
-Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P2-08 as one clip vertical slice. These reuse existing Android/API foundations and are the best candidates for parallel code/test closure without waiting on external providers or hardware.
+Completed the P2-02/P2-03 search/filter vertical slice. Next execution batch: P2-06 and P2-08 as one clip vertical slice, reusing the existing Android/API foundations without waiting on external providers or hardware.
 
 ## Progress
 
 | Measure | Count |
 |---|---:|
 | Wave 2 scope | 15 |
-| Implemented and accepted in Wave 2 | 7 (P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23, P4-24) |
-| In progress | 1 (P2-02/P2-03 shared slice) |
-| Not started | 7 |
+| Implemented and accepted in Wave 2 | 10 (P2-02, P2-03, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23, P4-24) |
+| In progress | 0 |
+| Not started | 5 |
 
-### Active feature — P2-02 / P2-03
+### Completed feature — P2-02 / P2-03
 
-- Android PR: https://github.com/SaurabhT2/meeting-intelligence-android/pull/6 — merged to `main` (commit `37475b1`).
-- Wires search/status filtering into advanced recording filters and adds local-date range, speaker, folder, tag and synced-meeting-only controls.
-- Loads owner-scoped folder/tag/speaker metadata for the current recordings page; optional metadata failures do not hide recordings.
-- Participant/customer/project/topic are not exposed as controls yet: a verified synced metadata contract is still needed.
-- CI run 46792212117 passed unit tests, lint, debug APK assembly and 16 KB native-library alignment. Emulator acceptance was skipped by the workflow. Merged; no Vercel deployment or preview.
+- API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/13 — merged to `main` (commit `3ce5fb4`).
+- Android PR #6 (original date/speaker filters) and PR #7 (entity facets) merged; PR #7 merge commit `61df5f9`.
+- Web PR #17 (date/speaker/meeting filters) and PR #21 (entity filters) merged; PR #21 merge commit `4056853`.
+- iOS PR #6 merged (commit `c168315`), adding date, meeting, speaker, participant, customer, project and topic search filters.
+- P2-02 is backed by owner-confirmed memory entities: person = participant, account = customer, project = project, topic = topic. Only observations in `confirmed` or `corrected` review state are searchable; suggested/rejected extractions are excluded. The existing `/memory` workspace provides entity creation and observation review.
+- P2-03 has cross-client date/meeting/speaker parity. Android's timezone-aware date-boundary unit tests remain the local-date correctness gate; Web authenticated Playwright verifies the request contract and reversed-range guard.
+- API CI run 46807444632 passed Ruff lint/format, pytest, migration-version validation, local Supabase migration application, Phase 0 security, P6 and browser functional acceptance. Android CI run 46807171105 passed build/unit tests (emulator job skipped); iOS CI run 46807214211 passed; Web CI run 46807272249 passed lint, typecheck, production build and authenticated Playwright.
+- Accepted for implementation and automated acceptance. No Vercel deployment or preview was triggered; the additive Supabase migration is committed and locally validated but has not been applied to the hosted project.
 
 ### Completed feature — P2-21
 
