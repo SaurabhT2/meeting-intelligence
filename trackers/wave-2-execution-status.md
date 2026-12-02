@@ -3,7 +3,7 @@
 **Updated:** 2 December 2026  
 **Purpose:** Run a parallel fast-track against the remaining Partial backlog while Wave 1's hardware, external receiver and approval gates continue independently.  
 **Selection rule:** Prefer features with substantial code already present, work that can be completed in owned repositories, shared vertical slices, and automated CI/browser acceptance. Do not wait for third-party OAuth credentials, production deployments, customer data or physical-device availability to make code progress.  
-**Baseline:** 173 features — 92 Implemented, 65 Partial, 13 Pending, 2 Deferred, 1 Not implemented.  
+**Canonical inventory snapshot (2 Dec 2026):** 173 features — 97 Implemented, 60 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
 **Wave 2 scope:** 15 existing Partial features. No feature is promoted to Implemented until its stated implementation and acceptance evidence passes.
 
 ## Execution summary
@@ -31,7 +31,7 @@
 | 11 | P4-21 | Strategic priority tracking | Web workspace merged and accepted (PR #12); API lifecycle/owner-scope tests passed. | Complete — authenticated Web browser acceptance passed. | Create/list/transition priorities with history and owner isolation. |
 | 12 | P4-22 | Promise-to-delivery tracking | Authenticated Web analytics workspace merged and accepted (PR #16, commit 0ef45e1). | Complete — lint/typecheck/build and authenticated Playwright browser acceptance passed. | Show on-time/late/overdue/dropped and carry-forward metrics with date-boundary tests. |
 | 13 | P4-23 | Cross-meeting risk detection | API risk aggregation and owner-scoped review persistence merged (PR #12, b3016e4); Web evidence inbox and saved dismiss/resolve states merged (PR #18, b1cd1c8). | Real-meeting precision/recall evaluation against a reviewed risk label set. | Render owner-scoped risks with evidence and regression tests for aggregation. |
-| 14 | P4-11 | Decision contradiction detection | API conflict scan/list/review lifecycle exists. | Build Web conflict inbox with evidence comparison and confirm/dismiss actions. | Review conflicts from Web with source navigation, owner isolation and browser tests. |
+| 14 | P4-11 | Decision contradiction detection | API conflict scan/list/review lifecycle and Web conflict inbox/review controls are merged (Web PR #19). | Real-meeting precision/recall evaluation on a reviewed labeled dataset. | Review contradictions with evidence/source navigation and owner isolation. |
 | 15 | P4-24 | Commitment escalation suggestions | Web Escalations tab merged and accepted (PR #15, commit d5e2762). | Complete — lint/typecheck/build and authenticated Playwright browser acceptance passed before merge. | Generate/review/accept/dismiss/resolve suggestions in Web; no external message sending. |
 
 ## Delivery rules
@@ -75,6 +75,14 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 - Both API and Web PRs are merged. P2-21 remains Partial only for targeted authenticated CRUD interaction coverage; no Vercel deployment was triggered.
 
 
+
+### Active feature — P3-17
+
+- API draft PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/11 — branch `feature/wave2-p3-17-prompt-version-regression`.
+- Versions the grounded QA prompt to `phase3-grounded-qa-v2` and structured memory extraction prompt to `structured-notes-v2`.
+- Adds prompt-version metadata and regressions for exact citation validation, abstention on fabricated/mismatched citations, and legacy/active structured-note prompt versions.
+- Ruff lint and format passed in CI run 46805202081; 506 tests passed and one stale v1 expectation failed. That assertion has been corrected to v2; latest CI run 46805312939 is queued for the corrected head.
+- No deployment triggered.
 
 ### Active feature — P4-16
 
