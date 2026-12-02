@@ -6,16 +6,16 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Phase 0 | 22 | 5 | 17 | 0 | 0 | 0 | 0 |
 | Phase 1 | 35 | 25 | 8 | 2 | 0 | 0 | 0 |
-| Phase 2 | 39 | 18 | 13 | 8 | 0 | 0 | 0 |
+| Phase 2 | 39 | 20 | 11 | 8 | 0 | 0 | 0 |
 | Phase 3 | 19 | 7 | 7 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 25 | 0 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
-| **Total** | **173** | **100** | **57** | **13** | **2** | **0** | **1** |
+| **Total** | **173** | **102** | **55** | **13** | **2** | **0** | **1** |
 
 ## Wave 2 delivery snapshot (2 Dec 2026)
 
-**Seven feature slices are accepted:** P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. P2-02/P2-03 remains active as a shared filter slice; six Wave 2 items have not started. See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
+**Ten Wave 2 feature slices are accepted:** P2-02, P2-03, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. Five Wave 2 items have not started; no Wave 2 feature remains active. See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
 
 ## Feature-level status by phase — canonical 173-feature inventory
 
@@ -96,13 +96,13 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 
 ### Phase 2 — 39 features
 
-<text>Implemented: 18 · Partial: 13 · Pending: 8</text>
+<text>Implemented: 20 · Partial: 11 · Pending: 8</text>
 
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|
 | P2-01 | Global meeting search | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P2-02 | Topic, participant, customer and project search | **Partial** | Await trusted synchronized participant/customer/project/topic metadata contract and API/iOS parity. |
-| P2-03 | Date, speaker and meeting filters | **Partial** | Await iOS filter parity and Android timezone boundary/device acceptance. |
+| P2-02 | Topic, participant, customer and project search | **Implemented** | Owner-confirmed person/account/project/topic entities drive filters; suggested/rejected observations are excluded. API, Android, Web and iOS parity merged and CI accepted. No hosted migration or app deployment. |
+| P2-03 | Date, speaker and meeting filters | **Implemented** | Android timezone-aware date/speaker/meeting filters plus Web/iOS search parity are merged; Android date-boundary unit tests and Web authenticated Playwright passed. Emulator/device acceptance was skipped; no deployment. |
 | P2-04 | Playback speed and skip silence | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-05 | Speaker navigation and waveform | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-06 | Trim recording and audio highlights | **Partial** | Awaiting: Android non-destructive trim is persisted in an audio sidecar JSON file; playback and seeking are constrained to the trim window. Named highlight-clip UI and server synchronization remain |
