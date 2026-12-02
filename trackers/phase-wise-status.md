@@ -6,30 +6,30 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Phase 0 | 22 | 5 | 17 | 0 | 0 | 0 | 0 |
 | Phase 1 | 35 | 25 | 8 | 2 | 0 | 0 | 0 |
-| Phase 2 | 39 | 22 | 9 | 8 | 0 | 0 | 0 |
+| Phase 2 | 39 | 23 | 8 | 8 | 0 | 0 | 0 |
 | Phase 3 | 19 | 7 | 7 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 25 | 0 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
-| **Total** | **173** | **104** | **53** | **13** | **2** | **0** | **1** |
+| **Total** | **173** | **105** | **52** | **13** | **2** | **0** | **1** |
 
 ## Wave 2 delivery snapshot (2 Dec 2026)
 
-**Twelve Wave 2 feature slices are accepted:** P2-02, P2-03, P2-06, P2-08, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. P2-10 is active across API, Android, Web and iOS; two have not started (P2-17, P2-18). See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
+**Thirteen Wave 2 feature slices are accepted:** P2-02, P2-03, P2-06, P2-08, P2-10, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. No Wave 2 feature remains active; two have not started (P2-17, P2-18). See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
 
 ## Four-wave allocation — original 69-feature plan
 
 The original execution allocation is a fixed baseline: Wave 1 (15), Wave 2 (16), Wave 3 (18) and Wave 4 (20), for 69 features. **Cell format: Completed / Remaining.** Completed means the canonical feature status is Implemented; Remaining means it is not yet Implemented (Partial, Pending, Deferred or Not implemented). The **Remaining** column is the live outstanding count and must decrease as features move to Implemented. The original allocation is retained only for traceability. Counts below use the current 2 Dec 2026 master inventory.
 
-**Overall: 16 completed; 53 remaining out of the original 69.**
+**Overall: 17 completed; 52 remaining out of the original 69.**
 
 | Wave | Phase 0 | Phase 1 | Phase 2 | Phase 3 | Phase 4 | Phase 5 | Phase 6 | Original allocation | Completed | Remaining |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Wave 1 | 3 / 9 | 1 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 | 15 | 4 | **11** |
-| Wave 2 | 0 / 7 | 0 / 2 | 3 / 4 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 16 | 3 | **13** |
+| Wave 2 | 0 / 7 | 0 / 2 | 4 / 3 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 16 | 4 | **12** |
 | Wave 3 | 0 / 0 | 0 / 4 | 2 / 4 | 1 / 7 | 0 / 0 | 0 / 0 | 0 / 0 | 18 | 3 | **15** |
 | Wave 4 | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 0 | 6 / 0 | 0 / 8 | 0 / 3 | 20 | 6 | **14** |
-| **Total** | **3 / 17** | **1 / 8** | **5 / 9** | **1 / 7** | **6 / 0** | **0 / 9** | **0 / 3** | **69** | **16** | **53** |
+| **Total** | **3 / 17** | **1 / 8** | **6 / 8** | **1 / 7** | **6 / 0** | **0 / 9** | **0 / 3** | **69** | **17** | **52** |
 
 **Reconciliation note:** The original Wave 2 allocation has 16 features. The current Wave 2 fast-track execution tracker has 15 work items and includes features pulled forward from original Waves 3 and 4. Therefore, execution-stream progress (12 accepted, 1 in progress, 2 not started) must not be confused with original-plan Wave 2 completion (3 completed, 13 pending). The original allocation is retained in the master inventory's `Wave / priority` column; fast-track execution remains documented in `wave-2-execution-status.md`.
 
@@ -119,7 +119,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 
 ### Phase 2 — 39 features
 
-<text>Implemented: 22 · Partial: 9 · Pending: 8</text>
+<text>Implemented: 23 · Partial: 8 · Pending: 8</text>
 
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|
@@ -132,7 +132,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P2-07 | Folders, tags and categories | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-08 | Audio export and shareable clips | **Implemented** | API #14, Android #8, Web #22 and iOS #7 merged. Owner-scoped WAV/M4A objects, upload verification, deletion and 15-minute signed links are covered by automated acceptance. No Vercel deployment or hosted Supabase migration. |
 | P2-09 | Editable transcript | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P2-10 | Rename and correct speaker labels | **Partial** | Active — shared API and four-client correction UI in PRs; CI/acceptance pending |
+| P2-10 | Rename and correct speaker labels | **Implemented** | None for code implementation; hosted Supabase migration and application release remain separate |
 | P2-11 | Custom vocabulary and jargon | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-12 | Language-specific model selection | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-13 | Alternative ASR adapters | **Partial** | Awaiting: Additional ASR providers |
