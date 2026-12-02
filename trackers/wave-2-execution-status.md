@@ -70,7 +70,7 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 
 ### Active feature — P4-16
 
-- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/10
+- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/14 (rebased; earlier PR #10 closed due merge conflict after P4-21 merge)
 - Uses existing authenticated API endpoint `/api/v1/memory/decision-dashboard?stale_after_days=14`.
 - Added pending/stale/open-conflict/oldest-age metrics, an age-prioritised decision list, attention indicators and a link to the full decision ledger.
 - Added authenticated Playwright coverage; CI run is pending/starting.
@@ -79,7 +79,7 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 
 ### Active feature — P4-22
 
-- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/11
+- Web PR #11 was closed because P4-21 changed the shared E2E file after the original branch was cut. The delivery dashboard changes are preserved in `feature/wave2-p4-22-promise-delivery`; a clean PR will be opened after P4-16 and P4-24 land.
 - Uses the existing owner-scoped promise-to-delivery analytics API.
 - Adds reporting windows (30/90/180/365 days), on-time and delivery rates, outcome counts, overdue work, per-owner results and repeated carry-forward lineage.
 - Adds authenticated Playwright coverage.
