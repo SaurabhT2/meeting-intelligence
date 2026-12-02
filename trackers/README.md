@@ -41,7 +41,7 @@ The separate Wave 2 fast-track execution stream contains 15 features and is comp
 
 The stage-level delivery CSV retains the original cohort of 65 features that entered the Partial backlog: 15 have since moved to Implemented, and 50 remain Partial. It is a delivery-stage audit, not a second implementation-status source.
 
-## Main-branch integration and CI status — refreshed 2 Dec 2026
+## Main-branch integration and CI status — refreshed 1 Dec 2026
 
 Phase 0–6 integration is now present on main across API, Android, Web and iOS. The canonical feature statuses have not been bulk-promoted merely because code was merged; remaining product, platform, hosted workflow, device and real-data acceptance gaps remain explicit.
 
