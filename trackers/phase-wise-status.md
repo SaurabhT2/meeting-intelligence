@@ -8,7 +8,7 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 | Phase 1 | 35 | 25 | 8 | 2 | 0 | 0 | 0 |
 | Phase 2 | 39 | 17 | 14 | 8 | 0 | 0 | 0 |
 | Phase 3 | 19 | 6 | 8 | 3 | 2 | 0 | 0 |
-| Phase 4 | 26 | 19 | 6 | 0 | 0 | 0 | 1 |
+| Phase 4 | 26 | 23 | 2 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
 
