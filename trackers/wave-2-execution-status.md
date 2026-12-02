@@ -28,7 +28,7 @@
 | 8 | P2-21 | User-created templates | API PUT update endpoint and Web edit/delete controls committed on feature branches; draft PRs open in both repos. | API CI and Web typecheck/build/browser acceptance; then merge after green checks. | Owner-scoped CRUD with validation, Web edit/delete UX and regression tests. |
 | 9 | P3-17 | Prompt versioning and output validation | Initial prompt version and strict JSON/evidence validation exist. | Persist prompt version metadata and add malformed/fabricated/mismatched citation regression cases. | Version lifecycle plus golden-fixture regression tests; reject invalid evidence outputs. |
 | 10 | P4-16 | Pending decision dashboard | API aggregation endpoint exists. | Build Web dashboard and authenticated browser coverage. | Surface age buckets, stale decisions, open conflicts and throughput from owner-scoped API data. |
-| 11 | P4-21 | Strategic priority tracking | API lifecycle and append-only events exist. | Build Web workspace and linked source evidence. | Create/list/transition priorities with history and owner isolation. |
+| 11 | P4-21 | Strategic priority tracking | Web Strategic priorities tab committed: create, entity link, valid lifecycle transitions, notes and append-only status history; draft PR open. | Web lint/typecheck/build and authenticated browser acceptance; then merge. | Create/list/transition priorities with history and owner isolation. |
 | 12 | P4-22 | Promise-to-delivery tracking | Authenticated Web analytics workspace, reporting-window selector, outcome metrics, owner table and carry-forward lineage committed; draft PR open. | Web lint/typecheck/build and authenticated browser acceptance; then merge. | Show on-time/late/overdue/dropped and carry-forward metrics with date-boundary tests. |
 | 13 | P4-23 | Cross-meeting risk detection | API aggregation endpoint exists. | Build Web review surface with source evidence and review/dismiss semantics. | Render owner-scoped risks with evidence and regression tests for aggregation. |
 | 14 | P4-11 | Decision contradiction detection | API conflict scan/list/review lifecycle exists. | Build Web conflict inbox with evidence comparison and confirm/dismiss actions. | Review conflicts from Web with source navigation, owner isolation and browser tests. |
@@ -82,5 +82,13 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 - Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/11
 - Uses the existing owner-scoped promise-to-delivery analytics API.
 - Adds reporting windows (30/90/180/365 days), on-time and delivery rates, outcome counts, overdue work, per-owner results and repeated carry-forward lineage.
+- Adds authenticated Playwright coverage.
+- CI pending; no deployment triggered.
+
+
+### Active feature — P4-21
+
+- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/12
+- Adds priority creation with optional entity linking, lifecycle transitions using the backend's valid transition matrix, optional transition notes and append-only status history.
 - Adds authenticated Playwright coverage.
 - CI pending; no deployment triggered.
