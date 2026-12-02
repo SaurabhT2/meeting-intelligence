@@ -20,24 +20,9 @@ Repository: `SaurabhT2/meeting-workspace-ios`
 - The iOS UI does not state a fixed audio/transcript retention period. Do not invent one; the approved retention policy and user-facing wording must be supplied/verified before closure.
 - The iOS workflow on the inspected branch is configured to run syntax validation, Info.plist validation and an Xcode simulator build. No fresh run for a P0-14 patch exists because the repository is archived and code writes are blocked.
 
-### Android
+### Android and Web
 
-Repository: `SaurabhT2/voice-transcriber-android`
-
-- GitHub repository metadata reports `archived: true`; GitHub rejects code writes to this repository.
-- `app/src/main/java/com/saurabhtiwari/voicetranscriber/MainActivity.kt` contains a Shared GPU upload confirmation. It states that original audio leaves the phone, is uploaded to the private Meeting Intelligence workspace and is processed by the configured GPU worker; transcript and meeting metadata are also stored in the workspace.
-- The live transcript control says that 30-second pieces are sent to the PC while recording. This is a useful disclosure but does not describe the configured live-chunk processing/retention policy or a retention duration.
-- The Generate/Regenerate meeting-notes action calls the notes workflow directly. `ViewModels.kt` queues notes generation through the backend; the UI does not show a point-of-action disclosure that transcript content is sent to the notes-processing service.
-- Therefore Android upload consent is present, but notes-processing and retention disclosures are incomplete. No source change can be made while the repository remains archived.
-
-### Web
-
-Repository: `SaurabhT2/whisper-platform-web`
-
-- GitHub repository metadata reports `archived: true`; the repository is read-only.
-- The current PR inventory surfaced PRs #1–#4; it did not surface the claimed upload-consent PR #5 or notes-disclosure PR #6. PR #4 is the Phase 6 location workspace, not a P0-14 privacy change.
-- The previously recorded Web PR #5/#6 evidence therefore cannot be treated as current verified evidence. Source paths and merged commit evidence must be reconciled when the repository is writable.
-
+The canonical inventory currently records Android per-upload confirmation and transcript-to-notes disclosure, and Web upload-consent and notes-disclosure PR evidence. Those references were not revalidated against current source and CI during this audit. Treat them as historical evidence, not as proof of current cross-client acceptance. Refresh source paths, merged PRs and CI runs before closing P0-14.
 
 ### Live-chunk and retention
 
@@ -61,10 +46,10 @@ P0-14 must describe the actual processing path for every client that exposes it:
 
 | Surface | Required disclosure | Audit result |
 |---|---|---|
-| Android Shared GPU upload | Explicit upload consent, private destination, transcription processing | **Confirmed in MainActivity.kt**; retention period absent |
-| Android live chunks | Audio leaves device during live capture; shared transcription processing; retention | 30-second pieces-to-PC disclosure exists; processing/retention detail incomplete |
-| Web upload | Explicit upload consent, private destination, transcription processing | Unverified; claimed PR #5 not found in current PR inventory; repo archived |
-| Web notes | Transcript sent to notes-processing service | Unverified; claimed PR #6 not found in current PR inventory; repo archived |
+| Android Shared GPU upload | Explicit upload consent, private destination, transcription processing | Historical tracker evidence exists; source/CI refresh required |
+| Android live chunks | Audio leaves device during live capture; shared transcription processing; retention | Not revalidated in this audit |
+| Web upload | Explicit upload consent, private destination, transcription processing | Historical tracker evidence exists; source/CI refresh required |
+| Web notes | Transcript sent to notes-processing service | Historical tracker evidence exists; source/CI refresh required |
 | iOS upload | Point-of-upload confirmation and processing destination | **Gap confirmed** |
 | iOS notes | Point-of-action transcript-processing disclosure | **Gap confirmed** |
 | All applicable clients | Retention copy matches enforced server policy | **Open; P0-19 dependency** |
