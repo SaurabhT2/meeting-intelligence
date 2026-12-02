@@ -17,6 +17,27 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 **Twelve Wave 2 feature slices are accepted:** P2-02, P2-03, P2-06, P2-08, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. P2-10 is active across API, Android, Web and iOS; two have not started (P2-17, P2-18). See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
 
+## Four-wave allocation — original 69-feature plan
+
+The original execution allocation is preserved as Wave 1 (15), Wave 2 (16), Wave 3 (18) and Wave 4 (20). **Cell format: Completed / Pending.** Completed means the canonical feature status is Implemented; Pending includes Partial, Pending, Deferred and Not implemented. Counts below use the current 2 Dec 2026 master inventory.
+
+| Wave | Phase 0 | Phase 1 | Phase 2 | Phase 3 | Phase 4 | Phase 5 | Phase 6 | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Wave 1 | 3 / 7 | 1 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 | **4 / 8** |
+| Wave 2 | 0 / 6 | 0 / 2 | 3 / 5 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | **3 / 13** |
+| Wave 3 | 0 / 0 | 0 / 4 | 2 / 4 | 1 / 7 | 0 / 0 | 0 / 0 | 0 / 0 | **3 / 15** |
+| Wave 4 | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 0 | 6 / 0 | 0 / 8 | 0 / 3 | **6 / 14** |
+| **Total** | **3 / 14** | **1 / 7** | **5 / 10** | **1 / 7** | **6 / 0** | **0 / 9** | **0 / 3** | **16 / 50** |
+
+**Reconciliation note:** The original Wave 2 allocation has 16 features. The current Wave 2 fast-track execution tracker has 15 work items and includes features pulled forward from original Waves 3 and 4. Therefore, execution-stream progress (12 accepted, 1 in progress, 2 not started) must not be confused with original-plan Wave 2 completion (3 completed, 13 pending). The original allocation is retained in the master inventory's `Wave / priority` column; fast-track execution remains documented in `wave-2-execution-status.md`.
+
+### Original feature IDs by wave
+
+- **Wave 1 (15):** P0-03, P5-20, P0-17, P0-13, P0-21, P1-32, P0-11, P0-22, P0-01, P0-12, P0-04, P1-03, P0-07, P0-09, P0-15.
+- **Wave 2 (16):** P0-08, P1-16, P2-17, P2-10, P2-02, P2-03, P2-21, P2-15, P2-18, P0-14, P0-06, P0-19, P0-20, P0-05, P0-18, P1-28.
+- **Wave 3 (18):** P1-07, P1-08, P1-17, P1-21, P2-06, P2-08, P2-13, P2-29, P2-32, P2-35, P3-17, P3-15, P3-16, P3-13, P3-14, P3-07, P3-02, P3-08.
+- **Wave 4 (20):** P4-16, P4-11, P4-21, P4-22, P4-23, P5-11, P5-12, P5-13, P5-14, P5-15, P5-16, P5-17, P5-22, P4-24, P6-03, P6-04, P6-08, P1-27, P2-27, P0-02.
+
 ## Feature-level status by phase — canonical 173-feature inventory
 
 Every feature row below is sourced from `master-feature-inventory.csv`. Dependencies are taken from the canonical inventory. A merged implementation remains distinct from real-data, physical-device, operational and release acceptance.
