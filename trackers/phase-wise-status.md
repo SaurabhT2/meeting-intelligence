@@ -15,7 +15,7 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 ## Wave 2 delivery snapshot (2 Dec 2026)
 
-**Ten Wave 2 feature slices are accepted:** P2-02, P2-03, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. Five Wave 2 items have not started; no Wave 2 feature remains active. See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
+**Ten Wave 2 feature slices are accepted:** P2-02, P2-03, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. Two are active (P2-06/P2-08, shared audio-clip vertical slice); three have not started (P2-10, P2-17, P2-18). See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
 
 ## Feature-level status by phase — canonical 173-feature inventory
 
@@ -105,9 +105,9 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P2-03 | Date, speaker and meeting filters | **Implemented** | Android timezone-aware date/speaker/meeting filters plus Web/iOS search parity are merged; Android date-boundary unit tests and Web authenticated Playwright passed. Emulator/device acceptance was skipped; no deployment. |
 | P2-04 | Playback speed and skip silence | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-05 | Speaker navigation and waveform | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P2-06 | Trim recording and audio highlights | **Partial** | Awaiting: Android non-destructive trim is persisted in an audio sidecar JSON file; playback and seeking are constrained to the trim window. Named highlight-clip UI and server synchronization remain |
+| P2-06 | Trim recording and audio highlights | **Partial** | Active: Android named-highlight UI and cloud sync (PR #8); owner-scoped API/private upload lifecycle (API PR #14); browser highlight creation (Web PR #22); iOS M4A clip creation (iOS PR #7). API full CI and Web Playwright remain open. |
 | P2-07 | Folders, tags and categories | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P2-08 | Audio export and shareable clips | **Partial** | Awaiting: Android can export the trimmed range as a WAV clip through the system file picker without altering the original recording. Server-side clip storage and broader shareable-clip workflows remain |
+| P2-08 | Audio export and shareable clips | **Partial** | Active: private WAV/M4A clip objects and 15-minute signed links in API PR #14; Android PR #8, Web PR #22 and iOS PR #7 implement clip upload/list/share/delete. API full CI and Web Playwright remain open. |
 | P2-09 | Editable transcript | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-10 | Rename and correct speaker labels | **Partial** | Awaiting: Web/iOS parity |
 | P2-11 | Custom vocabulary and jargon | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
