@@ -18,8 +18,8 @@
 
 | Order | Feature ID | Feature | Current implementation position | Dependency / blocked on | Wave 2 completion target |
 |---:|---|---|---|---|---|
-| 1 | P2-02 | Topic, participant, customer and project search | Android filter logic and API search primitives exist; list UI wiring and synced facet data remain. | Connect existing filter state to the recordings list and source facets from synced workspace records; preserve owner scoping. | Android/Web filter UX, API query contract tests and authenticated browser/unit acceptance. |
-| 2 | P2-03 | Date, speaker and meeting filters | Android date-zone/speaker/meeting filter logic exists and is unit-tested. | Wire filters into the recordings list and align platform behavior/time-zone semantics. | Filter UX and tests for date boundaries, time zones, speaker and meeting criteria. |
+| 1 | P2-02 | Topic, participant, customer and project search | Android history filter UI and owner-scoped folder/tag/speaker metadata wiring in draft PR #6; participant/customer/project/topic remain unsourced pending a verified metadata contract. | PR #6 Android compile/unit/lint/APK/alignment gates; then authenticated list acceptance and metadata contract work. | Filter UI backed by trusted facets, API query contract tests, Android/Web/iOS parity and acceptance. |
+| 2 | P2-03 | Date, speaker and meeting filters | Android history screen now wires date range, speaker, folder/tag and synced-meeting-only controls to HistoryFilters; draft PR #6. | PR #6 Android compile/unit/lint/APK/alignment gates; then timezone/device acceptance and iOS parity. | Filter UX and tests for date boundaries, time zones, speaker and meeting criteria. |
 | 3 | P2-06 | Trim recording and audio highlights | Android non-destructive trim and WAV slicing primitives exist. | Complete named highlight-clip UX and durable synchronization contract. | Create/list/play/export named clips without modifying source audio; tests for bounds and persistence. |
 | 4 | P2-08 | Audio export and shareable clips | Android trimmed-range WAV export exists. | Complete server-side clip storage and share workflow with owner-scoped access. | End-to-end clip create/export/share tests; source recording remains immutable. |
 | 5 | P2-10 | Rename and correct speaker labels | Android speaker display-name overrides exist. | Define owner-scoped synchronization and Web/iOS parity. | Persist overrides across devices and render consistent labels; tests for isolation and conflict behavior. |
@@ -53,8 +53,16 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 |---|---:|
 | Wave 2 scope | 15 |
 | Implemented and accepted in Wave 2 | 4 (P4-16, P4-21, P4-22, P4-24) |
-| In progress | 1 (P2-21) |
-| Not started | 10 |
+| In progress | 3 (P2-02/P2-03 shared slice, P2-21) |
+| Not started | 8 |
+
+### Active feature — P2-02 / P2-03
+
+- Android draft PR: https://github.com/SaurabhT2/meeting-intelligence-android/pull/6 — branch `feature/wave2-p2-02-p2-03-history-filter-ui`.
+- Wires search/status filtering into advanced recording filters and adds local-date range, speaker, folder, tag and synced-meeting-only controls.
+- Loads owner-scoped folder/tag/speaker metadata for the current recordings page; optional metadata failures do not hide recordings.
+- Participant/customer/project/topic are not exposed as controls yet: a verified synced metadata contract is still needed.
+- First CI attempt exposed missing facet-map plumbing and two Compose imports; the fixes are pushed and a rerun is in progress. Not merged; no deployment.
 
 ### Active feature — P2-21
 
