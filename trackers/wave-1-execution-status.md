@@ -3,7 +3,7 @@
 **Updated:** 2 December 2026  
 **Scope:** The 15 features in the approved Wave 1 execution order from the original 69 Partial-feature backlog.  
 **Progress:** 4 of 15 Wave 1 features are now Implemented. The other 11 retain explicit acceptance, approval, runtime or implementation gates.  
-**Canonical inventory:** 173 features — 92 Implemented, 65 Partial, 13 Pending, 2 Deferred, 1 Not implemented (verified against all 173 rows in `master-feature-inventory.csv` on 2 December 2026).
+**Canonical inventory:** 173 features — 107 Implemented, 50 Partial, 13 Pending, 2 Deferred, 1 Not implemented (verified against all 173 rows in `master-feature-inventory.csv` on 2 December 2026).
 
 ## Execution summary
 
@@ -16,7 +16,7 @@
 - No Vercel deployment or preview deployment was triggered.
 - **2 December CI reconciliation:** API P0-15 PR check run 46720085210 is fully green across quality/tests, Phase 0 security, Phase 6 local Supabase and Web browser acceptance; iOS P0-15 build run 46706163049 is green. This advances CI evidence only: PR merge state and authenticated runtime/fail-closed acceptance have not been independently verified.
 - **P0-03 expiry soak:** run 46716580246 is complete, but its dedicated two-hour signed-upload expiry job 142890178619 failed at the actual expiry-soak step. Other jobs in that run passed. P0-03 remains open; diagnose the failed step and rerun the isolated local Supabase soak. Do not use hosted Supabase.
-- The Partial-feature delivery audit now has a **Dependency / blocked on** column for all 65 Partial features; 65 unique IDs and 11 columns were validated.
+- The delivery-stage audit retains the original cohort of 65 features that entered the Partial backlog: 15 have since advanced to Implemented and 50 remain Partial in the canonical inventory. All 65 rows retain the **Dependency / blocked on** and delivery-stage evidence columns.
 
 ## Feature-level status
 
