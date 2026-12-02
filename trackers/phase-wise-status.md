@@ -13,6 +13,8 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
 | **Total** | **173** | **97** | **60** | **13** | **2** | **0** | **1** |
 
+**Wave 2 delivery snapshot (2 Dec 2026):** Five feature slices are accepted (P4-16, P4-21, P4-22, P4-23 and P4-24). Four are active (P2-02/P2-03 shared filter slice, P2-21, P3-17 and P4-11); eight are not yet started. The live work tracker is [wave-2-execution-status.md](wave-2-execution-status.md), with stage-level detail in [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv). Cross-client parity, trusted metadata and real-meeting quality evaluation remain explicit acceptance gates.
+
 ## Feature-level status by phase — canonical 173-feature inventory
 
 Every feature row below is sourced directly from `master-feature-inventory.csv`. Dependencies are taken from the canonical inventory. A merged implementation remains distinct from real-data, physical-device, operational and release acceptance.
