@@ -82,7 +82,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|
-| P0-01 | Android live transcription V1 | **Partial** | Awaiting: Multi-device and supported-Android-version acceptance; final release gates |
+| P0-01 | Android live transcription V1 | **Partial** | Android live capture/chunk pipeline and unit/build checks pass; Samvad emulator acceptance is enabled on trusted main pushes and run `46867061925` is pending. Multi-device and supported-Android-version matrix remain. |
 | P0-02 | Live-chunk backend E2E | **Partial** | Awaiting: Run scripts/accept_live_chunk_pipeline.py with consent-cleared speech audio, an authenticated test user and the local GPU worker; verify session closure, detected language, every chunk terminal/succeeded with non-empty text, then verify Android live/final transcript. Chunk-window logic and index-contiguity checks are covered by committed tests; the E2E script now rejects HTTP 409 duplicate uploads/rows rather than counting them as successful, with explicit status-contract tests |
 | P0-03 | Migrations, RLS and storage policies | **Implemented** | Two-hour local Supabase expiry soak passed in API PR #7 CI run `46842448160`; expired token rejected and synthetic object cleanup passed. |
 | P0-04 | Offline recording and upload recovery | **Partial** | Android PR #16 adds deterministic tests for transient 503 retry, pending transcript preservation, final meeting/transcript ID persistence and retrying `LIVE_SESSION_NOT_CLOSED`; physical process-death, imported content-URI, retry-exhaustion and cancellation acceptance remain. |
@@ -103,7 +103,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P0-19 | Server-side live-chunk retention | **Partial** | API PR #18 (`a0ebe91`) and Android PR #13 (`184c311`) wire owner-validated final-transcript marking through offline sync; API and Android CI passed. Await 24-hour retention and production runtime acceptance; cleanup remains disabled. |
 | P0-20 | Golden-meeting evaluation set | **Partial** | Awaiting: Ten synthetic text-only fixtures exist; add consent-cleared/synthetic audio and approve languages plus human-review annotations before ASR-quality gates |
 | P0-21 | Parity scorecard baseline | **Implemented** | Owner-approved scoring standard and first 173-feature × Android/Web/iOS evidence matrix are committed in the parity-scorecard baseline files. Overall scorecard is Red under the automatic P0-03 security and P0-14 privacy override; close those gates and enrich feature-level evidence under their own IDs. |
-| P0-22 | Port hardening fixes to iOS | **Partial** | Current-main iOS hardening and feature-flag changes build successfully; physical-device recovery/security and cross-platform parity acceptance remain. |
+| P0-22 | Port hardening fixes to iOS | **Partial** | iOS PR #12 merged and current-main Xcode build passed; physical-device recovery/security and cross-platform parity acceptance remain. |
 
 ### Phase 1 — 35 features
 
