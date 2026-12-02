@@ -3,7 +3,7 @@
 **Updated:** 2 December 2026  
 **Purpose:** Run a parallel fast-track against the remaining Partial backlog while Wave 1's hardware, external receiver and approval gates continue independently.  
 **Selection rule:** Prefer features with substantial code already present, work that can be completed in owned repositories, shared vertical slices, and automated CI/browser acceptance. Do not wait for third-party OAuth credentials, production deployments, customer data or physical-device availability to make code progress.  
-**Canonical inventory snapshot (2 Dec 2026):** 173 features — 102 Implemented, 55 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
+**Canonical inventory snapshot (2 Dec 2026):** 173 features — 104 Implemented, 53 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
 **Wave 2 scope:** 15 existing Partial features. No feature is promoted to Implemented until its stated implementation and acceptance evidence passes.
 
 ## Execution summary
@@ -20,8 +20,8 @@
 |---:|---|---|---|---|---|
 | 1 | P2-02 | Topic, participant, customer and project search | API PR #13, Android PR #7, iOS PR #6 and Web PR #21 merged. Search filters use active owner-scoped person/account/project/topic entities linked only through owner-reviewed confirmed/corrected observations; Android loads a bounded batch of confirmed facets. | None for implementation. Users must create entities and confirm/correct the relevant memory observations before those facets appear; hosted migration/release remains separate. | API owner-scope/contract tests, local migration acceptance, Android/Web/iOS parity and authenticated browser acceptance passed. |
 | 2 | P2-03 | Date, speaker and meeting filters | Android PR #6, Web PR #17 and iOS PR #6 merged. Android retains timezone-aware local-date/speaker/meeting filters; Web and iOS now expose date/meeting/speaker search parity. | None for implementation. Android emulator acceptance was skipped by CI; physical-device validation can remain a release follow-up. | Android timezone/date-boundary unit tests, Web authenticated Playwright filter acceptance and iOS CI build passed. |
-| 3 | P2-06 | Trim recording and audio highlights | Android PR #8 adds named highlight authoring, exact-range WAV export, cloud sync and share-link actions. API PR #14 adds owner-scoped clip metadata, private upload sessions, completion checks and 15-minute signed downloads. Web PR #22 adds browser range selection and WAV creation; iOS PR #7 adds M4A export and clip management. | API PR #14 must pass full CI and merge before client PRs can be accepted. Cross-client UI and upload flows need their respective PR acceptance. | Create/list/export/share named clips without modifying source audio; validate time bounds, owner isolation, upload completion and persistence. |
-| 4 | P2-08 | Audio export and shareable clips | API PR #14 adds owner-scoped WAV/M4A object storage and expiring signed download links. Android PR #8, Web PR #22 and iOS PR #7 add clip upload, listing, share and delete flows. | API PR #14 full CI/merge; client PR acceptance, including Web Playwright and device-level upload/export checks. | End-to-end clip create/export/share tests; source recording remains immutable and share links expire. |
+| 3 | P2-06 | Trim recording and audio highlights | Completed across API, Android, Web and iOS. API PR #14 provides owner-scoped WAV/M4A clip metadata, private upload sessions, object-existence completion checks, signed download links and deletion. Android PR #8 provides named highlights, exact-range WAV export, cloud sync and share actions. Web PR #22 provides browser range selection and WAV creation; iOS PR #7 provides M4A export and clip management. | None for implementation. Android emulator acceptance was skipped; physical-device playback/export remains a release follow-up. Hosted Supabase migration and app deployment remain separate. | API owner/RLS and lifecycle tests; Android build/unit; Web lint/typecheck/build/Playwright; iOS Xcode build passed. Original recording remains immutable. |
+| 4 | P2-08 | Audio export and shareable clips | Completed across API, Android, Web and iOS. Authenticated users can create WAV/M4A clip objects, verify upload completion, list clips, obtain 15-minute signed download links and delete their clips. All client workflows are merged. | None for implementation. Deployment is not performed; API migration is not applied to the hosted Supabase project. | API full CI including pytest, local migrations, Phase 0 security and P6 acceptance; Android build/unit; Web authenticated Playwright; iOS Xcode build passed. |
 | 5 | P2-10 | Rename and correct speaker labels | Android speaker display-name overrides exist. | Define owner-scoped synchronization and Web/iOS parity. | Persist overrides across devices and render consistent labels; tests for isolation and conflict behavior. |
 | 6 | P2-17 | Bookmarks and timestamped highlights | API/Android persistence foundations exist. | Complete Web/iOS UI and timestamp-to-source navigation. | Create/list/delete bookmarks with source timestamp navigation and cross-client contract tests. |
 | 7 | P2-18 | Human text notes during recording | Persistence foundations exist. | Validate active-recording capture, timestamp association and recovery behavior. | Capture/edit notes during an active recording and preserve them through pause/resume/recovery. |
@@ -45,15 +45,15 @@
 
 ## First execution batch
 
-Completed P2-02/P2-03. The P2-06/P2-08 clip vertical slice is now active across API, Android, Web and iOS. The next execution batch after clip acceptance is P2-10 speaker-label correction.
+Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. Next execution batch: P2-10 speaker-label correction.
 
 ## Progress
 
 | Measure | Count |
 |---|---:|
 | Wave 2 scope | 15 |
-| Implemented and accepted in Wave 2 | 10 (P2-02, P2-03, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23, P4-24) |
-| In progress | 2 (P2-06, P2-08 — shared audio-clip vertical slice) |
+| Implemented and accepted in Wave 2 | 12 (P2-02, P2-03, P2-06, P2-08, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23, P4-24) |
+| In progress | 0 |
 | Not started | 3 (P2-10, P2-17, P2-18) |
 
 ### Completed feature — P2-02 / P2-03
