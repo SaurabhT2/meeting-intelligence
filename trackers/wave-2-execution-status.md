@@ -22,7 +22,7 @@
 | 2 | P2-03 | Date, speaker and meeting filters | Android PR #6, Web PR #17 and iOS PR #6 merged. Android retains timezone-aware local-date/speaker/meeting filters; Web and iOS now expose date/meeting/speaker search parity. | None for implementation. Android emulator acceptance was skipped by CI; physical-device validation can remain a release follow-up. | Android timezone/date-boundary unit tests, Web authenticated Playwright filter acceptance and iOS CI build passed. |
 | 3 | P2-06 | Trim recording and audio highlights | Completed across API, Android, Web and iOS. API PR #14 provides owner-scoped WAV/M4A clip metadata, private upload sessions, object-existence completion checks, signed download links and deletion. Android PR #8 provides named highlights, exact-range WAV export, cloud sync and share actions. Web PR #22 provides browser range selection and WAV creation; iOS PR #7 provides M4A export and clip management. | None for implementation. Android emulator acceptance was skipped; physical-device playback/export remains a release follow-up. Hosted Supabase migration and app deployment remain separate. | API owner/RLS and lifecycle tests; Android build/unit; Web lint/typecheck/build/Playwright; iOS Xcode build passed. Original recording remains immutable. |
 | 4 | P2-08 | Audio export and shareable clips | Completed across API, Android, Web and iOS. Authenticated users can create WAV/M4A clip objects, verify upload completion, list clips, obtain 15-minute signed download links and delete their clips. All client workflows are merged. | None for implementation. Deployment is not performed; API migration is not applied to the hosted Supabase project. | API full CI including pytest, local migrations, Phase 0 security and P6 acceptance; Android build/unit; Web authenticated Playwright; iOS Xcode build passed. |
-| 5 | P2-10 | Rename and correct speaker labels | Android speaker display-name overrides exist. | Define owner-scoped synchronization and Web/iOS parity. | Persist overrides across devices and render consistent labels; tests for isolation and conflict behavior. |
+| 5 | P2-10 | Rename and correct speaker labels | API PR #15, Android PR #9, Web PR #23 and iOS PR #8 opened; implementation in progress across all four repositories. | CI and review; additive Supabase migration is not applied to hosted project. | Owner-scoped persistent overrides, consistent display across clients, reset-to-provider-label behavior and regression tests. |
 | 6 | P2-17 | Bookmarks and timestamped highlights | API/Android persistence foundations exist. | Complete Web/iOS UI and timestamp-to-source navigation. | Create/list/delete bookmarks with source timestamp navigation and cross-client contract tests. |
 | 7 | P2-18 | Human text notes during recording | Persistence foundations exist. | Validate active-recording capture, timestamp association and recovery behavior. | Capture/edit notes during an active recording and preserve them through pause/resume/recovery. |
 | 8 | P2-21 | User-created templates | API PR #10 and Web PR #9 implementations merged; targeted authenticated CRUD acceptance merged in Web PR #20 (40a37db). | Complete — authenticated browser acceptance covers custom-template create, edit/save and delete; built-in templates receive no write request. | Owner-scoped CRUD with validation, Web edit/delete UX and regression tests. |
@@ -45,7 +45,7 @@
 
 ## First execution batch
 
-Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. Next execution batch: P2-10 speaker-label correction.
+Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. Next execution batch: P2-10 speaker-label correction (active; API/Android/Web/iOS PRs opened).
 
 ## Progress
 
@@ -130,3 +130,13 @@ Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. 
 - Lint, typecheck, production build and authenticated Playwright browser acceptance passed; accepted.
 - No deployment triggered.
 
+
+### Active feature — P2-10
+
+- API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/15 — open. Adds owner-scoped speaker label override persistence and authenticated list/update/reset endpoints. Meeting detail overlays corrected display names without mutating original transcript segments or provider labels.
+- Android PR: https://github.com/SaurabhT2/meeting-intelligence-android/pull/9 — open. Replaces direct transcript JSON mutation with the authenticated API; the local alias cache updates only after the server save succeeds. Local-only recordings retain local aliases.
+- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/23 — open. Adds meeting speaker label correction controls and only updates the visible label after API confirmation.
+- iOS PR: https://github.com/SaurabhT2/meeting-intelligence-ios/pull/8 — open. Adds API client/store support and speaker correction controls in meeting detail.
+- API migration: `20261202080000_p2_speaker_label_overrides.sql`; additive, owner-scoped and RLS-protected. CI/local acceptance only; not applied to hosted Supabase.
+- CI is running across the repositories. Initial API lint identified formatting issues; these were corrected in the latest API commit and the rerun is pending.
+- No deployment or Vercel preview triggered.
