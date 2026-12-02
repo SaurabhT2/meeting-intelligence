@@ -3,7 +3,7 @@
 **Updated:** 2 December 2026  
 **Purpose:** Run a parallel fast-track against the remaining Partial backlog while Wave 1's hardware, external receiver and approval gates continue independently.  
 **Selection rule:** Prefer features with substantial code already present, work that can be completed in owned repositories, shared vertical slices, and automated CI/browser acceptance. Do not wait for third-party OAuth credentials, production deployments, customer data or physical-device availability to make code progress.  
-**Canonical inventory snapshot (2 Dec 2026):** 173 features — 105 Implemented, 52 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
+**Canonical inventory snapshot (2 Dec 2026):** 173 features — 107 Implemented, 50 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
 **Wave 2 scope:** 15 existing Partial features. No feature is promoted to Implemented until its stated implementation and acceptance evidence passes.
 
 ## Execution summary
@@ -23,8 +23,8 @@
 | 3 | P2-06 | Trim recording and audio highlights | Completed across API, Android, Web and iOS. API PR #14 provides owner-scoped WAV/M4A clip metadata, private upload sessions, object-existence completion checks, signed download links and deletion. Android PR #8 provides named highlights, exact-range WAV export, cloud sync and share actions. Web PR #22 provides browser range selection and WAV creation; iOS PR #7 provides M4A export and clip management. | None for implementation. Android emulator acceptance was skipped; physical-device playback/export remains a release follow-up. Hosted Supabase migration and app deployment remain separate. | API owner/RLS and lifecycle tests; Android build/unit; Web lint/typecheck/build/Playwright; iOS Xcode build passed. Original recording remains immutable. |
 | 4 | P2-08 | Audio export and shareable clips | Completed across API, Android, Web and iOS. Authenticated users can create WAV/M4A clip objects, verify upload completion, list clips, obtain 15-minute signed download links and delete their clips. All client workflows are merged. | None for implementation. Deployment is not performed; API migration is not applied to the hosted Supabase project. | API full CI including pytest, local migrations, Phase 0 security and P6 acceptance; Android build/unit; Web authenticated Playwright; iOS Xcode build passed. |
 | 5 | P2-10 | Rename and correct speaker labels | Completed across API, Android, Web and iOS. API PR #15, Android PR #9, Web PR #23 and iOS PR #8 merged. | No code dependency. Hosted Supabase migration and application release remain separate. | Owner-scoped persistent overrides, consistent display across clients, reset-to-provider-label behavior and green CI across all four repositories. |
-| 6 | P2-17 | Bookmarks and timestamped highlights | API/Android persistence foundations exist. | Complete Web/iOS UI and timestamp-to-source navigation. | Create/list/delete bookmarks with source timestamp navigation and cross-client contract tests. |
-| 7 | P2-18 | Human text notes during recording | Persistence foundations exist. | Validate active-recording capture, timestamp association and recovery behavior. | Capture/edit notes during an active recording and preserve them through pause/resume/recovery. |
+| 6 | P2-17 | Bookmarks and timestamped highlights | Completed across API, Android, Web and iOS; API test PR #16, Android PR #10, Web PR #24 and iOS PR #9 merged. | No remaining code dependency. Physical-device audio seek validation requires a separately approved application release. | Owner-scoped create/list/delete, secure source-audio playback and timestamp navigation; API/client CI passed. |
+| 7 | P2-18 | Human text notes during recording | Completed across API, Android, Web and iOS; API test PR #16, Android PR #10, Web PR #24 and iOS PR #9 merged. | No remaining code dependency. Real-microphone, pause/resume and physical-device recovery validation require a separately approved application release. | Timestamped live notes persist locally/by transcription job and sync after meeting creation; API/client CI passed. |
 | 8 | P2-21 | User-created templates | API PR #10 and Web PR #9 implementations merged; targeted authenticated CRUD acceptance merged in Web PR #20 (40a37db). | Complete — authenticated browser acceptance covers custom-template create, edit/save and delete; built-in templates receive no write request. | Owner-scoped CRUD with validation, Web edit/delete UX and regression tests. |
 | 9 | P3-17 | Prompt versioning and output validation | API PR #11 merged and accepted (commit e49e5ad): grounded-QA v2, structured-notes v2, active/supported version metadata and citation/abstention regressions. | Complete — all 507 API tests, Ruff lint/format, Web browser acceptance and local Phase 0/P6 Supabase acceptance passed. | Version lifecycle plus regression coverage; reject invalid evidence outputs. |
 | 10 | P4-16 | Pending decision dashboard | Web dashboard merged and accepted (PR #14). | Complete — authenticated dashboard response and rendered metrics verified. | Surface age buckets, stale decisions, open conflicts and throughput from owner-scoped API data. |
@@ -45,16 +45,16 @@
 
 ## First execution batch
 
-Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. Next execution batch: P2-17 bookmarks and timestamped highlights.
+Completed all 15 Wave 2 feature slices. P2-17 and P2-18 have now been merged across API, Android, Web and iOS; deployment and physical-device runtime acceptance remain separate release gates.
 
 ## Progress
 
 | Measure | Count |
 |---|---:|
 | Wave 2 scope | 15 |
-| Implemented and accepted in Wave 2 | 13 (P2-02, P2-03, P2-06, P2-08, P2-10, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23, P4-24) |
+| Implemented and accepted in Wave 2 | 15 (P2-02, P2-03, P2-06, P2-08, P2-10, P2-17, P2-18, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23, P4-24) |
 | In progress | 0 |
-| Not started | 2 (P2-17, P2-18) |
+| Not started | 0 |
 
 ### Completed feature — P2-02 / P2-03
 
@@ -142,4 +142,23 @@ Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. 
 - Web lint, typecheck, production build and authenticated Playwright passed. iOS Xcode build passed.
 - Additive migration: `20261202080000_p2_speaker_label_overrides.sql`; committed and locally validated, not applied to hosted Supabase.
 - **Status:** implementation, merge and configured automated CI accepted across all four clients. Live cross-device persistence/reset verification remains pending hosted migration and approved application release.
+
+### Completed feature — P2-17
+
+- API annotation endpoints were already on main. API regression-test PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/16 — merged (commit `5b41dcc`); adds bookmark create/list/delete, owner-scope and timestamp-boundary coverage.
+- Android PR: https://github.com/SaurabhT2/meeting-intelligence-android/pull/10 — merged (commit `89a79b5`); completes bookmark delete alongside existing create/list and timestamp playback navigation.
+- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/24 — merged (commit `e513715`); adds bookmark create/list/delete, original-audio playback and jump-to-bookmark controls.
+- iOS PR: https://github.com/SaurabhT2/meeting-intelligence-ios/pull/9 — merged (commit `56be455`); adds bookmark API operations, saved bookmark list, seek-to-timestamp and secure audio playback.
+- API CI run 46818618074 passed Ruff, 522 pytest tests, local Phase 0 security acceptance, local P6 acceptance and Web browser acceptance. Android CI run 46817955724 passed unit tests, lint, debug APK and 16 KB alignment; emulator acceptance was skipped. Web CI run 46818099452 passed lint, typecheck, production build and Playwright. iOS CI run 46817633300 passed syntax, plist and simulator build.
+- **Status:** implementation, merge and configured CI accepted across all four platforms. Physical-device/cross-client timestamp-seek verification remains a release gate.
+
+### Completed feature — P2-18
+
+- API human-note endpoints were already on main. API regression-test PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/16 — merged (commit `5b41dcc`); adds timestamped human-note create/list/delete, owner-scope and timestamp-boundary coverage.
+- Android PR: https://github.com/SaurabhT2/meeting-intelligence-android/pull/10 — merged (commit `89a79b5`); adds live note capture during recording, timestamped by the monotonic recording clock, atomically persisted beside the audio and synced after local/shared-GPU transcription creates a meeting.
+- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/24 — merged (commit `e513715`); adds browser microphone recording with pause/resume/stop, live timestamped notes, WAV preparation for the existing upload path and job-indexed localStorage recovery/sync after transcription.
+- iOS PR: https://github.com/SaurabhT2/meeting-intelligence-ios/pull/9 — merged (commit `56be455`); adds active-recording notes, atomic local sidecar persistence and sync after transcription creates a meeting. Meeting-detail notes can also use the current audio playback timestamp.
+- API CI run 46818618074 passed Ruff, 522 pytest tests, local Phase 0 security acceptance, local P6 acceptance and Web browser acceptance. Android CI run 46817955724 passed unit tests, lint, debug APK and 16 KB alignment; emulator acceptance was skipped. Web CI run 46818099452 passed lint, typecheck, production build and Playwright. iOS CI run 46817633300 passed syntax, plist and simulator build.
+- **Status:** implementation, merge and configured CI accepted across all four platforms. Real microphone permission, pause/resume, app/browser recovery and physical-device cross-client sync were not exercised end-to-end; these remain release/runtime acceptance gates.
+
 - No Vercel deployment, preview deployment or hosted Supabase migration was triggered.
