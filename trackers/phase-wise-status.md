@@ -96,7 +96,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 
 ### Phase 2 — 39 features
 
-<text>Implemented: 20 · Partial: 11 · Pending: 8</text>
+<text>Implemented: 22 · Partial: 9 · Pending: 8</text>
 
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|
