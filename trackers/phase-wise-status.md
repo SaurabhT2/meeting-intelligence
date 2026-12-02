@@ -19,15 +19,15 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 ## Four-wave allocation — original 69-feature plan
 
-The original execution allocation is preserved as Wave 1 (15), Wave 2 (16), Wave 3 (18) and Wave 4 (20). **Cell format: Completed / Pending.** Completed means the canonical feature status is Implemented; Pending includes Partial, Pending, Deferred and Not implemented. Counts below use the current 2 Dec 2026 master inventory.
+The original execution allocation is preserved as Wave 1 (15), Wave 2 (16), Wave 3 (18) and Wave 4 (20). **Cell format: Completed / Pending.** Completed means the canonical feature status is Implemented; Pending means the feature is not yet Implemented (Partial, Pending, Deferred or Not implemented). Counts below use the current 2 Dec 2026 master inventory.
 
 | Wave | Phase 0 | Phase 1 | Phase 2 | Phase 3 | Phase 4 | Phase 5 | Phase 6 | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Wave 1 | 3 / 7 | 1 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 | **4 / 8** |
-| Wave 2 | 0 / 6 | 0 / 2 | 3 / 5 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | **3 / 13** |
+| Wave 1 | 3 / 9 | 1 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 | **4 / 11** |
+| Wave 2 | 0 / 7 | 0 / 2 | 3 / 4 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | **3 / 13** |
 | Wave 3 | 0 / 0 | 0 / 4 | 2 / 4 | 1 / 7 | 0 / 0 | 0 / 0 | 0 / 0 | **3 / 15** |
 | Wave 4 | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 0 | 6 / 0 | 0 / 8 | 0 / 3 | **6 / 14** |
-| **Total** | **3 / 14** | **1 / 7** | **5 / 10** | **1 / 7** | **6 / 0** | **0 / 9** | **0 / 3** | **16 / 50** |
+| **Total** | **3 / 17** | **1 / 8** | **5 / 9** | **1 / 7** | **6 / 0** | **0 / 9** | **0 / 3** | **16 / 53** |
 
 **Reconciliation note:** The original Wave 2 allocation has 16 features. The current Wave 2 fast-track execution tracker has 15 work items and includes features pulled forward from original Waves 3 and 4. Therefore, execution-stream progress (12 accepted, 1 in progress, 2 not started) must not be confused with original-plan Wave 2 completion (3 completed, 13 pending). The original allocation is retained in the master inventory's `Wave / priority` column; fast-track execution remains documented in `wave-2-execution-status.md`.
 
