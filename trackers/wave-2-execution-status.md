@@ -18,9 +18,9 @@
 
 | Order | Feature ID | Feature | Current implementation position | Dependency / blocked on | Wave 2 completion target |
 |---:|---|---|---|---|---|
-| 1 | P2-02 | Topic, participant, customer and project search | Android history filter UI and owner-scoped folder/tag/speaker metadata wiring merged in PR #6; participant/customer/project/topic remain unsourced pending a verified metadata contract. | Verify metadata contract for participant/customer/project/topic; complete API/Web/iOS integration and authenticated acceptance. | Filter UI backed by trusted facets, API query contract tests, Android/Web/iOS parity and acceptance. |
-| 2 | P2-03 | Date, speaker and meeting filters | Android history screen wires date range, speaker, folder/tag and synced-meeting-only controls to HistoryFilters; PR #6 merged. | Timezone/device acceptance and Web/iOS parity. | Filter UX and tests for date boundaries, time zones, speaker and meeting criteria. |
-| 3 | P2-06 | Trim recording and audio highlights | Android non-destructive trim and WAV slicing primitives exist. | Complete named highlight-clip UX and durable synchronization contract. | Create/list/play/export named clips without modifying source audio; tests for bounds and persistence. |
+| 1 | P2-02 | Topic, participant, customer and project search | Android PR #6 merged with owner-scoped folder/tag/speaker facets; Web PR #17 adds validated date/meeting/speaker search controls and browser tests. Participant/customer/project/topic metadata is still not sourced. | PR #17 Web CI/browser acceptance; define trusted synced participant/customer/project/topic facet source and implement cross-client integration. | Filter UI backed by trusted facets, API query contract tests, Android/Web/iOS parity and acceptance. |
+| 2 | P2-03 | Date, speaker and meeting filters | Android controls merged (PR #6); Web global meeting search already supports date/meeting/speaker and PR #17 adds reversed-date validation plus authenticated browser coverage. | PR #17 CI; Android timezone/device acceptance and iOS parity. | Filter UX and tests for date boundaries, time zones, speaker and meeting criteria. |
+| 3 | P2-06 | Trim recording and audio highlights | Android trim sidecar and WAV slicing/export primitives exist; Web/iOS and server named-clip support not complete. | Build named highlight clip UI, persistent owner-scoped storage/share contract, and cross-client acceptance without modifying source audio. | Create/list/play/export named clips without modifying source audio; tests for bounds and persistence. |
 | 4 | P2-08 | Audio export and shareable clips | Android trimmed-range WAV export exists. | Complete server-side clip storage and share workflow with owner-scoped access. | End-to-end clip create/export/share tests; source recording remains immutable. |
 | 5 | P2-10 | Rename and correct speaker labels | Android speaker display-name overrides exist. | Define owner-scoped synchronization and Web/iOS parity. | Persist overrides across devices and render consistent labels; tests for isolation and conflict behavior. |
 | 6 | P2-17 | Bookmarks and timestamped highlights | API/Android persistence foundations exist. | Complete Web/iOS UI and timestamp-to-source navigation. | Create/list/delete bookmarks with source timestamp navigation and cross-client contract tests. |
@@ -29,7 +29,7 @@
 | 9 | P3-17 | Prompt versioning and output validation | Initial prompt version and strict JSON/evidence validation exist. | Persist prompt version metadata and add malformed/fabricated/mismatched citation regression cases. | Version lifecycle plus golden-fixture regression tests; reject invalid evidence outputs. |
 | 10 | P4-16 | Pending decision dashboard | Web dashboard merged and accepted (PR #14). | Complete — authenticated dashboard response and rendered metrics verified. | Surface age buckets, stale decisions, open conflicts and throughput from owner-scoped API data. |
 | 11 | P4-21 | Strategic priority tracking | Web workspace merged and accepted (PR #12); API lifecycle/owner-scope tests passed. | Complete — authenticated Web browser acceptance passed. | Create/list/transition priorities with history and owner isolation. |
-| 12 | P4-22 | Promise-to-delivery tracking | Authenticated Web analytics workspace rebuilt from current main; draft PR #16 open. | CI rerun on clean rebase; then merge after lint/typecheck/build and authenticated browser acceptance. | Show on-time/late/overdue/dropped and carry-forward metrics with date-boundary tests. |
+| 12 | P4-22 | Promise-to-delivery tracking | Authenticated Web analytics workspace merged and accepted (PR #16, commit 0ef45e1). | Complete — lint/typecheck/build and authenticated Playwright browser acceptance passed. | Show on-time/late/overdue/dropped and carry-forward metrics with date-boundary tests. |
 | 13 | P4-23 | Cross-meeting risk detection | API aggregation endpoint exists. | Build Web review surface with source evidence and review/dismiss semantics. | Render owner-scoped risks with evidence and regression tests for aggregation. |
 | 14 | P4-11 | Decision contradiction detection | API conflict scan/list/review lifecycle exists. | Build Web conflict inbox with evidence comparison and confirm/dismiss actions. | Review conflicts from Web with source navigation, owner isolation and browser tests. |
 | 15 | P4-24 | Commitment escalation suggestions | Web Escalations tab merged and accepted (PR #15, commit d5e2762). | Complete — lint/typecheck/build and authenticated Playwright browser acceptance passed before merge. | Generate/review/accept/dismiss/resolve suggestions in Web; no external message sending. |
@@ -53,7 +53,7 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 |---|---:|
 | Wave 2 scope | 15 |
 | Implemented and accepted in Wave 2 | 4 (P4-16, P4-21, P4-22, P4-24) |
-| In progress | 3 (P2-02/P2-03 shared slice, P2-21) |
+| In progress | 4 (P2-02/P2-03 shared slice, P2-21, P4-11) |
 | Not started | 8 |
 
 ### Active feature — P2-02 / P2-03
