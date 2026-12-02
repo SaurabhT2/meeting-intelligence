@@ -7,7 +7,7 @@
 
 ## Executive result
 
-**Overall status: RED — automatic P0 override.** P0-03 has an incomplete critical security acceptance gate (two-hour signed-upload expiry/cleanup soak), and P0-14 still lacks complete iOS/cross-client privacy-disclosure verification. Both meet the approved critical security/privacy-unverified override.
+**Historical baseline status: RED — automatic P0 override at the time this snapshot was calculated.** Since this baseline was produced, P0-03's two-hour signed-upload expiry/cleanup soak passed and merged, and P0-14's cross-client upload/notes disclosures were completed and merged. Those two automatic Red overrides are now closed. The numeric scores below are a historical snapshot based on legacy repository commits; they are not a current readiness score and must be recalculated against the active repositories before a release decision. P0-15 runtime flag/bypass acceptance and P0-19 24-hour retention/runtime acceptance remain open.
 
 | Client | Weighted evidence score | Applicable dimension cells | Cells scoring ≥2 | Evidence coverage |
 |---|---:|---:|---:|---:|
@@ -59,10 +59,10 @@ These are evidence scores, not feature-completion or release-readiness percentag
 
 | Feature | Current evidence / gap | Closure action |
 |---|---|---|
-| P0-03 — Migrations, RLS and storage policies | Short signed-upload contract passed previously; two-hour expiry/cleanup acceptance remains in progress. | Finish isolated expiry soak; verify expired token rejection and synthetic-object cleanup. |
-| P0-14 — Privacy copy matches processing | Android and Web disclosure CI passed; combined iOS disclosure CI remains pending; live-chunk and retention disclosures still need cross-client verification. | Complete iOS CI and client-by-client disclosure/processing verification. |
-| P0-15 — Feature flags and release configuration | API server-side enforcement and iOS CI/merge remain outstanding; direct API bypass and all-client runtime flag acceptance remain. | Pass API PR CI, iOS build/merge and runtime fail-closed/bypass acceptance. |
-| P0-19 — Server-side live-chunk retention | Marker migration/RPC exists, but final-transcript completion is not wired to it. Cleanup remains disabled and missing markers fail closed; no data-loss event is evidenced. | Wire final-transcript marker RPC and prove full gate before enabling cleanup. |
+| P0-03 — Migrations, RLS and storage policies | Two-hour local Supabase expiry soak passed in API PR #7 CI run `46842448160`; PR #7 merged as `24eaae9`. | Closed. Retain the merged isolated soak workflow for regression. |
+| P0-14 — Privacy copy matches processing | iOS upload/manual/automatic notes disclosures, Android upload/live-chunk/notes disclosures and Web upload/notes disclosures are present. iOS PR #13 merged as `d53b520`; Android PR #14 and Web PR #26 are merged. | Closed for current client flows. Keep copy synchronized with future processing/retention changes. |
+| P0-15 — Feature flags and release configuration | API server-side enforcement, Android/Web client wiring and iOS PR #12 (`f6e8c1d`) are merged; iOS build passed. | Complete authenticated cross-client runtime flag flips and direct API-bypass acceptance. |
+| P0-19 — Server-side live-chunk retention | Owner-validated API marker and Android local-session association are merged (API PR #18 `a0ebe91`; Android PR #13 `184c311`). Cleanup remains disabled; no data-loss event is evidenced. | Complete 24-hour retention/terminal-chunk and production runtime acceptance before enabling cleanup. |
 
 P0-03 and P0-14 trigger automatic Red. P0-15 is an additional critical security/release-control gap. P0-19 remains a critical retention-control gap, but is not classified as an observed data-loss event because cleanup is disabled and the system fails closed.
 
@@ -83,7 +83,7 @@ P0-03 and P0-14 trigger automatic Red. P0-15 is an additional critical security/
 | P0-17 | Documentation matches code | 18.8 |
 | P0-04 | Offline recording and upload recovery | 16.3 |
 
-## Source snapshots used
+## Source snapshots used (historical; superseded by current active repositories)
 
 | Layer | Repository | Main-branch commit snapshot |
 |---|---|---|
