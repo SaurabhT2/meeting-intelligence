@@ -1,56 +1,57 @@
-# P0-14 — Privacy disclosure gap audit
+# P0-14 — Privacy disclosure and consent audit
 
 Audit date: 2 December 2026
 
-## Current decision
+## Current status
 
-**P0-14 remains Partial and the parity scorecard remains Red.** The iOS upload and transcript-processing disclosures are not complete or merged to `main`. Do not mark this feature Implemented based on the existing tracker references.
+**P0-14 is close to closure but remains Partial until the iOS automatic-summary copy change in PR #13 passes CI and merges.** Point-of-upload consent exists in Android, Web and iOS; transcript-to-notes processing confirmation is now present on all three clients. Retention wording remains configuration-dependent and must not promise a fixed duration while P0-19 cleanup acceptance is incomplete.
 
-## Evidence checked
+## Client evidence
 
-### iOS
+### iOS — `meeting-intelligence-ios`
 
-Repository: `SaurabhT2/meeting-intelligence-ios`
+- **Original audio upload:** `Views/RecordingView.swift` presents `showingUploadConsent` before `uploadCompletedRecording()`. The alert states that original audio leaves the iPhone, is uploaded to the private Meeting Intelligence workspace for the configured GPU worker, and transcript/meeting metadata are stored in the workspace.
+- **Manual notes generation:** iOS PR #11 merged as `af80f14`. `Views/MeetingDetailView.swift` asks for confirmation before generating or regenerating notes and discloses transcript text transfer to the configured notes inference endpoint. Pre-merge CI run `46856091495` and post-merge main CI run `46858451877` passed.
+- **Automatic notes:** `Views/WorkspaceView.swift` has an explicit opt-in toggle. The revised copy now states that transcript text is sent to the configured notes inference endpoint and that endpoint location/retention depend on workspace configuration. PR #13 is open; CI run `46865977606` is queued. Do not mark P0-14 Implemented until this change passes and merges.
 
-- The active iOS repository is `meeting-intelligence-ios`; do not use the archived legacy repository `meeting-workspace-ios`.
-- PR #11, `P0-14: require consent before transcript notes processing`, merged to `main` as commit `af80f14`.
-- The merged `MeetingDetailView` now asks for confirmation before generating or regenerating notes and states that transcript text is sent to the configured notes inference endpoint and generated notes are saved in the workspace.
-- Pre-merge iOS CI run `46856091495` passed. No post-merge CI run was returned for the merge commit.
-- The point-of-upload confirmation is still not evidenced in the current iOS source audit; inspect the upload action and add an explicit confirmation before sending audio.
-- Do not claim a fixed retention period; approved policy and P0-19 enforcement evidence are still required.
-### Android and Web
+### Android — `meeting-intelligence-android`
 
-The canonical inventory currently records Android per-upload confirmation and transcript-to-notes disclosure, and Web upload-consent and notes-disclosure PR evidence. Those references were not revalidated against current source and CI during this audit. Treat them as historical evidence, not as proof of current cross-client acceptance. Refresh source paths, merged PRs and CI runs before closing P0-14.
+- **Original audio upload:** `MainActivity.kt`'s `TranscribeContent` presents `showCloudConsent` before invoking `onCloudTranscribe`. It states that original audio is uploaded to the private workspace for the configured GPU worker and that transcript/meeting metadata are stored there.
+- **Live chunks:** the recording UI labels live transcript as beta and explicitly says it sends 30-second pieces to the PC while recording; the full transcript still follows.
+- **Manual notes generation:** Android PR #14 merged as `0b54275`. The history action requires confirmation and discloses transcript text/template transfer to the configured notes inference endpoint, with location/retention determined by workspace configuration. CI run `46864816390` passed Android build, unit tests and lint.
 
-### Live-chunk and retention
+### Web — `meeting-intelligence-web`
 
-P0-14 must describe the actual processing path for every client that exposes it:
+- **Original audio upload:** `src/app/page.tsx` requires the upload-consent checkbox before `uploadAudio` proceeds. The copy states that original audio leaves the device for the private workspace/GPU worker and that transcript/meeting metadata are stored there. The handler also fails closed if consent is absent.
+- **Manual notes generation:** Web PR #26 merged as `76f0d78`. Generating or regenerating notes now requires confirmation and discloses that transcript text and the selected template go to the configured notes inference endpoint; endpoint location/retention depend on workspace configuration. CI run `46864878290` passed Web lint/typecheck/build and Playwright browser acceptance.
+- Web does not expose live-chunk streaming; browser-recorded audio is staged locally and uploaded only after the same upload-consent checkbox is selected.
 
-- Live-chunk capture/upload must disclose that audio chunks leave the device during the live session and are processed by the shared transcription service.
-- Non-live upload must disclose the explicit upload destination and transcription processing.
-- Transcript-to-notes processing is a separate action and must disclose that transcript text is sent to the notes-processing service.
-- Retention language must match the implemented server policy. Do not promise a duration or deletion behavior that is not enforced and evidenced. P0-19 remains Partial; its cleanup gate is not enabled until final-transcript completion is wired to the marker RPC and retention acceptance passes.
+## Retention and policy wording
 
-## Required closure work
-
-1. Add an explicit iOS confirmation immediately before uploading audio, using the actual configured storage/transcription destination.
-2. Audit Android and Web source and CI for upload, live-chunk and notes-processing confirmations; refresh this matrix with current merged evidence.
-3. Publish only retention wording that matches the approved, enforced policy. If no fixed retention period is defined, say so plainly rather than implying a duration.
-4. Reconcile Android, Web and iOS disclosures against live-chunk, upload, transcript-to-notes and retention paths.
-5. Run client CI and consent-flow tests; perform authenticated client acceptance where available. Then refresh the parity scorecard and re-evaluate the critical P0 override.
+- Do not promise a fixed deletion or retention duration unless it is approved and enforced.
+- Current client wording describes endpoint/workspace-configured retention rather than claiming a guaranteed duration.
+- P0-19 now has an owner-validated final-transcript marker path merged in API PR #18 (`a0ebe91`) and Android PR #13 (`184c311`). The 24-hour retention/terminal-chunk gate and production runtime acceptance are still open; cleanup remains disabled.
+- P0-14 disclosure acceptance and P0-19 enforcement acceptance are related but separate feature gates.
 
 ## Acceptance matrix
 
-| Surface | Required disclosure | Audit result |
+| Surface | Required disclosure | Current evidence |
 |---|---|---|
-| Android Shared GPU upload | Explicit upload consent, private destination, transcription processing | Historical tracker evidence exists; source/CI refresh required |
-| Android live chunks | Audio leaves device during live capture; shared transcription processing; retention | Not revalidated in this audit |
-| Web upload | Explicit upload consent, private destination, transcription processing | Historical tracker evidence exists; source/CI refresh required |
-| Web notes | Transcript sent to notes-processing service | Historical tracker evidence exists; source/CI refresh required |
-| iOS upload | Point-of-upload confirmation and processing destination | **Open; not evidenced in current source audit** |
-| iOS notes | Point-of-action transcript-processing disclosure | **Merged in PR #11; pre-merge CI passed** |
-| All applicable clients | Retention copy matches enforced server policy | **Open; P0-19 dependency** |
+| Android Shared GPU upload | Explicit pre-upload consent, private destination and GPU processing | Present in `TranscribeContent`; upload action is gated by confirmation |
+| Android live chunks | 30-second chunks leave device during recording and are processed by PC worker | Explicit beta copy present in recording UI |
+| Android notes | Transcript/template sent to configured notes endpoint | PR #14 merged; CI passed |
+| Web upload | Explicit consent before original audio transfer | Checkbox and handler guard present |
+| Web notes | Transcript/template sent to configured notes endpoint | PR #26 merged; CI passed |
+| iOS upload | Explicit consent before original audio transfer | Alert in `RecordingView.swift` |
+| iOS manual notes | Transcript text sent to configured notes endpoint | PR #11 merged; post-merge CI passed |
+| iOS automatic notes | Opt-in copy describes transcript transfer and workspace-controlled retention | PR #13 pending CI/merge |
+| All clients | No unsupported fixed retention promise | Copy is configuration-dependent; P0-19 cleanup remains gated |
 
-## Repository-safety boundary
+## Closure criteria
 
-No repository settings were changed. The iOS repository was not unarchived, no production database was touched, and no Vercel deployment or preview was triggered.
+1. Merge iOS PR #13 after successful Xcode CI.
+2. Keep upload and notes consent gates intact across all clients.
+3. Keep retention language configuration-dependent until P0-19's 24-hour retention and terminal-chunk acceptance is complete.
+4. Refresh this matrix and the parity scorecard after PR #13 merges.
+
+No repository settings, hosted database policies or production deployments were changed during this audit.
