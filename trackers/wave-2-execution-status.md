@@ -29,7 +29,7 @@
 | 9 | P3-17 | Prompt versioning and output validation | Initial prompt version and strict JSON/evidence validation exist. | Persist prompt version metadata and add malformed/fabricated/mismatched citation regression cases. | Version lifecycle plus golden-fixture regression tests; reject invalid evidence outputs. |
 | 10 | P4-16 | Pending decision dashboard | API aggregation endpoint exists. | Build Web dashboard and authenticated browser coverage. | Surface age buckets, stale decisions, open conflicts and throughput from owner-scoped API data. |
 | 11 | P4-21 | Strategic priority tracking | Web workspace merged; API create/list/transition/events and owner-scoping contracts already implemented. | Complete — API lifecycle regression tests and authenticated Web browser acceptance passed; PR #12 merged. | Create/list/transition priorities with history and owner isolation. |
-| 12 | P4-22 | Promise-to-delivery tracking | Authenticated Web analytics workspace, reporting-window selector, outcome metrics, owner table and carry-forward lineage committed; draft PR open. | Web lint/typecheck/build and authenticated browser acceptance; then merge. | Show on-time/late/overdue/dropped and carry-forward metrics with date-boundary tests. |
+| 12 | P4-22 | Promise-to-delivery tracking | Authenticated Web analytics workspace committed; draft PR open. Initial CSS/TypeScript build issues fixed; latest lint/typecheck/build passed. | Complete authenticated browser acceptance, then merge. | Show on-time/late/overdue/dropped and carry-forward metrics with date-boundary tests. |
 | 13 | P4-23 | Cross-meeting risk detection | API aggregation endpoint exists. | Build Web review surface with source evidence and review/dismiss semantics. | Render owner-scoped risks with evidence and regression tests for aggregation. |
 | 14 | P4-11 | Decision contradiction detection | API conflict scan/list/review lifecycle exists. | Build Web conflict inbox with evidence comparison and confirm/dismiss actions. | Review conflicts from Web with source navigation, owner isolation and browser tests. |
 | 15 | P4-24 | Commitment escalation suggestions | API suggestion-only lifecycle exists. | Build Web review UI; keep external delivery out of scope until separately approved. | Generate/review/accept/dismiss/resolve suggestions in Web; no external message sending. |
@@ -92,4 +92,5 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 - Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/12 — merged to `main` (merge commit `97f3f9b`)
 - Adds priority creation with optional entity linking, lifecycle transitions using the backend's valid transition matrix, optional transition notes and append-only status history.
 - Adds authenticated Playwright coverage.
-- CI pending; no deployment triggered.
+- Latest Web lint/typecheck/production build passed after correcting CSS-module selector scope and report typing; Playwright acceptance is running.
+- No deployment triggered.
