@@ -3,7 +3,7 @@
 **Updated:** 2 December 2026  
 **Purpose:** Run a parallel fast-track against the remaining Partial backlog while Wave 1's hardware, external receiver and approval gates continue independently.  
 **Selection rule:** Prefer features with substantial code already present, work that can be completed in owned repositories, shared vertical slices, and automated CI/browser acceptance. Do not wait for third-party OAuth credentials, production deployments, customer data or physical-device availability to make code progress.  
-**Canonical inventory snapshot (2 Dec 2026):** 173 features — 104 Implemented, 53 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
+**Canonical inventory snapshot (2 Dec 2026):** 173 features — 105 Implemented, 52 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
 **Wave 2 scope:** 15 existing Partial features. No feature is promoted to Implemented until its stated implementation and acceptance evidence passes.
 
 ## Execution summary
@@ -52,8 +52,8 @@ Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. 
 | Measure | Count |
 |---|---:|
 | Wave 2 scope | 15 |
-| Implemented and accepted in Wave 2 | 12 (P2-02, P2-03, P2-06, P2-08, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23, P4-24) |
-| In progress | 1 (P2-10) |
+| Implemented and accepted in Wave 2 | 13 (P2-02, P2-03, P2-06, P2-08, P2-10, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23, P4-24) |
+| In progress | 0 |
 | Not started | 2 (P2-17, P2-18) |
 
 ### Completed feature — P2-02 / P2-03
@@ -133,10 +133,13 @@ Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. 
 
 ### Completed feature — P2-10
 
-- API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/15 — merged (commit 5401bd0). Adds owner-scoped speaker label override persistence and authenticated list/update/reset endpoints. Meeting detail overlays corrected display names without mutating original transcript segments or provider labels.
-- Android PR: https://github.com/SaurabhT2/meeting-intelligence-android/pull/9 — merged (commit 4c97143). Replaces direct transcript JSON mutation with the authenticated API; the local alias cache updates only after the server save succeeds. Server speaker labels are the source of truth for synced meetings, preventing stale device aliases from overriding cross-device corrections. Local-only recordings retain local aliases.
-- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/23 — merged (commit 146b73d). Adds meeting speaker label correction controls and only updates the visible label after API confirmation.
-- iOS PR: https://github.com/SaurabhT2/meeting-intelligence-ios/pull/8 — merged (commit 4bd0d35). Adds API client/store support and speaker correction controls in meeting detail.
-- API migration: `20261202080000_p2_speaker_label_overrides.sql`; additive, owner-scoped and RLS-protected. CI/local acceptance only; not applied to hosted Supabase.
-- API CI passed Ruff lint/format, all 519 pytest tests, Web browser acceptance, local Phase 0 security acceptance and local P6 location/venue acceptance. Android CI passed unit tests, lint, debug APK assembly and 16 KB native-library alignment. Web CI passed lint, typecheck, production build and authenticated Playwright. iOS Xcode build passed.
-- Accepted for implementation and automated CI across all four clients. No Vercel deployment or preview triggered; the additive Supabase migration is committed and locally validated but has not been applied to the hosted project.
+- API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/15 — merged (commit `5401bd0`). Adds owner-scoped speaker-label persistence and authenticated list/update/reset endpoints. Meeting detail overlays corrected display names without mutating original transcript segments or provider labels.
+- Android PR: https://github.com/SaurabhT2/meeting-intelligence-android/pull/9 — merged (merge commit `4c97143`). Uses the authenticated API; local aliases update only after server save succeeds. Synced meetings use server labels as source of truth; local-only recordings retain local aliases.
+- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/23 — merged (commit `146b73d`). Adds meeting speaker-label correction and reset controls; visible labels update only after API confirmation.
+- iOS PR: https://github.com/SaurabhT2/meeting-intelligence-ios/pull/8 — merged (commit `4bd0d35`). Adds API client/store support and speaker correction/reset controls.
+- API CI passed Ruff lint/format, all 519 pytest tests, local Phase 0 security acceptance and local P6 location/venue acceptance.
+- Android CI run 46815146657 passed unit tests, lint, debug APK assembly and 16 KB native-library alignment. The emulator-acceptance job was skipped; no emulator/device runtime result is claimed.
+- Web lint, typecheck, production build and authenticated Playwright passed. iOS Xcode build passed.
+- Additive migration: `20261202080000_p2_speaker_label_overrides.sql`; committed and locally validated, not applied to hosted Supabase.
+- **Status:** implementation, merge and configured automated CI accepted across all four clients. Live cross-device persistence/reset verification remains pending hosted migration and approved application release.
+- No Vercel deployment, preview deployment or hosted Supabase migration was triggered.
