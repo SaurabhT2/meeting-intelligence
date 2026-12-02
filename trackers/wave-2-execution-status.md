@@ -25,7 +25,7 @@
 | 5 | P2-10 | Rename and correct speaker labels | Android speaker display-name overrides exist. | Define owner-scoped synchronization and Web/iOS parity. | Persist overrides across devices and render consistent labels; tests for isolation and conflict behavior. |
 | 6 | P2-17 | Bookmarks and timestamped highlights | API/Android persistence foundations exist. | Complete Web/iOS UI and timestamp-to-source navigation. | Create/list/delete bookmarks with source timestamp navigation and cross-client contract tests. |
 | 7 | P2-18 | Human text notes during recording | Persistence foundations exist. | Validate active-recording capture, timestamp association and recovery behavior. | Capture/edit notes during an active recording and preserve them through pause/resume/recovery. |
-| 8 | P2-21 | User-created templates | List/create/delete API foundations exist. | Add update/edit contract and complete client CRUD. | Owner-scoped create/read/update/delete with validation and regression tests. |
+| 8 | P2-21 | User-created templates | API PUT update endpoint and Web edit/delete controls committed on feature branches; draft PRs open in both repos. | API CI and Web typecheck/build/browser acceptance; then merge after green checks. | Owner-scoped CRUD with validation, Web edit/delete UX and regression tests. |
 | 9 | P3-17 | Prompt versioning and output validation | Initial prompt version and strict JSON/evidence validation exist. | Persist prompt version metadata and add malformed/fabricated/mismatched citation regression cases. | Version lifecycle plus golden-fixture regression tests; reject invalid evidence outputs. |
 | 10 | P4-16 | Pending decision dashboard | API aggregation endpoint exists. | Build Web dashboard and authenticated browser coverage. | Surface age buckets, stale decisions, open conflicts and throughput from owner-scoped API data. |
 | 11 | P4-21 | Strategic priority tracking | API lifecycle and append-only events exist. | Build Web workspace and linked source evidence. | Create/list/transition priorities with history and owner isolation. |
@@ -53,6 +53,16 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 |---|---:|
 | Wave 2 scope | 15 |
 | Implemented and accepted in Wave 2 | 0 |
-| In progress | 0 |
-| Not started | 15 |
+| In progress | 1 (P2-21) |
+| Not started | 14 |
+
+### Active feature — P2-21
+
+- API draft PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/10
+- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/9
+- API changes: owner-scoped `PUT /api/v1/notes/templates/{template_id}`, validation schema, repository update method, and API tests for success, missing/non-owned template and invalid payload.
+- Web changes: custom-template edit form, owner-created template list, delete confirmation and API wiring; built-in templates remain read-only.
+- API latest CI: quality/tests passed; Web browser functional acceptance passed; local Supabase acceptance jobs still running.
+- Web latest CI: lint/typecheck/production build queued at update time.
+- Neither PR is merged. No feature is counted complete until checks pass and both PRs are merged; no Vercel deployment was triggered.
 
