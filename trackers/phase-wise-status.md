@@ -15,7 +15,7 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 ## Wave 2 delivery snapshot (2 Dec 2026)
 
-**Twelve Wave 2 feature slices are accepted:** P2-02, P2-03, P2-06, P2-08, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. No Wave 2 feature remains active; three have not started (P2-10, P2-17, P2-18). See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
+**Twelve Wave 2 feature slices are accepted:** P2-02, P2-03, P2-06, P2-08, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. P2-10 is active across API, Android, Web and iOS; two have not started (P2-17, P2-18). See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
 
 ## Feature-level status by phase — canonical 173-feature inventory
 
@@ -109,7 +109,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P2-07 | Folders, tags and categories | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-08 | Audio export and shareable clips | **Implemented** | API #14, Android #8, Web #22 and iOS #7 merged. Owner-scoped WAV/M4A objects, upload verification, deletion and 15-minute signed links are covered by automated acceptance. No Vercel deployment or hosted Supabase migration. |
 | P2-09 | Editable transcript | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P2-10 | Rename and correct speaker labels | **Partial** | Awaiting: Web/iOS parity |
+| P2-10 | Rename and correct speaker labels | **Partial** | Active — shared API and four-client correction UI in PRs; CI/acceptance pending |
 | P2-11 | Custom vocabulary and jargon | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-12 | Language-specific model selection | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-13 | Alternative ASR adapters | **Partial** | Awaiting: Additional ASR providers |
