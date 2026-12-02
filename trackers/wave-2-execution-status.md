@@ -70,10 +70,10 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 
 ### Active feature — P4-16
 
-- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/14 (rebased; earlier PR #10 closed due merge conflict after P4-21 merge)
+- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/14 — merged to `main` (merge commit `d9ed6ca`).
 - Uses existing authenticated API endpoint `/api/v1/memory/decision-dashboard?stale_after_days=14`.
 - Added pending/stale/open-conflict/oldest-age metrics, an age-prioritised decision list, attention indicators and a link to the full decision ledger.
-- Added authenticated Playwright coverage; CI run is pending/starting.
+- Lint, typecheck, production build and authenticated Playwright acceptance all passed.
 - No deployment triggered.
 
 
@@ -98,7 +98,7 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 
 ### Active feature — P4-24
 
-- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/13
+- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/15 (rebased after P4-16 merge; original PR #13 closed)
 - Adds generation and review of deterministic escalation suggestions for overdue commitments, repeated carry-forwards, stale decisions, decision conflicts and at-risk priorities.
 - Shows rationale, source identifiers, suggested recipient/message and evidence; accepted/dismissed/resolved states are managed through the API.
 - Explicitly review-only: no message sending or external integration.
