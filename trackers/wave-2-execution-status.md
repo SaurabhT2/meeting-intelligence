@@ -83,12 +83,13 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 - Uses the existing owner-scoped promise-to-delivery analytics API.
 - Adds reporting windows (30/90/180/365 days), on-time and delivery rates, outcome counts, overdue work, per-owner results and repeated carry-forward lineage.
 - Adds authenticated Playwright coverage.
-- CI pending; no deployment triggered.
+- Web lint, typecheck, production build and authenticated Playwright acceptance all passed; PR #12 merged to `main`.
+- No deployment triggered.
 
 
 ### Active feature — P4-21
 
-- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/12
+- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/12 — merged to `main` (merge commit `97f3f9b`)
 - Adds priority creation with optional entity linking, lifecycle transitions using the backend's valid transition matrix, optional transition notes and append-only status history.
 - Adds authenticated Playwright coverage.
 - CI pending; no deployment triggered.
