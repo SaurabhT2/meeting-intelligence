@@ -66,3 +66,12 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 - Web latest CI: lint/typecheck/production build queued at update time.
 - Neither PR is merged. No feature is counted complete until checks pass and both PRs are merged; no Vercel deployment was triggered.
 
+
+
+### Active feature — P4-16
+
+- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/10
+- Uses existing authenticated API endpoint `/api/v1/memory/decision-dashboard?stale_after_days=14`.
+- Added pending/stale/open-conflict/oldest-age metrics, an age-prioritised decision list, attention indicators and a link to the full decision ledger.
+- Added authenticated Playwright coverage; CI run is pending/starting.
+- No deployment triggered.
