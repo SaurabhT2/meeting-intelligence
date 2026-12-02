@@ -102,7 +102,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P0-18 | Scheduler v2 and VRAM measurement | **Partial** | Awaiting: GPU semaphore, strict priority and measured VRAM contention controls |
 | P0-19 | Server-side live-chunk retention | **Partial** | API PR #18 (`a0ebe91`) and Android PR #13 (`184c311`) wire owner-validated final-transcript marking through offline sync; API and Android CI passed. Await 24-hour retention and production runtime acceptance; cleanup remains disabled. |
 | P0-20 | Golden-meeting evaluation set | **Partial** | Awaiting: Ten synthetic text-only fixtures exist; add consent-cleared/synthetic audio and approve languages plus human-review annotations before ASR-quality gates |
-| P0-21 | Parity scorecard baseline | **Implemented** | Owner-approved scoring standard and first 173-feature × Android/Web/iOS evidence matrix are committed in the parity-scorecard baseline files. Overall scorecard is Red under the automatic P0-03 security and P0-14 privacy override; close those gates and enrich feature-level evidence under their own IDs. |
+| P0-21 | Parity scorecard baseline | **Implemented** | Owner-approved scoring standard and first 173-feature × Android/Web/iOS evidence matrix are committed. P0-03 and P0-14 automatic Red overrides are now closed; the weighted baseline remains a historical snapshot and must be recalculated against current active-repository evidence before release. |
 | P0-22 | Port hardening fixes to iOS | **Partial** | iOS PR #12 merged and current-main Xcode build passed; physical-device recovery/security and cross-platform parity acceptance remain. |
 
 ### Phase 1 — 35 features
