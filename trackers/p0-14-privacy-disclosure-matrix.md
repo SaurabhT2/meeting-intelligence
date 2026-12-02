@@ -4,7 +4,7 @@ Audit date: 2 December 2026
 
 ## Current status
 
-**P0-14 is close to closure but remains Partial until the iOS automatic-summary copy change in PR #13 passes CI and merges.** Point-of-upload consent exists in Android, Web and iOS; transcript-to-notes processing confirmation is now present on all three clients. Retention wording remains configuration-dependent and must not promise a fixed duration while P0-19 cleanup acceptance is incomplete.
+**P0-14 is Implemented.** Point-of-upload consent exists in Android, Web and iOS; manual and automatic transcript-to-notes processing disclosures are present on all three clients. Retention wording remains configuration-dependent and does not promise a fixed duration while P0-19 cleanup acceptance is incomplete.
 
 ## Client evidence
 
@@ -12,7 +12,7 @@ Audit date: 2 December 2026
 
 - **Original audio upload:** `Views/RecordingView.swift` presents `showingUploadConsent` before `uploadCompletedRecording()`. The alert states that original audio leaves the iPhone, is uploaded to the private Meeting Intelligence workspace for the configured GPU worker, and transcript/meeting metadata are stored in the workspace.
 - **Manual notes generation:** iOS PR #11 merged as `af80f14`. `Views/MeetingDetailView.swift` asks for confirmation before generating or regenerating notes and discloses transcript text transfer to the configured notes inference endpoint. Pre-merge CI run `46856091495` and post-merge main CI run `46858451877` passed.
-- **Automatic notes:** `Views/WorkspaceView.swift` has an explicit opt-in toggle. The revised copy now states that transcript text is sent to the configured notes inference endpoint and that endpoint location/retention depend on workspace configuration. PR #13 is open; CI run `46865977606` is queued. Do not mark P0-14 Implemented until this change passes and merges.
+- **Automatic notes:** `Views/WorkspaceView.swift` has an explicit opt-in toggle. PR #13 merged as `d53b520`; CI run `46865977606` passed. The copy states that transcript text is sent to the configured notes inference endpoint and endpoint location/retention depend on workspace configuration.
 
 ### Android — `meeting-intelligence-android`
 
@@ -44,14 +44,11 @@ Audit date: 2 December 2026
 | Web notes | Transcript/template sent to configured notes endpoint | PR #26 merged; CI passed |
 | iOS upload | Explicit consent before original audio transfer | Alert in `RecordingView.swift` |
 | iOS manual notes | Transcript text sent to configured notes endpoint | PR #11 merged; post-merge CI passed |
-| iOS automatic notes | Opt-in copy describes transcript transfer and workspace-controlled retention | PR #13 pending CI/merge |
+| iOS automatic notes | Opt-in copy describes transcript transfer and workspace-controlled retention | PR #13 merged as `d53b520`; CI passed |
 | All clients | No unsupported fixed retention promise | Copy is configuration-dependent; P0-19 cleanup remains gated |
 
 ## Closure criteria
 
-1. Merge iOS PR #13 after successful Xcode CI.
-2. Keep upload and notes consent gates intact across all clients.
-3. Keep retention language configuration-dependent until P0-19's 24-hour retention and terminal-chunk acceptance is complete.
-4. Refresh this matrix and the parity scorecard after PR #13 merges.
+P0-14 implementation and configured CI acceptance are complete. Keep upload and notes consent gates intact across all clients. Keep retention language configuration-dependent until P0-19's 24-hour retention and terminal-chunk acceptance is complete. Refresh this matrix if processing or retention behavior changes.
 
 No repository settings, hosted database policies or production deployments were changed during this audit.
