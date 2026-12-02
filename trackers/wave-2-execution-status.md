@@ -53,8 +53,8 @@ Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. 
 |---|---:|
 | Wave 2 scope | 15 |
 | Implemented and accepted in Wave 2 | 12 (P2-02, P2-03, P2-06, P2-08, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23, P4-24) |
-| In progress | 0 |
-| Not started | 3 (P2-10, P2-17, P2-18) |
+| In progress | 1 (P2-10) |
+| Not started | 2 (P2-17, P2-18) |
 
 ### Completed feature — P2-02 / P2-03
 
