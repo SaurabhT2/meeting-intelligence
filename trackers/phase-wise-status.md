@@ -6,16 +6,16 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Phase 0 | 22 | 5 | 17 | 0 | 0 | 0 | 0 |
 | Phase 1 | 35 | 25 | 8 | 2 | 0 | 0 | 0 |
-| Phase 2 | 39 | 20 | 11 | 8 | 0 | 0 | 0 |
+| Phase 2 | 39 | 22 | 9 | 8 | 0 | 0 | 0 |
 | Phase 3 | 19 | 7 | 7 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 25 | 0 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
-| **Total** | **173** | **102** | **55** | **13** | **2** | **0** | **1** |
+| **Total** | **173** | **104** | **53** | **13** | **2** | **0** | **1** |
 
 ## Wave 2 delivery snapshot (2 Dec 2026)
 
-**Ten Wave 2 feature slices are accepted:** P2-02, P2-03, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. Two are active (P2-06/P2-08, shared audio-clip vertical slice); three have not started (P2-10, P2-17, P2-18). See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
+**Twelve Wave 2 feature slices are accepted:** P2-02, P2-03, P2-06, P2-08, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. No Wave 2 feature remains active; three have not started (P2-10, P2-17, P2-18). See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
 
 ## Feature-level status by phase — canonical 173-feature inventory
 
@@ -105,9 +105,9 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P2-03 | Date, speaker and meeting filters | **Implemented** | Android timezone-aware date/speaker/meeting filters plus Web/iOS search parity are merged; Android date-boundary unit tests and Web authenticated Playwright passed. Emulator/device acceptance was skipped; no deployment. |
 | P2-04 | Playback speed and skip silence | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-05 | Speaker navigation and waveform | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P2-06 | Trim recording and audio highlights | **Partial** | Active: Android named-highlight UI and cloud sync (PR #8); owner-scoped API/private upload lifecycle (API PR #14); browser highlight creation (Web PR #22); iOS M4A clip creation (iOS PR #7). API full CI and Web Playwright remain open. |
+| P2-06 | Trim recording and audio highlights | **Implemented** | API #14, Android #8, Web #22 and iOS #7 merged. Named clip create/list/export/share/delete is available across clients; source audio remains unchanged. Android emulator was skipped; physical-device validation remains a release follow-up. No hosted migration or app deployment. |
 | P2-07 | Folders, tags and categories | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P2-08 | Audio export and shareable clips | **Partial** | Active: private WAV/M4A clip objects and 15-minute signed links in API PR #14; Android PR #8, Web PR #22 and iOS PR #7 implement clip upload/list/share/delete. API full CI and Web Playwright remain open. |
+| P2-08 | Audio export and shareable clips | **Implemented** | API #14, Android #8, Web #22 and iOS #7 merged. Owner-scoped WAV/M4A objects, upload verification, deletion and 15-minute signed links are covered by automated acceptance. No Vercel deployment or hosted Supabase migration. |
 | P2-09 | Editable transcript | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-10 | Rename and correct speaker labels | **Partial** | Awaiting: Web/iOS parity |
 | P2-11 | Custom vocabulary and jargon | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
