@@ -65,7 +65,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P0-11 | iOS and Web integration verification | **Partial** | Awaiting: Successful Web and iOS main-branch builds are verified; complete authenticated API integration and physical-device/browser acceptance |
 | P0-12 | Crash reporting and recording recovery | **Partial** | Awaiting: Validate force-stop/process-crash behavior and interrupted MediaRecorder file readability on physical devices; retain local-only diagnostics |
 | P0-13 | Document processing data flows | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P0-14 | Privacy copy matches processing | **Partial** | Awaiting: Verify live-chunk and retention disclosures across clients |
+| P0-14 | Privacy copy matches processing | **Partial** | iOS repository is archived; upload and notes-processing confirmations are missing on the inspected implementation branch. Refresh Android/Web source and CI evidence, approve retention wording, and pass P0-19 enforcement acceptance. See [P0-14 disclosure matrix](p0-14-privacy-disclosure-matrix.md). |
 | P0-15 | Feature flags and release configuration | **Partial** | Await all API PR #9 CI jobs and merge plus iOS PR #5 successful Xcode build/merge; then cross-client runtime flag and direct API bypass acceptance. |
 | P0-16 | Record Phase 0 decisions | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-17 | Documentation matches code | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
