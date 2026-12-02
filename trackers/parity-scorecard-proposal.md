@@ -1,12 +1,12 @@
-# P0-21 — Platform parity scorecard proposal
+# P0-21 — Platform parity scorecard
 
-**PROPOSED — NOT APPROVED**
+**OWNER APPROVED — 2026-12-02**
 
-**Purpose:** establish an evidence-backed baseline of functional parity across Android, Web and iOS for the 173-feature Meeting Intelligence inventory. This proposal does not record a score or declare any platform release-ready. Dimensions, weights and thresholds require product-owner approval.
+**Purpose:** establish an evidence-backed baseline of functional parity across Android, Web and iOS for the 173-feature Meeting Intelligence inventory. This scorecard records the approved scoring standard; it does not itself assert a score or declare any platform release-ready.
 
-## 1. Proposed dimensions and weights
+## 1. Approved dimensions and weights
 
-| Dimension | Proposed weight | What is measured |
+| Dimension | Weight | What is measured |
 |---|---:|---|
 | Capability coverage | 30% | Whether each applicable client exposes and supports the intended capability, including supported user flows and feature-flag state |
 | Behavioral / workflow equivalence | 25% | Whether the same user intent produces equivalent outcomes, state transitions, validation and error handling across clients |
@@ -17,7 +17,7 @@
 
 **Total: 100%.** API/backend is treated as the shared contract and evidence source, not as a fourth client platform.
 
-## 2. Proposed evidence scale
+## 2. Approved evidence scale
 
 Score each applicable feature × client × dimension on a 0–4 scale:
 
@@ -35,7 +35,7 @@ A merged PR or successful compile alone cannot score 3 or 4. Mocked tests cannot
 
 For each applicable cell:
 
-weighted points = (evidence score / 4) × dimension weight
+`weighted points = (evidence score / 4) × dimension weight`
 
 - Exclude a dimension only when it is genuinely not applicable to that feature/client, and record the reason.
 - Do not convert missing evidence to N/A; missing evidence scores 0 or 1 according to the scale.
@@ -43,34 +43,43 @@ weighted points = (evidence score / 4) × dimension weight
 - Calculate a feature-level parity gap as the difference between the highest and lowest applicable client scores.
 - Report the number of applicable cells and evidence coverage beside every percentage; do not publish a percentage without its denominator.
 
-## 4. Proposed status bands — approval required
+## 4. Approved status bands and mandatory override
 
-| Band | Proposed rule |
+| Band | Rule |
 |---|---|
 | Green | Overall score ≥90%, maximum applicable client gap ≤0.5, and no critical security/privacy dimension below 3 |
 | Amber | Overall score 75–89.9%, or maximum gap >0.5 and ≤1.0 |
 | Red | Overall score <75%, maximum gap >1.0, or a critical P0 security/privacy capability is absent or unverified |
 
-These bands are proposals only. A score band must never override an individual P0 security or data-loss blocker.
+**Automatic Red override (explicitly approved by the product owner on 2026-12-02):** any critical P0 security, privacy or data-loss failure forces the overall scorecard status to **Red**, regardless of the weighted score, client gap or otherwise passing dimensions. This is a hard gate, not a deduction or compensating factor. Record the affected feature ID, evidence, severity, owner and remediation/acceptance criteria.
+
+A score band never overrides an individual P0 security, privacy or data-loss blocker.
 
 ## 5. Baseline output
 
-Once approved, publish:
+Publish:
+
 1. Feature × client evidence matrix (Android / Web / iOS).
 2. Per-phase weighted scores and evidence coverage.
 3. Cross-client parity gaps, with the specific feature IDs causing each gap.
-4. Critical security/privacy and reliability exceptions.
+4. Critical security, privacy and data-loss exceptions.
 5. Dependency owner, next acceptance action and target evidence for each gap.
 6. Snapshot date, source inventory commit, client commit SHAs and CI/device run references.
 
-The source of truth remains trackers/master-feature-inventory.csv. Scores must be derived from its feature IDs and linked test/evidence references; do not maintain a second feature inventory.
+The source of truth remains `trackers/master-feature-inventory.csv`. Scores must be derived from its feature IDs and linked test/evidence references; do not maintain a second feature inventory.
 
-## 6. Decisions required from product owner
+## 6. Owner approval record
 
-Please approve or amend:
-- The six dimensions and their weights.
+On **2026-12-02**, the product owner explicitly approved:
+- All six dimensions and their weights as listed above.
 - The 0–4 evidence scale.
-- The Green / Amber / Red thresholds.
-- Whether any additional critical P0 override rules are required.
+- Green / Amber / Red thresholds.
+- The mandatory automatic Red override for any critical P0 security, privacy or data-loss failure.
 
-**Current state:** no baseline has been scored. P0-21 remains open until these decisions are approved and the first evidence-backed matrix is produced.
+No amendments were requested.
+
+## 7. Current execution state
+
+**Scoring standard: APPROVED. Baseline: NOT YET SCORED.**
+
+P0-21 remains **Partial** until the first evidence-backed feature × client matrix, phase/client scores, coverage denominators and critical-gap register are produced and committed. Approval removes the decision gate; it does not substitute for evidence collection or acceptance.
