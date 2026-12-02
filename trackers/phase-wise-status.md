@@ -13,6 +13,22 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
 | **Total** | **173** | **108** | **49** | **13** | **2** | **0** | **1** |
 
+## Wave 1 execution update (2 Dec 2026; P0-03 and P0-15 excluded)
+
+This is the current implementation sprint, distinct from the original fixed 69-feature wave allocation above. Feature status remains **Partial** until implementation, merge and the required acceptance gates are complete.
+
+| Feature | Current execution status | Evidence / next gate |
+|---|---|---|
+| P0-19 | In progress — marker migration/RPC and fail-closed retention gate exist; final-transcript completion is not wired to the marker RPC. | Implement completion handoff; keep deletion disabled until lifecycle and retention tests pass. |
+| P0-14 | iOS transcript-to-notes confirmation submitted; build passed. | [iOS PR #11](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/11). Audit upload consent and refresh Android/Web evidence; approve retention wording after P0-19. |
+| P1-28 | Not started in this sprint. | Add adversarial authentication, isolation, encryption and RLS verification. |
+| P3-15 | Per-meeting Q&A owner-isolation regression submitted; CI pending. | [API PR #17](https://github.com/SaurabhT2/meeting-intelligence-api/pull/17). Extend coverage to vector chunks, assistant jobs, saved answers and citations. |
+| P0-06 | Not started in this sprint. | Verify production API configuration and release-client settings. |
+| P5-20 | Implementation and local CI accepted; external endpoint acceptance pending. | Run controlled public HTTPS receiver test with approved synthetic event. |
+| P6-03 / P6-04 / P6-08 | Feature implementation present; integrated acceptance pending. | Complete authenticated cross-platform, time-zone and physical-device acceptance. |
+
+P0-03 and P0-15 are intentionally excluded from this implementation sprint and remain separately tracked as acceptance/integration items.
+
 ## Wave 2 delivery snapshot (2 Dec 2026)
 
 **All 15 Wave 2 feature slices are accepted for implementation and configured CI:** P2-02, P2-03, P2-06, P2-08, P2-10, P2-17, P2-18, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. No Wave 2 feature remains active or not started. Live device/runtime validation and release remain separately tracked. See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
@@ -65,7 +81,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P0-11 | iOS and Web integration verification | **Partial** | Awaiting: Successful Web and iOS main-branch builds are verified; complete authenticated API integration and physical-device/browser acceptance |
 | P0-12 | Crash reporting and recording recovery | **Partial** | Awaiting: Validate force-stop/process-crash behavior and interrupted MediaRecorder file readability on physical devices; retain local-only diagnostics |
 | P0-13 | Document processing data flows | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P0-14 | Privacy copy matches processing | **Partial** | iOS repository is archived; upload and notes-processing confirmations are missing on the inspected implementation branch. Refresh Android/Web source and CI evidence, approve retention wording, and pass P0-19 enforcement acceptance. See [P0-14 disclosure matrix](p0-14-privacy-disclosure-matrix.md). |
+| P0-14 | Privacy copy matches processing | **Partial** | iOS PR #11 adds an explicit confirmation before transcript-to-notes generation/regeneration; iOS build passed. Upload confirmation, Android/Web source/CI refresh, approved retention wording and P0-19 enforcement acceptance remain open. See [P0-14 disclosure matrix](p0-14-privacy-disclosure-matrix.md). |
 | P0-15 | Feature flags and release configuration | **Partial** | Await all API PR #9 CI jobs and merge plus iOS PR #5 successful Xcode build/merge; then cross-client runtime flag and direct API bypass acceptance. |
 | P0-16 | Record Phase 0 decisions | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-17 | Documentation matches code | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
