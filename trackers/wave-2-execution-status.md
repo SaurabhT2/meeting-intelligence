@@ -1,10 +1,10 @@
 # Wave 2 execution status
 
 **Updated:** 2 December 2026  
-**Purpose:** Run a parallel fast-track against the remaining Partial backlog while Wave 1's hardware, external receiver and approval gates continue independently.  
+**Purpose:** Execute a parallel fast-track selected from the then-Partial backlog while Wave 1's hardware, external receiver and approval gates continued independently. This execution stream is now complete; remaining release/runtime gates are tracked separately.  
 **Selection rule:** Prefer features with substantial code already present, work that can be completed in owned repositories, shared vertical slices, and automated CI/browser acceptance. Do not wait for third-party OAuth credentials, production deployments, customer data or physical-device availability to make code progress.  
 **Canonical inventory snapshot (2 Dec 2026):** 173 features — 107 Implemented, 50 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
-**Wave 2 scope:** 15 existing Partial features. No feature is promoted to Implemented until its stated implementation and acceptance evidence passes.
+**Wave 2 scope:** 15 features selected from the Partial backlog at initiation. All 15 implementation slices are now accepted; the canonical inventory independently records each feature's current implementation status and any remaining release/runtime gates.
 
 ## Execution summary
 
