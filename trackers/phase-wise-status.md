@@ -19,7 +19,7 @@ This is the current implementation sprint, distinct from the original fixed 69-f
 
 | Feature | Current execution status | Evidence / next gate |
 |---|---|---|
-| P0-19 | In progress — marker migration/RPC and fail-closed retention gate exist; final-transcript completion is not wired to the marker RPC. | Implement completion handoff; keep deletion disabled until lifecycle and retention tests pass. |
+| P0-19 | In progress — marker migration/RPC and fail-closed retention gate exist, but the final transcript lifecycle is not connected. Android LiveStreamer closes the live session independently; offline transcript sync returns meeting_id while the API also persists transcript_id, and the client currently discards that transcript_id. | Implement durable live_session_id association through local transcript persistence/sync, return transcript_id from sync, then invoke an owner-validated API marker endpoint. Add retry/idempotency tests; keep cleanup disabled until end-to-end acceptance passes. |
 | P0-14 | iOS transcript-to-notes confirmation submitted; build passed. | [iOS PR #11](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/11). Audit upload consent and refresh Android/Web evidence; approve retention wording after P0-19. |
 | P1-28 | Not started in this sprint. | Add adversarial authentication, isolation, encryption and RLS verification. |
 | P3-15 | Per-meeting Q&A owner-isolation regression passes corrected-head CI run 46857092302 (quality/tests, browser acceptance, local Supabase Phase 0 security and P6 acceptance). | [API PR #17](https://github.com/SaurabhT2/meeting-intelligence-api/pull/17) remains open. Extend coverage to vector chunks, assistant jobs, saved answers and citations before full acceptance. |
