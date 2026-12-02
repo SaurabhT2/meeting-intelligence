@@ -4,30 +4,44 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 | Phase | Total | Implemented | Partial | Pending | Deferred | Unverified | Not implemented |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Phase 0 | 22 | 6 | 16 | 0 | 0 | 0 | 0 |
+| Phase 0 | 22 | 8 | 14 | 0 | 0 | 0 | 0 |
 | Phase 1 | 35 | 25 | 8 | 2 | 0 | 0 | 0 |
 | Phase 2 | 39 | 25 | 6 | 8 | 0 | 0 | 0 |
-| Phase 3 | 19 | 7 | 7 | 3 | 2 | 0 | 0 |
+| Phase 3 | 19 | 8 | 6 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 25 | 0 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
-| **Total** | **173** | **108** | **49** | **13** | **2** | **0** | **1** |
+| **Total** | **173** | **111** | **46** | **13** | **2** | **0** | **1** |
 
-## Wave 1 execution update (2 Dec 2026; P0-03 and P0-15 excluded)
+## Wave 1 closure update (2 Dec 2026)
 
-This is the current implementation sprint, distinct from the original fixed 69-feature wave allocation above. Feature status remains **Partial** until implementation, merge and the required acceptance gates are complete.
+The original fixed Wave 1 allocation contains 15 features. **Six are now Implemented and nine remain Partial/Pending.** This closure effort includes the previously excluded P0-03 and P0-15; P0-03 is now implemented, while P0-15's cross-client runtime acceptance remains open.
 
-| Feature | Current execution status | Evidence / next gate |
+| Feature | Current status | Evidence / remaining gate |
 |---|---|---|
-| P0-19 | In progress — marker migration/RPC and fail-closed retention gate exist, but the final transcript lifecycle is not connected. Android LiveStreamer closes the live session independently; API offline sync returns both meeting_id and transcript_id, but Android currently reads only meeting_id. The local transcript store also has no live_session_id field. | Implement durable live_session_id association through local transcript persistence/sync, return transcript_id from sync, then invoke an owner-validated API marker endpoint. Add retry/idempotency tests; keep cleanup disabled until end-to-end acceptance passes. |
-| P0-14 | iOS transcript-to-notes confirmation merged (PR #11; commit `af80f14`); pre-merge iOS CI run `46856091495` passed. | Audit iOS upload consent and refresh Android/Web source/CI evidence; approve retention wording after P0-19. Feature remains Partial. |
-| P1-28 | Not started in this sprint. | Add adversarial authentication, isolation, encryption and RLS verification. |
-| P3-15 | Per-meeting Q&A owner-isolation regression merged (API PR #17; commit `7d5fd0c`); corrected-head CI run `46857092302` passed all four jobs. | Extend coverage to vector chunks, assistant jobs, saved answers and citations; verify post-merge CI before full acceptance. Feature remains Partial. |
-| P0-06 | Source-level configuration audit completed: Android, Web and iOS API/Supabase endpoints align; API defaults remain fail-closed; Vercel Git deployments remain disabled. | Production API health/deployment and signed Android/iOS release-client smoke tests remain unverified; feature stays Partial. |
-| P5-20 | Implementation and local CI accepted; external endpoint acceptance pending. | Run controlled public HTTPS receiver test with approved synthetic event. |
-| P6-03 / P6-04 / P6-08 | Feature implementation present; integrated acceptance pending. | Complete authenticated cross-platform, time-zone and physical-device acceptance. |
+| P0-03 | Implemented | API PR #7 merged as `24eaae9`; two-hour local Supabase signed-upload expiry acceptance run `46842448160` passed all five jobs, including expired-token rejection and synthetic-object cleanup. |
+| P0-15 | Partial | API enforcement, Android/Web wiring and iOS PR #12 (`f6e8c1d`) are merged; iOS build run `46865712078` passed. Authenticated cross-client runtime flag flips and direct API-bypass acceptance remain. |
+| P0-01 | Partial | Android live capture and chunk pipeline are implemented; unit/build CI passes. Multi-device and supported-Android-version acceptance remain. |
+| P0-04 / P1-03 | Partial | Offline sync preserves pending transcripts and retries transient failures. Android PR #16 adds coordinator retry and delayed-session-close tests; physical process-death, content-URI and retry-exhaustion acceptance remain. |
+| P0-07 | Partial | Worker heartbeat persistence and status banners are implemented; live heartbeat freshness and cross-client runtime acceptance remain. Production deployment is not currently available. |
+| P0-11 | Partial | Web and iOS builds pass; authenticated API integration and physical-device/browser acceptance remain. |
+| P0-12 | Partial | Local recovery markers and JVM tests exist; force-stop/process-crash and interrupted MediaRecorder recovery need device acceptance. |
+| P0-22 | Partial | iOS hardening changes and current-main Xcode build are verified; physical-device recovery/security parity remains. |
+| P0-09 / P0-13 / P0-17 / P0-21 / P1-32 | Implemented | Existing implementation and evidence retained in the canonical inventory. |
+| P5-20 | Partial | Webhook implementation and local HTTPS/HMAC/idempotency/retry/SSRF tests pass; public HTTPS receiver acceptance needs an approved endpoint. |
 
-P0-03 and P0-15 are intentionally excluded from this implementation sprint and remain separately tracked as acceptance/integration items.
+Supporting cross-wave closures completed during this effort:
+
+| Feature | Status | Evidence / remaining gate |
+|---|---|---|
+| P0-14 | Implemented | iOS upload/manual/automatic-notes disclosures, Android upload/live-chunk/notes disclosures and Web upload/notes disclosures are present. iOS PR #13 merged as `d53b520`; CI passed. Retention copy remains configuration-dependent. |
+| P0-19 | Partial | API PR #18 (`a0ebe91`) and Android PR #13 (`184c311`) are merged; API and Android CI passed. Marker retry is implemented; 24-hour retention and production runtime acceptance remain. Cleanup stays disabled. |
+| P1-28 | Partial | Live Supabase audit: 55/55 public tables RLS-enabled, private audio bucket, no direct anon SELECT grants; Auth leaked-password protection is disabled. See [P1-28 security assessment](p1-28-security-assessment.md). |
+| P3-15 | Implemented | API PR #17 and PR #19 merged; cross-owner Q&A, assistant-job, vector-chunk and saved-answer tests passed API CI run `46865437591`. |
+| P0-06 | Partial | Source configuration aligns, but Vercel production projects show only CANCELED deployments; production health and signed release-client acceptance are blocked. |
+| P6-03 / P6-04 / P6-08 | Partial | API local Supabase P6 acceptance passed in run `46864177017`; authenticated browser, time-zone and physical-device acceptance remain. |
+
+**Wave 1 is not yet complete.** Remaining gates depend on trusted emulator/device acceptance, production deployment approval, and a user-approved public HTTPS receiver for P5-20. No Vercel preview or production deployment was triggered.
 
 ## Wave 2 delivery snapshot (2 Dec 2026)
 
@@ -37,17 +51,17 @@ P0-03 and P0-15 are intentionally excluded from this implementation sprint and r
 
 The original execution allocation is a fixed baseline: Wave 1 (15), Wave 2 (16), Wave 3 (18) and Wave 4 (20), for 69 features. **Cell format: Completed / Remaining.** Completed means the canonical feature status is Implemented; Remaining means it is not yet Implemented (Partial, Pending, Deferred or Not implemented). The **Remaining** column is the live outstanding count and must decrease as features move to Implemented. The original allocation is retained only for traceability. Counts below are recalculated from the current 2 Dec 2026 master inventory.
 
-**Overall: 20 completed; 49 remaining out of the original 69.**
+**Overall: 23 completed; 46 remaining out of the original 69.**
 
 | Wave | Phase 0 | Phase 1 | Phase 2 | Phase 3 | Phase 4 | Phase 5 | Phase 6 | Original allocation | Completed | Remaining |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Wave 1 | 4 / 8 | 1 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 | 15 | 5 | **10** |
-| Wave 2 | 0 / 7 | 0 / 2 | 6 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 16 | 6 | **10** |
-| Wave 3 | 0 / 0 | 0 / 4 | 2 / 4 | 1 / 7 | 0 / 0 | 0 / 0 | 0 / 0 | 18 | 3 | **15** |
+| Wave 1 | 5 / 7 | 1 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 | 15 | 6 | **9** |
+| Wave 2 | 1 / 6 | 0 / 2 | 6 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 16 | 7 | **9** |
+| Wave 3 | 0 / 0 | 0 / 4 | 2 / 4 | 2 / 6 | 0 / 0 | 0 / 0 | 0 / 0 | 18 | 4 | **14** |
 | Wave 4 | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 0 | 6 / 0 | 0 / 8 | 0 / 3 | 20 | 6 | **14** |
-| **Total** | **4 / 16** | **1 / 8** | **8 / 6** | **1 / 7** | **6 / 0** | **0 / 9** | **0 / 3** | **69** | **20** | **49** |
+| **Total** | **6 / 14** | **1 / 8** | **8 / 6** | **2 / 6** | **6 / 0** | **0 / 9** | **0 / 3** | **69** | **23** | **46** |
 
-**Reconciliation note:** The original Wave 2 allocation has 16 features; six are now Implemented and ten remain. The separate Wave 2 fast-track execution stream contains 15 features and is complete (15/15 implementation slices accepted): six belong to original Wave 2, three were pulled forward from original Wave 3 and six from original Wave 4. Therefore, the 15/15 fast-track result must not be mistaken for 15 completed features in the original Wave 2 allocation. The original allocation is retained in the master inventory's `Wave / priority` column; fast-track execution details remain in `wave-2-execution-status.md`.
+**Reconciliation note:** The original Wave 2 allocation has 16 features; seven are now Implemented and nine remain. The separate Wave 2 fast-track execution stream contains 15 features and is complete (15/15 implementation slices accepted): six belong to original Wave 2, three were pulled forward from original Wave 3 and six from original Wave 4. Therefore, the 15/15 fast-track result must not be mistaken for 15 completed features in the original Wave 2 allocation. The original allocation is retained in the master inventory's `Wave / priority` column; fast-track execution details remain in `wave-2-execution-status.md`.
 
 ### Original feature IDs by wave
 
@@ -64,32 +78,32 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 
 ### Phase 0 — 22 features
 
-<text>Implemented: 5 · Partial: 17</text>
+<text>Implemented: 8 · Partial: 14</text>
 
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|
-| P0-01 | Android live transcription V1 | **Partial** | Awaiting: Multi-device and supported-Android-version acceptance; final release gates |
+| P0-01 | Android live transcription V1 | **Partial** | Android live capture/chunk pipeline and unit/build checks pass; Samvad emulator acceptance is enabled on trusted main pushes; hosted build passed in run `46867061925` and the self-hosted emulator job is queued. Multi-device and supported-Android-version matrix remain. |
 | P0-02 | Live-chunk backend E2E | **Partial** | Awaiting: Run scripts/accept_live_chunk_pipeline.py with consent-cleared speech audio, an authenticated test user and the local GPU worker; verify session closure, detected language, every chunk terminal/succeeded with non-empty text, then verify Android live/final transcript. Chunk-window logic and index-contiguity checks are covered by committed tests; the E2E script now rejects HTTP 409 duplicate uploads/rows rather than counting them as successful, with explicit status-contract tests |
-| P0-03 | Migrations, RLS and storage policies | **Partial** | Await completion of isolated local Supabase two-hour soak; verify expired token rejected and synthetic object cleanup passes. No hosted Supabase URL. |
-| P0-04 | Offline recording and upload recovery | **Partial** | Awaiting: Validate physical-device process-death/network interruption, imported content-URI persistence, retry exhaustion and cancellation behavior |
+| P0-03 | Migrations, RLS and storage policies | **Implemented** | Two-hour local Supabase expiry soak passed in API PR #7 CI run `46842448160`; expired token rejected and synthetic object cleanup passed. |
+| P0-04 | Offline recording and upload recovery | **Partial** | Android PR #17 reapplies deterministic tests to current `main` for transient 503 retry, pending transcript preservation, final meeting/transcript ID persistence and retrying `LIVE_SESSION_NOT_CLOSED`; CI run `46867374750` is in progress. Physical process-death, imported content-URI, retry-exhaustion and cancellation acceptance remain. |
 | P0-05 | GPU worker processing and recovery | **Partial** | Awaiting: Validate long-running large-v3 inference, VRAM headroom and interactive concurrency on the target workstation |
-| P0-06 | Production API configuration | **Partial** | Awaiting: Production API configuration and release-client verification |
-| P0-07 | PC/GPU agent online-offline status | **Partial** | Awaiting: API heartbeat persistence and Android/Web/iOS status banners are implemented; verify migration application, live PostgREST heartbeat freshness and cross-client/device acceptance |
+| P0-06 | Production API configuration | **Partial** | Await approved production deployment/health check and signed Android/iOS release-client smoke tests; Vercel returned only canceled production deployments and no preview was created. |
+| P0-07 | PC/GPU agent online-offline status | **Partial** | Worker heartbeat table and status banners are implemented; live Whisper has service-role-only `worker_heartbeats` access. Verify a fresh production heartbeat and cross-client stale/offline transitions after an approved production deployment; current Vercel deployments are canceled. |
 | P0-08 | Processing progress and job visibility | **Partial** | Awaiting: Consistent progress visibility on all clients |
 | P0-09 | Structured error reporting | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-10 | Android CI, lint, unit tests, APK and alignment | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P0-11 | iOS and Web integration verification | **Partial** | Awaiting: Successful Web and iOS main-branch builds are verified; complete authenticated API integration and physical-device/browser acceptance |
-| P0-12 | Crash reporting and recording recovery | **Partial** | Awaiting: Validate force-stop/process-crash behavior and interrupted MediaRecorder file readability on physical devices; retain local-only diagnostics |
+| P0-11 | iOS and Web integration verification | **Partial** | Web P0-14 PR #26 passed lint/typecheck/build and Playwright acceptance (`46864878290`); iOS P0-15 PR #12 passed Xcode build (`46865712078`). Authenticated API integration and physical-device/browser acceptance remain. |
+| P0-12 | Crash reporting and recording recovery | **Partial** | Local recovery markers and JVM tests are present; Android PR #13 and main CI passed unit/lint/build. Force-stop/process-crash and interrupted MediaRecorder file readability still require emulator/physical-device acceptance. No third-party crash SDK is used. |
 | P0-13 | Document processing data flows | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P0-14 | Privacy copy matches processing | **Partial** | iOS PR #11 adds an explicit confirmation before transcript-to-notes generation/regeneration; iOS build passed. Upload confirmation, Android/Web source/CI refresh, approved retention wording and P0-19 enforcement acceptance remain open. See [P0-14 disclosure matrix](p0-14-privacy-disclosure-matrix.md). |
-| P0-15 | Feature flags and release configuration | **Partial** | Await all API PR #9 CI jobs and merge plus iOS PR #5 successful Xcode build/merge; then cross-client runtime flag and direct API bypass acceptance. |
+| P0-14 | Privacy copy matches processing | **Implemented** | iOS PR #11 and PR #13, Android PR #14 and Web PR #26 disclosures are merged; all clients have upload and notes consent, Android live chunks are disclosed, and retention copy is configuration-dependent. See [P0-14 disclosure matrix](p0-14-privacy-disclosure-matrix.md). |
+| P0-15 | Feature flags and release configuration | **Partial** | API enforcement, Android/Web wiring and iOS PR #12 (`f6e8c1d`) are merged; iOS build run `46865712078` passed. Authenticated cross-client runtime flag flips and direct API-bypass acceptance remain. |
 | P0-16 | Record Phase 0 decisions | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-17 | Documentation matches code | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-18 | Scheduler v2 and VRAM measurement | **Partial** | Awaiting: GPU semaphore, strict priority and measured VRAM contention controls |
-| P0-19 | Server-side live-chunk retention | **Partial** | Awaiting: The final-transcript marker migration is applied to hosted Whisper and its owner-validated FK/timestamp plus service-role-only idempotent marker RPC are catalog-verified. Retention requires a closed session, a non-null marker older than 24 hours and all chunks terminal; missing markers fail closed. Wire the marker RPC into final-transcript completion and keep cleanup disabled until the full retention gate passes |
+| P0-19 | Server-side live-chunk retention | **Partial** | API PR #18 (`a0ebe91`) and Android PR #13 (`184c311`) wire owner-validated final-transcript marking through offline sync; API and Android CI passed. Await 24-hour retention and production runtime acceptance; cleanup remains disabled. |
 | P0-20 | Golden-meeting evaluation set | **Partial** | Awaiting: Ten synthetic text-only fixtures exist; add consent-cleared/synthetic audio and approve languages plus human-review annotations before ASR-quality gates |
-| P0-21 | Parity scorecard baseline | **Implemented** | Owner-approved scoring standard and first 173-feature × Android/Web/iOS evidence matrix are committed in the parity-scorecard baseline files. Overall scorecard is Red under the automatic P0-03 security and P0-14 privacy override; close those gates and enrich feature-level evidence under their own IDs. |
-| P0-22 | Port hardening fixes to iOS | **Partial** | Awaiting: iOS hardening fixes are merged and successful post-merge Xcode build is verified; complete physical-device recovery/security and cross-platform parity acceptance |
+| P0-21 | Parity scorecard baseline | **Implemented** | Owner-approved scoring standard and first 173-feature × Android/Web/iOS evidence matrix are committed. P0-03 and P0-14 automatic Red overrides are now closed; the weighted baseline remains a historical snapshot and must be recalculated against current active-repository evidence before release. |
+| P0-22 | Port hardening fixes to iOS | **Partial** | iOS PR #12 merged and current-main Xcode build passed; physical-device recovery/security and cross-platform parity acceptance remain. |
 
 ### Phase 1 — 35 features
 
@@ -99,7 +113,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 |---|---|---|---|
 | P1-01 | Native recording, pause/resume/background capture | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-02 | Import existing audio | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P1-03 | Offline recording and reliable upload/sync | **Partial** | Awaiting: Offline audio recovery and interruption tests |
+| P1-03 | Offline recording and reliable upload/sync | **Partial** | Android PR #16 adds retry tests for offline transcript sync and delayed session closure; physical-device network interruption, imported URI persistence and retry exhaustion remain. |
 | P1-04 | Live transcription beta | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-05 | Whisper and on-device transcription | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-06 | Shared GPU transcription | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
@@ -124,7 +138,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P1-25 | Local-only processing | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-26 | Optional Shared GPU processing | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-27 | Optional cloud processing with consent | **Partial** | Awaiting: Separate cloud-model routing and consent decision |
-| P1-28 | Authentication, isolation, encryption and RLS | **Partial** | Awaiting: Adversarial security and encryption verification |
+| P1-28 | Authentication, isolation, encryption and RLS | **Partial** | Read-only Supabase audit found 55/55 public tables RLS-enabled, a private audio bucket and no direct anon SELECT grants; leaked-password protection remains disabled and broader adversarial/provider encryption verification is open. See [P1-28 security assessment](p1-28-security-assessment.md). |
 | P1-29 | Retention and live-chunk cleanup | **Pending** | Awaiting: Server-side cleanup and retention acceptance |
 | P1-30 | Recording integrity and idempotent sync | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-31 | Generalised notes contract | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
@@ -199,7 +213,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P3-12 | Ask while recording | **Deferred** | Deferred — Future capability. |
 | P3-13 | Detect unanswered questions | **Partial** | Awaiting: Android Ask > Analyze surfaces model-flagged unanswered questions with evidence for selected meetings; Ask responses also render returned unanswered questions. Real-meeting quality evaluation and live local-GPU validation remain |
 | P3-14 | Contradiction detection | **Partial** | Awaiting: Android Ask > Analyze and Ask responses display model-flagged possible contradictions with cited evidence. This is not ingestion-time detection; deterministic API decision-conflict detection is tracked separately under P4-11. Quality evaluation remains |
-| P3-15 | Retrieval permissions and isolation | **Partial** | Awaiting: Adversarial cross-user tests |
+| P3-15 | Retrieval permissions and isolation | **Implemented** | API PR #17 and PR #19 merged; cross-owner Q&A, assistant-job, vector-chunk and saved-answer negative tests passed all four CI jobs in run `46865437591`. |
 | P3-16 | Evaluation harness | **Partial** | Awaiting: Golden-meeting evaluation harness |
 | P3-17 | Prompt versioning and output validation | **Implemented** | None for implementation slice; future prompt changes require comparison against a reviewed golden-meeting evaluation set. |
 | P3-18 | Interactive job priority | **Pending** | Awaiting: Phase 0 scheduler priority work |
