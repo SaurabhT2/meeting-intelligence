@@ -24,7 +24,7 @@ The original execution allocation is a fixed baseline: Wave 1 (15), Wave 2 (16),
 **Overall: 19 completed; 50 remaining out of the original 69.**
 
 | Wave | Phase 0 | Phase 1 | Phase 2 | Phase 3 | Phase 4 | Phase 5 | Phase 6 | Original allocation | Completed | Remaining |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Wave 1 | 3 / 9 | 1 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 | 15 | 4 | **11** |
 | Wave 2 | 0 / 7 | 0 / 2 | 6 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 16 | 6 | **10** |
 | Wave 3 | 0 / 0 | 0 / 4 | 2 / 4 | 1 / 7 | 0 / 0 | 0 / 0 | 0 / 0 | 18 | 3 | **15** |
