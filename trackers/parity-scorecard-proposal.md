@@ -80,6 +80,6 @@ No amendments were requested.
 
 ## 7. Current execution state
 
-**Scoring standard: APPROVED. Baseline: NOT YET SCORED.**
+**Scoring standard: APPROVED. First evidence-backed baseline: RECORDED.**
 
-P0-21 remains **Partial** until the first evidence-backed feature × client matrix, phase/client scores, coverage denominators and critical-gap register are produced and committed. Approval removes the decision gate; it does not substitute for evidence collection or acceptance.
+The 173-feature × Android/Web/iOS × six-dimension matrix, client/phase weighted scores, evidence coverage and critical P0 exception register are committed in `trackers/parity-scorecard-baseline.csv` and `trackers/parity-scorecard-baseline.md`. P0-21 is complete as a baseline deliverable. The overall scorecard remains Red under the approved critical P0 override until the recorded security/privacy gates are closed.
