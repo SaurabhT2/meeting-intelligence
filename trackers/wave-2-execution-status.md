@@ -31,7 +31,7 @@
 | 11 | P4-21 | Strategic priority tracking | Web workspace merged and accepted (PR #12); API lifecycle/owner-scope tests passed. | Complete — authenticated Web browser acceptance passed. | Create/list/transition priorities with history and owner isolation. |
 | 12 | P4-22 | Promise-to-delivery tracking | Authenticated Web analytics workspace merged and accepted (PR #16, commit 0ef45e1). | Complete — lint/typecheck/build and authenticated Playwright browser acceptance passed. | Show on-time/late/overdue/dropped and carry-forward metrics with date-boundary tests. |
 | 13 | P4-23 | Cross-meeting risk detection | API risk aggregation and owner-scoped review persistence merged (PR #12, b3016e4); Web evidence inbox and saved dismiss/resolve states merged (PR #18, b1cd1c8). | Real-meeting precision/recall evaluation against a reviewed risk label set. | Render owner-scoped risks with evidence and regression tests for aggregation. |
-| 14 | P4-11 | Decision contradiction detection | API conflict scan/list/review lifecycle and Web conflict inbox/review controls are merged (Web PR #19). | Real-meeting precision/recall evaluation on a reviewed labeled dataset. | Review contradictions with evidence/source navigation and owner isolation. |
+| 14 | P4-11 | Decision contradiction detection | API conflict scan/list/review lifecycle and Web conflict inbox/review controls merged (Web PR #19, d8bb2b8); authenticated browser test passed. | Real-meeting precision/recall evaluation on a reviewed labeled dataset. | Review contradictions with evidence/source navigation and owner isolation. |
 | 15 | P4-24 | Commitment escalation suggestions | Web Escalations tab merged and accepted (PR #15, commit d5e2762). | Complete — lint/typecheck/build and authenticated Playwright browser acceptance passed before merge. | Generate/review/accept/dismiss/resolve suggestions in Web; no external message sending. |
 
 ## Delivery rules
@@ -52,9 +52,9 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 | Measure | Count |
 |---|---:|
 | Wave 2 scope | 15 |
-| Implemented and accepted in Wave 2 | 5 (P4-16, P4-21, P4-22, P4-23, P4-24) |
-| In progress | 3 (P2-02/P2-03 shared slice, P2-21, P4-11) |
-| Not started | 8 |
+| Implemented and accepted in Wave 2 | 7 (P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23, P4-24) |
+| In progress | 1 (P2-02/P2-03 shared slice) |
+| Not started | 7 |
 
 ### Active feature — P2-02 / P2-03
 
@@ -64,14 +64,14 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 - Participant/customer/project/topic are not exposed as controls yet: a verified synced metadata contract is still needed.
 - CI run 46792212117 passed unit tests, lint, debug APK assembly and 16 KB native-library alignment. Emulator acceptance was skipped by the workflow. Merged; no Vercel deployment or preview.
 
-### Active feature — P2-21
+### Completed feature — P2-21
 
-- API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/10 — merged to `main` (commit `4020594`).
-- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/9 — merged to `main` (commit `5b1efcf`).
-- Adds owner-scoped template update API, Web custom-template edit/save and delete controls, and preserves built-in templates as read-only.
-- Targeted CRUD acceptance PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/20 — merged to `main` (commit `40a37db`).
-- Authenticated Playwright covers custom-template create, edit/save and delete, verifies built-in templates cause no write request. Web lint/typecheck/build and browser acceptance passed.
-- No deployment triggered; iOS parity remains a separate cross-client gap.
+- API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/10 — merged (`4020594`).
+- Web implementation PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/9 — merged (`5b1efcf`).
+- Targeted acceptance PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/20 — merged (`40a37db`).
+- Added accessible custom-template delete confirmation and authenticated Playwright coverage for owner-created template create, edit/save and delete. Built-in templates remain read-only and receive no write requests.
+- API CI passed; Web CI run 46805994078 passed ESLint, TypeScript, production build and authenticated Playwright CRUD acceptance.
+- Accepted; no Vercel deployment or preview triggered.
 
 ### Active feature — P4-16
 
