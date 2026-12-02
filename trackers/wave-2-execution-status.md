@@ -25,14 +25,14 @@
 | 5 | P2-10 | Rename and correct speaker labels | Android speaker display-name overrides exist. | Define owner-scoped synchronization and Web/iOS parity. | Persist overrides across devices and render consistent labels; tests for isolation and conflict behavior. |
 | 6 | P2-17 | Bookmarks and timestamped highlights | API/Android persistence foundations exist. | Complete Web/iOS UI and timestamp-to-source navigation. | Create/list/delete bookmarks with source timestamp navigation and cross-client contract tests. |
 | 7 | P2-18 | Human text notes during recording | Persistence foundations exist. | Validate active-recording capture, timestamp association and recovery behavior. | Capture/edit notes during an active recording and preserve them through pause/resume/recovery. |
-| 8 | P2-21 | User-created templates | API PUT update endpoint and Web edit/delete controls committed on feature branches; draft PRs open in both repos. | API CI and Web typecheck/build/browser acceptance; then merge after green checks. | Owner-scoped CRUD with validation, Web edit/delete UX and regression tests. |
+| 8 | P2-21 | User-created templates | API and Web implementations merged; generic CI green. | Targeted authenticated edit/save/delete UI interaction coverage remains. | Owner-scoped CRUD with validation, Web edit/delete UX and regression tests. |
 | 9 | P3-17 | Prompt versioning and output validation | Initial prompt version and strict JSON/evidence validation exist. | Persist prompt version metadata and add malformed/fabricated/mismatched citation regression cases. | Version lifecycle plus golden-fixture regression tests; reject invalid evidence outputs. |
-| 10 | P4-16 | Pending decision dashboard | API aggregation endpoint exists. | Build Web dashboard and authenticated browser coverage. | Surface age buckets, stale decisions, open conflicts and throughput from owner-scoped API data. |
-| 11 | P4-21 | Strategic priority tracking | Web workspace merged; API create/list/transition/events and owner-scoping contracts already implemented. | Complete — API lifecycle regression tests and authenticated Web browser acceptance passed; PR #12 merged. | Create/list/transition priorities with history and owner isolation. |
-| 12 | P4-22 | Promise-to-delivery tracking | Authenticated Web analytics workspace committed; draft PR open. Initial CSS/TypeScript build issues fixed; latest lint/typecheck/build passed. | Complete authenticated browser acceptance, then merge. | Show on-time/late/overdue/dropped and carry-forward metrics with date-boundary tests. |
+| 10 | P4-16 | Pending decision dashboard | Web dashboard merged and accepted (PR #14). | Complete — authenticated dashboard response and rendered metrics verified. | Surface age buckets, stale decisions, open conflicts and throughput from owner-scoped API data. |
+| 11 | P4-21 | Strategic priority tracking | Web workspace merged and accepted (PR #12); API lifecycle/owner-scope tests passed. | Complete — authenticated Web browser acceptance passed. | Create/list/transition priorities with history and owner isolation. |
+| 12 | P4-22 | Promise-to-delivery tracking | Authenticated Web analytics workspace rebuilt from current main; draft PR #16 open. | CI rerun on clean rebase; then merge after lint/typecheck/build and authenticated browser acceptance. | Show on-time/late/overdue/dropped and carry-forward metrics with date-boundary tests. |
 | 13 | P4-23 | Cross-meeting risk detection | API aggregation endpoint exists. | Build Web review surface with source evidence and review/dismiss semantics. | Render owner-scoped risks with evidence and regression tests for aggregation. |
 | 14 | P4-11 | Decision contradiction detection | API conflict scan/list/review lifecycle exists. | Build Web conflict inbox with evidence comparison and confirm/dismiss actions. | Review conflicts from Web with source navigation, owner isolation and browser tests. |
-| 15 | P4-24 | Commitment escalation suggestions | Web Escalations tab committed: generate, inspect rationale/evidence, accept/dismiss/resolve through owner-scoped API; draft PR open. No external messages sent. | Web lint/typecheck/build and authenticated browser acceptance; then merge. | Generate/review/accept/dismiss/resolve suggestions in Web; no external message sending. |
+| 15 | P4-24 | Commitment escalation suggestions | Web Escalations tab merged and accepted (PR #15, commit d5e2762). | Complete — lint/typecheck/build and authenticated Playwright browser acceptance passed before merge. | Generate/review/accept/dismiss/resolve suggestions in Web; no external message sending. |
 
 ## Delivery rules
 
@@ -79,13 +79,13 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 
 ### Active feature — P4-22
 
-- Web PR #11 was closed because P4-21 changed the shared E2E file after the original branch was cut. The delivery dashboard changes are preserved in `feature/wave2-p4-22-promise-delivery`; a clean PR will be opened after P4-16 and P4-24 land.
+- Web PR #11 was closed because P4-21 changed the shared E2E file after the original branch was cut. The delivery dashboard changes were preserved and then rebuilt on current `main` after P4-24 merged.
+- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/16 — clean branch `feature/wave2-p4-22-promise-delivery-rebased`.
 - Uses the existing owner-scoped promise-to-delivery analytics API.
 - Adds reporting windows (30/90/180/365 days), on-time and delivery rates, outcome counts, overdue work, per-owner results and repeated carry-forward lineage.
-- Adds authenticated Playwright coverage.
-- Web lint, typecheck, production build and authenticated Playwright acceptance all passed; PR #12 merged to `main`.
-- No deployment triggered.
-
+- Adds workspace navigation and authenticated Playwright coverage for the report and key sections.
+- Earlier branch lint/typecheck/build and authenticated browser acceptance passed; clean-rebase PR #16 CI is pending.
+- No Vercel deployment or preview triggered.
 
 ### Active feature — P4-21
 
@@ -98,8 +98,10 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 
 ### Active feature — P4-24
 
-- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/15 (rebased after P4-16 merge; original PR #13 closed)
+- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/15 — merged to `main` (squash commit `d5e2762`).
 - Adds generation and review of deterministic escalation suggestions for overdue commitments, repeated carry-forwards, stale decisions, decision conflicts and at-risk priorities.
 - Shows rationale, source identifiers, suggested recipient/message and evidence; accepted/dismissed/resolved states are managed through the API.
 - Explicitly review-only: no message sending or external integration.
-- CI pending; no deployment triggered.
+- Lint, typecheck, production build and authenticated Playwright browser acceptance passed; accepted.
+- No deployment triggered.
+
