@@ -4,14 +4,14 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 | Phase | Total | Implemented | Partial | Pending | Deferred | Unverified | Not implemented |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Phase 0 | 22 | 5 | 17 | 0 | 0 | 0 | 0 |
+| Phase 0 | 22 | 6 | 16 | 0 | 0 | 0 | 0 |
 | Phase 1 | 35 | 25 | 8 | 2 | 0 | 0 | 0 |
 | Phase 2 | 39 | 25 | 6 | 8 | 0 | 0 | 0 |
 | Phase 3 | 19 | 7 | 7 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 25 | 0 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
-| **Total** | **173** | **107** | **50** | **13** | **2** | **0** | **1** |
+| **Total** | **173** | **108** | **49** | **13** | **2** | **0** | **1** |
 
 ## Wave 2 delivery snapshot (2 Dec 2026)
 
@@ -21,15 +21,15 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 The original execution allocation is a fixed baseline: Wave 1 (15), Wave 2 (16), Wave 3 (18) and Wave 4 (20), for 69 features. **Cell format: Completed / Remaining.** Completed means the canonical feature status is Implemented; Remaining means it is not yet Implemented (Partial, Pending, Deferred or Not implemented). The **Remaining** column is the live outstanding count and must decrease as features move to Implemented. The original allocation is retained only for traceability. Counts below are recalculated from the current 2 Dec 2026 master inventory.
 
-**Overall: 19 completed; 50 remaining out of the original 69.**
+**Overall: 20 completed; 49 remaining out of the original 69.**
 
 | Wave | Phase 0 | Phase 1 | Phase 2 | Phase 3 | Phase 4 | Phase 5 | Phase 6 | Original allocation | Completed | Remaining |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Wave 1 | 3 / 9 | 1 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 | 15 | 4 | **11** |
+| Wave 1 | 4 / 8 | 1 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 | 15 | 5 | **10** |
 | Wave 2 | 0 / 7 | 0 / 2 | 6 / 1 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 16 | 6 | **10** |
 | Wave 3 | 0 / 0 | 0 / 4 | 2 / 4 | 1 / 7 | 0 / 0 | 0 / 0 | 0 / 0 | 18 | 3 | **15** |
 | Wave 4 | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 0 | 6 / 0 | 0 / 8 | 0 / 3 | 20 | 6 | **14** |
-| **Total** | **3 / 17** | **1 / 8** | **8 / 6** | **1 / 7** | **6 / 0** | **0 / 9** | **0 / 3** | **69** | **19** | **50** |
+| **Total** | **4 / 16** | **1 / 8** | **8 / 6** | **1 / 7** | **6 / 0** | **0 / 9** | **0 / 3** | **69** | **20** | **49** |
 
 **Reconciliation note:** The original Wave 2 allocation has 16 features; six are now Implemented and ten remain. The separate Wave 2 fast-track execution stream contains 15 features and is complete (15/15 implementation slices accepted): six belong to original Wave 2, three were pulled forward from original Wave 3 and six from original Wave 4. Therefore, the 15/15 fast-track result must not be mistaken for 15 completed features in the original Wave 2 allocation. The original allocation is retained in the master inventory's `Wave / priority` column; fast-track execution details remain in `wave-2-execution-status.md`.
 
@@ -72,7 +72,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P0-18 | Scheduler v2 and VRAM measurement | **Partial** | Awaiting: GPU semaphore, strict priority and measured VRAM contention controls |
 | P0-19 | Server-side live-chunk retention | **Partial** | Awaiting: The final-transcript marker migration is applied to hosted Whisper and its owner-validated FK/timestamp plus service-role-only idempotent marker RPC are catalog-verified. Retention requires a closed session, a non-null marker older than 24 hours and all chunks terminal; missing markers fail closed. Wire the marker RPC into final-transcript completion and keep cleanup disabled until the full retention gate passes |
 | P0-20 | Golden-meeting evaluation set | **Partial** | Awaiting: Ten synthetic text-only fixtures exist; add consent-cleared/synthetic audio and approve languages plus human-review annotations before ASR-quality gates |
-| P0-21 | Parity scorecard baseline | **Partial** | Await product-owner approval of six dimensions/weights, 0–4 evidence scale, Green/Amber/Red thresholds and P0 override rules. |
+| P0-21 | Parity scorecard baseline | **Implemented** | Owner-approved scoring standard and first 173-feature × Android/Web/iOS evidence matrix are committed in the parity-scorecard baseline files. Overall scorecard is Red under the automatic P0-03 security and P0-14 privacy override; close those gates and enrich feature-level evidence under their own IDs. |
 | P0-22 | Port hardening fixes to iOS | **Partial** | Awaiting: iOS hardening fixes are merged and successful post-merge Xcode build is verified; complete physical-device recovery/security and cross-platform parity acceptance |
 
 ### Phase 1 — 35 features
