@@ -15,7 +15,7 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 
 ## Wave 2 delivery snapshot (2 Dec 2026)
 
-**Thirteen Wave 2 feature slices are accepted:** P2-02, P2-03, P2-06, P2-08, P2-10, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. No Wave 2 feature remains active; two have not started (P2-17, P2-18). See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
+**All 15 Wave 2 feature slices are accepted for implementation and configured CI:** P2-02, P2-03, P2-06, P2-08, P2-10, P2-17, P2-18, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. No Wave 2 feature remains active or not started. Live device/runtime validation and release remain separately tracked. See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
 
 ## Four-wave allocation — original 69-feature plan
 
@@ -119,7 +119,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 
 ### Phase 2 — 39 features
 
-<text>Implemented: 23 · Partial: 8 · Pending: 8</text>
+<text>Implemented: 25 · Partial: 6 · Pending: 8</text>
 
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|
@@ -139,8 +139,8 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P2-14 | Transcript translation | **Pending** | Awaiting: Translation pipeline and UX |
 | P2-15 | Word-level timestamps and confidence | **Partial** | Awaiting: Word-level UI and confidence benchmarks |
 | P2-16 | Noise reduction and audio-quality checks | **Pending** | Awaiting: Audio enhancement and quality analysis |
-| P2-17 | Bookmarks and timestamped highlights | **Partial** | Awaiting: Web/iOS UI and acceptance |
-| P2-18 | Human text notes during recording | **Partial** | Awaiting: Active-recording capture validation |
+| P2-17 | Bookmarks and timestamped highlights | **Implemented** | API, Android, Web and iOS bookmark create/list/delete plus timestamped source-audio navigation merged. API 522-test suite, Android unit/lint/APK/alignment, Web authenticated Playwright and iOS simulator build passed. Physical-device source-audio validation remains a release gate; Android emulator CI job was skipped. |
+| P2-18 | Human text notes during recording | **Implemented** | Timestamped note capture during active Android/iOS recording and Web browser recording is merged; local/job persistence and sync after meeting creation are implemented. API 522-test suite, Android unit/lint/APK/alignment, Web authenticated Playwright and iOS simulator build passed. Real microphone/pause-resume/recovery runtime validation remains a release gate; Android emulator CI job was skipped. |
 | P2-19 | Built-in summary templates | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-20 | Multiple summaries per recording | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-21 | User-created templates | **Implemented** | None for implementation/CRUD acceptance. P2-02/03 participant metadata and cross-client filters are separate feature rows and are not prerequisites for custom template CRUD. |
