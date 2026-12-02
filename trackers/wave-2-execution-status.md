@@ -1,0 +1,58 @@
+# Wave 2 execution status
+
+**Updated:** 2 December 2026  
+**Purpose:** Run a parallel fast-track against the remaining Partial backlog while Wave 1's hardware, external receiver and approval gates continue independently.  
+**Selection rule:** Prefer features with substantial code already present, work that can be completed in owned repositories, shared vertical slices, and automated CI/browser acceptance. Do not wait for third-party OAuth credentials, production deployments, customer data or physical-device availability to make code progress.  
+**Baseline:** 173 features — 92 Implemented, 65 Partial, 13 Pending, 2 Deferred, 1 Not implemented.  
+**Wave 2 scope:** 15 existing Partial features. No feature is promoted to Implemented until its stated implementation and acceptance evidence passes.
+
+## Execution summary
+
+- Wave 2 has been opened as a parallel delivery stream; Wave 1 remains active and is not being closed or reclassified.
+- No Vercel deployment or preview deployment is part of Wave 2.
+- No production application deployment is implied.
+- Do not enable external provider integrations or send external messages as part of these work items.
+- Keep all tracker updates in this central GitHub repository.
+
+## Wave 2 execution order
+
+| Order | Feature ID | Feature | Current implementation position | Dependency / blocked on | Wave 2 completion target |
+|---:|---|---|---|---|---|
+| 1 | P2-02 | Topic, participant, customer and project search | Android filter logic and API search primitives exist; list UI wiring and synced facet data remain. | Connect existing filter state to the recordings list and source facets from synced workspace records; preserve owner scoping. | Android/Web filter UX, API query contract tests and authenticated browser/unit acceptance. |
+| 2 | P2-03 | Date, speaker and meeting filters | Android date-zone/speaker/meeting filter logic exists and is unit-tested. | Wire filters into the recordings list and align platform behavior/time-zone semantics. | Filter UX and tests for date boundaries, time zones, speaker and meeting criteria. |
+| 3 | P2-06 | Trim recording and audio highlights | Android non-destructive trim and WAV slicing primitives exist. | Complete named highlight-clip UX and durable synchronization contract. | Create/list/play/export named clips without modifying source audio; tests for bounds and persistence. |
+| 4 | P2-08 | Audio export and shareable clips | Android trimmed-range WAV export exists. | Complete server-side clip storage and share workflow with owner-scoped access. | End-to-end clip create/export/share tests; source recording remains immutable. |
+| 5 | P2-10 | Rename and correct speaker labels | Android speaker display-name overrides exist. | Define owner-scoped synchronization and Web/iOS parity. | Persist overrides across devices and render consistent labels; tests for isolation and conflict behavior. |
+| 6 | P2-17 | Bookmarks and timestamped highlights | API/Android persistence foundations exist. | Complete Web/iOS UI and timestamp-to-source navigation. | Create/list/delete bookmarks with source timestamp navigation and cross-client contract tests. |
+| 7 | P2-18 | Human text notes during recording | Persistence foundations exist. | Validate active-recording capture, timestamp association and recovery behavior. | Capture/edit notes during an active recording and preserve them through pause/resume/recovery. |
+| 8 | P2-21 | User-created templates | List/create/delete API foundations exist. | Add update/edit contract and complete client CRUD. | Owner-scoped create/read/update/delete with validation and regression tests. |
+| 9 | P3-17 | Prompt versioning and output validation | Initial prompt version and strict JSON/evidence validation exist. | Persist prompt version metadata and add malformed/fabricated/mismatched citation regression cases. | Version lifecycle plus golden-fixture regression tests; reject invalid evidence outputs. |
+| 10 | P4-16 | Pending decision dashboard | API aggregation endpoint exists. | Build Web dashboard and authenticated browser coverage. | Surface age buckets, stale decisions, open conflicts and throughput from owner-scoped API data. |
+| 11 | P4-21 | Strategic priority tracking | API lifecycle and append-only events exist. | Build Web workspace and linked source evidence. | Create/list/transition priorities with history and owner isolation. |
+| 12 | P4-22 | Promise-to-delivery tracking | API analytics endpoint exists. | Build Web analytics UI and validate calculations against controlled fixtures. | Show on-time/late/overdue/dropped and carry-forward metrics with date-boundary tests. |
+| 13 | P4-23 | Cross-meeting risk detection | API aggregation endpoint exists. | Build Web review surface with source evidence and review/dismiss semantics. | Render owner-scoped risks with evidence and regression tests for aggregation. |
+| 14 | P4-11 | Decision contradiction detection | API conflict scan/list/review lifecycle exists. | Build Web conflict inbox with evidence comparison and confirm/dismiss actions. | Review conflicts from Web with source navigation, owner isolation and browser tests. |
+| 15 | P4-24 | Commitment escalation suggestions | API suggestion-only lifecycle exists. | Build Web review UI; keep external delivery out of scope until separately approved. | Generate/review/accept/dismiss/resolve suggestions in Web; no external message sending. |
+
+## Delivery rules
+
+1. Work on one vertical slice at a time; group related feature IDs into a shared PR only when they share the same implementation and test boundary.
+2. Reuse existing API contracts and migrations. Add additive migrations only when necessary; never mutate hosted data for local acceptance.
+3. Keep feature implementation status separate from merge, automated test, deployment and acceptance stages.
+4. Green CI alone does not close a feature. Require the relevant API/client/browser tests and source evidence.
+5. Keep all external providers, OAuth, push credentials and real customer-data integrations out of this Wave 2 scope.
+6. No Vercel deploy, preview deploy or production release without separate explicit approval.
+
+## First execution batch
+
+Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P2-08 as one clip vertical slice. These reuse existing Android/API foundations and are the best candidates for parallel code/test closure without waiting on external providers or hardware.
+
+## Progress
+
+| Measure | Count |
+|---|---:|
+| Wave 2 scope | 15 |
+| Implemented and accepted in Wave 2 | 0 |
+| In progress | 0 |
+| Not started | 15 |
+
