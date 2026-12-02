@@ -25,7 +25,7 @@
 | 5 | P2-10 | Rename and correct speaker labels | Android speaker display-name overrides exist. | Define owner-scoped synchronization and Web/iOS parity. | Persist overrides across devices and render consistent labels; tests for isolation and conflict behavior. |
 | 6 | P2-17 | Bookmarks and timestamped highlights | API/Android persistence foundations exist. | Complete Web/iOS UI and timestamp-to-source navigation. | Create/list/delete bookmarks with source timestamp navigation and cross-client contract tests. |
 | 7 | P2-18 | Human text notes during recording | Persistence foundations exist. | Validate active-recording capture, timestamp association and recovery behavior. | Capture/edit notes during an active recording and preserve them through pause/resume/recovery. |
-| 8 | P2-21 | User-created templates | API and Web implementations merged; generic CI green. | Targeted authenticated edit/save/delete UI interaction coverage remains. | Owner-scoped CRUD with validation, Web edit/delete UX and regression tests. |
+| 8 | P2-21 | User-created templates | API PR #10 and Web PR #9 implementations merged; targeted authenticated CRUD acceptance merged in Web PR #20 (40a37db). | Complete — authenticated browser acceptance covers custom-template create, edit/save and delete; built-in templates receive no write request. | Owner-scoped CRUD with validation, Web edit/delete UX and regression tests. |
 | 9 | P3-17 | Prompt versioning and output validation | API PR #11 merged and accepted (commit e49e5ad): grounded-QA v2, structured-notes v2, active/supported version metadata and citation/abstention regressions. | Complete — all 507 API tests, Ruff lint/format, Web browser acceptance and local Phase 0/P6 Supabase acceptance passed. | Version lifecycle plus regression coverage; reject invalid evidence outputs. |
 | 10 | P4-16 | Pending decision dashboard | Web dashboard merged and accepted (PR #14). | Complete — authenticated dashboard response and rendered metrics verified. | Surface age buckets, stale decisions, open conflicts and throughput from owner-scoped API data. |
 | 11 | P4-21 | Strategic priority tracking | Web workspace merged and accepted (PR #12); API lifecycle/owner-scope tests passed. | Complete — authenticated Web browser acceptance passed. | Create/list/transition priorities with history and owner isolation. |
@@ -66,23 +66,12 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 
 ### Active feature — P2-21
 
-- API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/10 — merged to `main` (merge commit `4020594`)
-- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/9 — merged to `main` (merge commit `5b1efcf`)
-- API changes: owner-scoped `PUT /api/v1/notes/templates/{template_id}`, validation schema, repository update method, and API tests for success, missing/non-owned template and invalid payload.
-- Web changes: custom-template edit form, owner-created template list, delete confirmation and API wiring; built-in templates remain read-only.
-- API CI: all four jobs passed (quality/tests, Web browser acceptance, local Supabase Phase 0 security and P6 local Supabase).
-- Web CI: lint/typecheck/production build and browser acceptance both passed.
-- Both API and Web PRs are merged. P2-21 remains Partial only for targeted authenticated CRUD interaction coverage; no Vercel deployment was triggered.
-
-
-
-### Active feature — P3-17
-
-- API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/11 — merged to `main` (squash commit `e49e5ad`).
-- Versions the grounded QA prompt to `phase3-grounded-qa-v2` and structured memory extraction prompt to `structured-notes-v2`; exposes active/supported prompt-version metadata while preserving legacy v1 as historical.
-- Adds regression coverage for version provenance, exact citation validation and abstention on fabricated, unknown or mismatched citations.
-- CI run 46805312939 passed Ruff lint/format, all 507 pytest tests, Web browser acceptance, local Phase 0 security acceptance and local Phase 6 acceptance.
-- No hosted data or external model configuration changed. No deployment triggered.
+- API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/10 — merged to `main` (commit `4020594`).
+- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/9 — merged to `main` (commit `5b1efcf`).
+- Adds owner-scoped template update API, Web custom-template edit/save and delete controls, and preserves built-in templates as read-only.
+- Targeted CRUD acceptance PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/20 — merged to `main` (commit `40a37db`).
+- Authenticated Playwright covers custom-template create, edit/save and delete, verifies built-in templates cause no write request. Web lint/typecheck/build and browser acceptance passed.
+- No deployment triggered; iOS parity remains a separate cross-client gap.
 
 ### Active feature — P4-16
 
