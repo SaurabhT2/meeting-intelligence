@@ -138,5 +138,5 @@ Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. 
 - Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/23 — open. Adds meeting speaker label correction controls and only updates the visible label after API confirmation.
 - iOS PR: https://github.com/SaurabhT2/meeting-intelligence-ios/pull/8 — open. Adds API client/store support and speaker correction controls in meeting detail.
 - API migration: `20261202080000_p2_speaker_label_overrides.sql`; additive, owner-scoped and RLS-protected. CI/local acceptance only; not applied to hosted Supabase.
-- CI is running across the repositories. Initial API lint identified formatting issues; these were corrected in the latest API commit and the rerun is pending.
+- Android CI passed build/unit tests, lint, debug APK assembly and 16 KB native-library alignment. Web CI passed lint, typecheck, production build and authenticated Playwright. iOS Xcode build passed. API Ruff lint/format and all 519 pytest tests passed; local Phase 0 and P6 Supabase acceptance jobs are still running.
 - No deployment or Vercel preview triggered.
