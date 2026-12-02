@@ -84,7 +84,7 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 - Uses the existing owner-scoped promise-to-delivery analytics API.
 - Adds reporting windows (30/90/180/365 days), on-time and delivery rates, outcome counts, overdue work, per-owner results and repeated carry-forward lineage.
 - Adds workspace navigation and authenticated Playwright coverage for the report and key sections.
-- Earlier branch lint/typecheck/build and authenticated browser acceptance passed; clean-rebase PR #16 CI is pending.
+- Clean-rebase PR #16 lint/typecheck/production build passed; authenticated Playwright browser acceptance is running.
 - No Vercel deployment or preview triggered.
 
 ### Active feature — P4-21
@@ -92,7 +92,7 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 - Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/12 — merged to `main` (merge commit `97f3f9b`)
 - Adds priority creation with optional entity linking, lifecycle transitions using the backend's valid transition matrix, optional transition notes and append-only status history.
 - Adds authenticated Playwright coverage.
-- Latest Web lint/typecheck/production build passed after correcting CSS-module selector scope and report typing; Playwright acceptance is running.
+- API lifecycle/owner-scope regression tests passed; Web lint/typecheck/production build and authenticated Playwright browser acceptance passed. Feature accepted.
 - No deployment triggered.
 
 
