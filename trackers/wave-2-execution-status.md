@@ -22,7 +22,7 @@
 | 2 | P2-03 | Date, speaker and meeting filters | Android PR #6, Web PR #17 and iOS PR #6 merged. Android retains timezone-aware local-date/speaker/meeting filters; Web and iOS now expose date/meeting/speaker search parity. | None for implementation. Android emulator acceptance was skipped by CI; physical-device validation can remain a release follow-up. | Android timezone/date-boundary unit tests, Web authenticated Playwright filter acceptance and iOS CI build passed. |
 | 3 | P2-06 | Trim recording and audio highlights | Completed across API, Android, Web and iOS. API PR #14 provides owner-scoped WAV/M4A clip metadata, private upload sessions, object-existence completion checks, signed download links and deletion. Android PR #8 provides named highlights, exact-range WAV export, cloud sync and share actions. Web PR #22 provides browser range selection and WAV creation; iOS PR #7 provides M4A export and clip management. | None for implementation. Android emulator acceptance was skipped; physical-device playback/export remains a release follow-up. Hosted Supabase migration and app deployment remain separate. | API owner/RLS and lifecycle tests; Android build/unit; Web lint/typecheck/build/Playwright; iOS Xcode build passed. Original recording remains immutable. |
 | 4 | P2-08 | Audio export and shareable clips | Completed across API, Android, Web and iOS. Authenticated users can create WAV/M4A clip objects, verify upload completion, list clips, obtain 15-minute signed download links and delete their clips. All client workflows are merged. | None for implementation. Deployment is not performed; API migration is not applied to the hosted Supabase project. | API full CI including pytest, local migrations, Phase 0 security and P6 acceptance; Android build/unit; Web authenticated Playwright; iOS Xcode build passed. |
-| 5 | P2-10 | Rename and correct speaker labels | API PR #15, Web PR #23 and iOS PR #8 merged; Android PR #9 remains open pending final CI for the server-label source-of-truth adjustment. | CI and review; additive Supabase migration is not applied to hosted project. | Owner-scoped persistent overrides, consistent display across clients, reset-to-provider-label behavior and regression tests. |
+| 5 | P2-10 | Rename and correct speaker labels | Completed across API, Android, Web and iOS. API PR #15, Android PR #9, Web PR #23 and iOS PR #8 merged. | No code dependency. Hosted Supabase migration and application release remain separate. | Owner-scoped persistent overrides, consistent display across clients, reset-to-provider-label behavior and green CI across all four repositories. |
 | 6 | P2-17 | Bookmarks and timestamped highlights | API/Android persistence foundations exist. | Complete Web/iOS UI and timestamp-to-source navigation. | Create/list/delete bookmarks with source timestamp navigation and cross-client contract tests. |
 | 7 | P2-18 | Human text notes during recording | Persistence foundations exist. | Validate active-recording capture, timestamp association and recovery behavior. | Capture/edit notes during an active recording and preserve them through pause/resume/recovery. |
 | 8 | P2-21 | User-created templates | API PR #10 and Web PR #9 implementations merged; targeted authenticated CRUD acceptance merged in Web PR #20 (40a37db). | Complete — authenticated browser acceptance covers custom-template create, edit/save and delete; built-in templates receive no write request. | Owner-scoped CRUD with validation, Web edit/delete UX and regression tests. |
@@ -45,7 +45,7 @@
 
 ## First execution batch
 
-Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. Next execution batch: P2-10 speaker-label correction (active; API/Android/Web/iOS PRs opened).
+Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. Next execution batch: P2-17 bookmarks and timestamped highlights.
 
 ## Progress
 
@@ -131,12 +131,12 @@ Completed the P2-02/P2-03 search/filter slice and P2-06/P2-08 audio-clip slice. 
 - No deployment triggered.
 
 
-### Active feature — P2-10
+### Completed feature — P2-10
 
 - API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/15 — merged (commit 5401bd0). Adds owner-scoped speaker label override persistence and authenticated list/update/reset endpoints. Meeting detail overlays corrected display names without mutating original transcript segments or provider labels.
-- Android PR: https://github.com/SaurabhT2/meeting-intelligence-android/pull/9 — open; CI running for the latest commit. Replaces direct transcript JSON mutation with the authenticated API; the local alias cache updates only after the server save succeeds. Server speaker labels are the source of truth for synced meetings, preventing stale device aliases from overriding cross-device corrections. Local-only recordings retain local aliases.
+- Android PR: https://github.com/SaurabhT2/meeting-intelligence-android/pull/9 — merged (commit 4c97143). Replaces direct transcript JSON mutation with the authenticated API; the local alias cache updates only after the server save succeeds. Server speaker labels are the source of truth for synced meetings, preventing stale device aliases from overriding cross-device corrections. Local-only recordings retain local aliases.
 - Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/23 — merged (commit 146b73d). Adds meeting speaker label correction controls and only updates the visible label after API confirmation.
 - iOS PR: https://github.com/SaurabhT2/meeting-intelligence-ios/pull/8 — merged (commit 4bd0d35). Adds API client/store support and speaker correction controls in meeting detail.
 - API migration: `20261202080000_p2_speaker_label_overrides.sql`; additive, owner-scoped and RLS-protected. CI/local acceptance only; not applied to hosted Supabase.
-- Web CI passed lint, typecheck, production build and authenticated Playwright. iOS Xcode build passed. API CI passed Ruff lint/format, all 519 pytest tests, Web browser acceptance, local Phase 0 security acceptance and local P6 location/venue acceptance. Android CI for the latest server-label source-of-truth change is running.
-- No deployment or Vercel preview triggered.
+- API CI passed Ruff lint/format, all 519 pytest tests, Web browser acceptance, local Phase 0 security acceptance and local P6 location/venue acceptance. Android CI passed unit tests, lint, debug APK assembly and 16 KB native-library alignment. Web CI passed lint, typecheck, production build and authenticated Playwright. iOS Xcode build passed.
+- Accepted for implementation and automated CI across all four clients. No Vercel deployment or preview triggered; the additive Supabase migration is committed and locally validated but has not been applied to the hosted project.
