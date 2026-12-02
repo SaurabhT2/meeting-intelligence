@@ -24,13 +24,13 @@ This repository is the central documentation hub for the four Meeting Intelligen
 
 ## Current tracker snapshot
 
-Snapshot date: **2026-12-01**. These are source-row counts, not a claim that all work has passed acceptance.
+Snapshot date: **2026-12-02**. Counts verified directly against all 173 rows in `trackers/master-feature-inventory.csv`; these are implementation-status counts, not a claim that all work has passed acceptance.
 
 | Inventory | Count / status |
 |---|---:|
 | Roadmap features, Phases 0–6 | 173 |
-| Feature status: Implemented | 88 |
-| Feature status: Partial | 68 |
+| Feature status: Implemented | 92 |
+| Feature status: Partial | 65 |
 | Feature status: Pending | 13 |
 | Feature status: Unverified | 1 |
 | Feature status: Deferred | 2 |
