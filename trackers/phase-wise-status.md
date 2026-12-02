@@ -99,8 +99,8 @@ Total feature rows: **173**. The tables below include every feature, not only th
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|
 | P2-01 | Global meeting search | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P2-02 | Topic, participant, customer and project search | **Partial** | Awaiting: Android HistoryFilters now supports participant, customer, project, topic, tag and folder criteria and is unit-tested. Filter UI wiring and facet data from synced workspace records remain |
-| P2-03 | Date, speaker and meeting filters | **Partial** | Awaiting: Android HistoryFilters implements time-zone-aware date range, speaker and meeting criteria and is unit-tested. Recordings-list UI wiring and full Android/iOS parity remain |
+| P2-02 | Topic, participant, customer and project search | **Partial** | Await verified participant/customer/project/topic metadata contract and cross-client UI/API acceptance; Android subset merged. |
+| P2-03 | Date, speaker and meeting filters | **Partial** | Await timezone boundary/device acceptance and Web/iOS parity; Android subset merged. |
 | P2-04 | Playback speed and skip silence | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-05 | Speaker navigation and waveform | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-06 | Trim recording and audio highlights | **Partial** | Awaiting: Android non-destructive trim is persisted in an audio sidecar JSON file; playback and seeking are constrained to the trim window. Named highlight-clip UI and server synchronization remain |
