@@ -1,9 +1,9 @@
 # Wave 1 execution status
 
-**Updated:** 1 December 2026  
+**Updated:** 2 December 2026  
 **Scope:** The 15 features in the approved Wave 1 execution order from the original 69 Partial-feature backlog.  
 **Progress:** 4 of 15 Wave 1 features are now Implemented. The other 11 retain explicit acceptance, approval, runtime or implementation gates.  
-**Canonical inventory:** 173 features — 92 Implemented, 65 Partial, 13 Pending, 2 Deferred, 1 Not implemented.
+**Canonical inventory:** 173 features — 92 Implemented, 65 Partial, 13 Pending, 2 Deferred, 1 Not implemented (verified against all 173 rows in `master-feature-inventory.csv` on 2 December 2026).
 
 ## Execution summary
 
@@ -14,13 +14,15 @@
 - **Additional P0-14 work outside the 15-item Wave 1 list:** Android/Web/iOS upload confirmation and notes-endpoint disclosure changes are merged. Full privacy/retention acceptance remains open.
 - **P0-07 — Local worker artifact:** main CI now packages the Git-free Windows GPU worker. Artifact meeting-workspace-local-agent (ID 15516047033) is available from API run 46701943567 for seven days. Runtime heartbeat acceptance still requires the owner-controlled workstation.
 - No Vercel deployment or preview deployment was triggered.
+- **2 December CI reconciliation:** API P0-15 PR check run 46720085210 is fully green across quality/tests, Phase 0 security, Phase 6 local Supabase and Web browser acceptance; iOS P0-15 build run 46706163049 is green. This advances CI evidence only: PR merge state and authenticated runtime/fail-closed acceptance have not been independently verified.
+- **P0-03 expiry soak:** run 46716580246 is complete, but its dedicated two-hour signed-upload expiry job 142890178619 failed at the actual expiry-soak step. Other jobs in that run passed. P0-03 remains open; diagnose the failed step and rerun the isolated local Supabase soak. Do not use hosted Supabase.
 - The Partial-feature delivery audit now has a **Dependency / blocked on** column for all 65 Partial features; 65 unique IDs and 11 columns were validated.
 
 ## Feature-level status
 
 | Order | Feature ID | Feature | Current status | Dependency / blocked on | Remaining gate / next action |
 |---:|---|---|---|---|
-| 1 | P0-03 | Migrations, RLS and storage policies | Actual two-hour local expiry soak running | Await API PR #7 CI run 46716580246: isolated local Supabase soak must observe expired-token HTTP rejection and successful synthetic-object cleanup. Hosted Supabase is explicitly not permitted. | Dedicated job 142890178619 starts fresh local Supabase, verifies private bucket, waits through JWT expiry + 5 seconds, tests actual HTTP rejection and cleans up. Merge only after full soak and all PR checks pass. |
+| 1 | P0-03 | Migrations, RLS and storage policies | **Blocked — expiry soak failed** | Diagnose failure in dedicated job 142890178619 from run 46716580246; prove expired-token HTTP rejection and synthetic-object cleanup in isolated local Supabase. Hosted Supabase is explicitly not permitted. | Run 46716580246 completed; quality/tests, Phase 0 security and P6 jobs passed, but the dedicated two-hour signed-upload expiry job failed at `Run actual signed-upload expiry soak`. Inspect its logs, fix the test or implementation as evidence dictates, then rerun the local-only soak. Do not merge until it passes. |
 | 2 | P5-20 | Webhooks and external API | DNS-pinned implementation merged; public receiver acceptance pending | A controlled public HTTPS receiver endpoint and approved synthetic test event are required for production DNS/TLS/signature/idempotency/retry acceptance. | API PR #8 merged as b78060c3345633baeb292930b7a412cb802044aa. CI 46718328917 passed all four jobs, including Ruff, 500 tests, local Supabase security/P6 and browser acceptance. Public receiver acceptance remains open; no external data was sent. |
 | 3 | P0-17 | Documentation matches code | Closed | No implementation dependency; routine release review only. | Cross-repository API contract, environment, migration, README and native-build consistency audit completed. Runtime endpoint health/release approval remains separately tracked under P0-06. |
 | 4 | P0-13 | Document processing data flows | Closed | No implementation dependency; routine release review only. | Client-specific data flows, worker/inference boundaries, Storage and retention gates are documented and reconciled with current main code. |
@@ -34,7 +36,7 @@
 | 12 | P1-03 | Offline recording and reliable upload/sync | Hosted build passed; emulator queued; device acceptance pending | Bring the Samvad self-hosted emulator runner online, then validate airplane-mode/reconnect/retry on a physical Android device. | Wave 1 self-hosted emulator run 46699497918 passed its hosted build job; emulator job is queued on the owner-controlled runner. Validate airplane-mode recording, reconnect, retry/backoff, duplicate prevention and one-server-meeting-per-client-event. |
 | 13 | P0-07 | PC/GPU agent online-offline status | Worker artifact ready; runtime acceptance pending | Owner-controlled Windows/WSL2 workstation to run the worker artifact and generate a live service-role heartbeat. | Download the meeting-workspace-local-agent artifact from API run 46701943567, run Start-MeetingWorkspace.ps1 on the owner-controlled Windows/WSL2 workstation, then verify service-role heartbeat writes, freshness/stale transitions and Android/Web/iOS status banners. |
 | 14 | P0-09 | Structured error reporting | Closed | No implementation dependency; routine release review only. | Structured error parsing is implemented on Android, Web and iOS. Failure-path recovery and support-workflow acceptance remain separate operational checks. |
-| 15 | P0-15 | Feature flags and release configuration | API/Web/Android client/defaults merged; API enforcement PR #9 CI partly passed; iOS PR #5 queued | Remaining API #9 Supabase/browser CI jobs and merge; iOS #5 successful Xcode build/merge; then runtime tests for all five flags and failed-fetch defaults. | API #9 rerun 46720085210 passed Ruff and 508 tests; Supabase Phase 0, P6 and browser jobs are still running. iOS #5 rerun was cancelled once and is queued again. |
+| 15 | P0-15 | Feature flags and release configuration | Client implementation present; API and iOS CI now green; merge/runtime acceptance not yet verified | Confirm API PR #9 and iOS PR #5 merge state; then execute authenticated runtime checks for all five flags, failed-fetch defaults and direct API bypass behavior. | API run 46720085210: all four jobs passed (quality/tests, Phase 0 security, P6 local Supabase and Web browser acceptance). iOS run 46706163049: simulator build passed. CI is green, but do not promote to Implemented until PR merge and cross-client runtime/fail-closed acceptance are verified. |
 
 ## Relevant pull requests
 
