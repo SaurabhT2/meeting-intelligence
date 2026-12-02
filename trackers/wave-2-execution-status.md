@@ -32,7 +32,7 @@
 | 12 | P4-22 | Promise-to-delivery tracking | Authenticated Web analytics workspace committed; draft PR open. Initial CSS/TypeScript build issues fixed; latest lint/typecheck/build passed. | Complete authenticated browser acceptance, then merge. | Show on-time/late/overdue/dropped and carry-forward metrics with date-boundary tests. |
 | 13 | P4-23 | Cross-meeting risk detection | API aggregation endpoint exists. | Build Web review surface with source evidence and review/dismiss semantics. | Render owner-scoped risks with evidence and regression tests for aggregation. |
 | 14 | P4-11 | Decision contradiction detection | API conflict scan/list/review lifecycle exists. | Build Web conflict inbox with evidence comparison and confirm/dismiss actions. | Review conflicts from Web with source navigation, owner isolation and browser tests. |
-| 15 | P4-24 | Commitment escalation suggestions | API suggestion-only lifecycle exists. | Build Web review UI; keep external delivery out of scope until separately approved. | Generate/review/accept/dismiss/resolve suggestions in Web; no external message sending. |
+| 15 | P4-24 | Commitment escalation suggestions | Web Escalations tab committed: generate, inspect rationale/evidence, accept/dismiss/resolve through owner-scoped API; draft PR open. No external messages sent. | Web lint/typecheck/build and authenticated browser acceptance; then merge. | Generate/review/accept/dismiss/resolve suggestions in Web; no external message sending. |
 
 ## Delivery rules
 
@@ -94,3 +94,12 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 - Adds authenticated Playwright coverage.
 - Latest Web lint/typecheck/production build passed after correcting CSS-module selector scope and report typing; Playwright acceptance is running.
 - No deployment triggered.
+
+
+### Active feature — P4-24
+
+- Web draft PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/13
+- Adds generation and review of deterministic escalation suggestions for overdue commitments, repeated carry-forwards, stale decisions, decision conflicts and at-risk priorities.
+- Shows rationale, source identifiers, suggested recipient/message and evidence; accepted/dismissed/resolved states are managed through the API.
+- Explicitly review-only: no message sending or external integration.
+- CI pending; no deployment triggered.
