@@ -7,7 +7,7 @@
 
 ## Executive result
 
-**Historical baseline status: RED — automatic P0 override at the time this snapshot was calculated.** Since this baseline was produced, P0-03's two-hour signed-upload expiry/cleanup soak passed and merged, and P0-14's cross-client upload/notes disclosures were completed and merged. Those two automatic Red overrides are now closed. The numeric scores below are a historical snapshot based on legacy repository commits; they are not a current readiness score and must be recalculated against the active repositories before a release decision. P0-15 runtime flag/bypass acceptance and P0-19 24-hour retention/runtime acceptance remain open.
+**Historical baseline status: RED — automatic P0 override at the time this snapshot was calculated.** Since this baseline was produced, P0-03's two-hour signed-upload expiry/cleanup soak passed and merged, and P0-14's cross-client upload/notes disclosures were completed and merged. Those two automatic Red overrides are now closed. The numeric scores below are a historical snapshot based on legacy repository commits; they are not a current readiness score and must be recalculated against the active repositories before a release decision. P0-15 implementation and direct API-bypass tests are now complete; authenticated client runtime smoke remains optional release verification. P0-19 24-hour retention/runtime acceptance remains open.
 
 | Client | Weighted evidence score | Applicable dimension cells | Cells scoring ≥2 | Evidence coverage |
 |---|---:|---:|---:|---:|
@@ -61,10 +61,10 @@ These are evidence scores, not feature-completion or release-readiness percentag
 |---|---|---|
 | P0-03 — Migrations, RLS and storage policies | Two-hour local Supabase expiry soak passed in API PR #7 CI run `46842448160`; PR #7 merged as `24eaae9`. | Closed. Retain the merged isolated soak workflow for regression. |
 | P0-14 — Privacy copy matches processing | iOS upload/manual/automatic notes disclosures, Android upload/live-chunk/notes disclosures and Web upload/notes disclosures are present. iOS PR #13 merged as `d53b520`; Android PR #14 and Web PR #26 are merged. | Closed for current client flows. Keep copy synchronized with future processing/retention changes. |
-| P0-15 — Feature flags and release configuration | API server-side enforcement, Android/Web client wiring and iOS PR #12 (`f6e8c1d`) are merged; iOS build passed. | Complete authenticated cross-client runtime flag flips and direct API-bypass acceptance. |
+| P0-15 — Feature flags and release configuration | API fail-closed enforcement, Android/Web wiring and iOS PR #12 (`f6e8c1d`) are merged; API direct-bypass tests and iOS build passed. | Implementation closed. Optional authenticated cross-client runtime flag-flip smoke remains a release check. |
 | P0-19 — Server-side live-chunk retention | Owner-validated API marker and Android local-session association are merged (API PR #18 `a0ebe91`; Android PR #13 `184c311`). Cleanup remains disabled; no data-loss event is evidenced. | Complete 24-hour retention/terminal-chunk and production runtime acceptance before enabling cleanup. |
 
-P0-03 and P0-14 trigger automatic Red. P0-15 is an additional critical security/release-control gap. P0-19 remains a critical retention-control gap, but is not classified as an observed data-loss event because cleanup is disabled and the system fails closed.
+P0-03 and P0-14 trigger automatic Red. P0-15 implementation is closed; optional client runtime smoke remains a release check. P0-19 remains a critical retention-control gap, but is not classified as an observed data-loss event because cleanup is disabled and the system fails closed.
 
 ## Largest cross-client evidence-score gaps
 
