@@ -6,18 +6,20 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Phase 0 | 22 | 5 | 17 | 0 | 0 | 0 | 0 |
 | Phase 1 | 35 | 25 | 8 | 2 | 0 | 0 | 0 |
-| Phase 2 | 39 | 17 | 14 | 8 | 0 | 0 | 0 |
+| Phase 2 | 39 | 18 | 13 | 8 | 0 | 0 | 0 |
 | Phase 3 | 19 | 7 | 7 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 25 | 0 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
-| **Total** | **173** | **99** | **58** | **13** | **2** | **0** | **1** |
+| **Total** | **173** | **100** | **57** | **13** | **2** | **0** | **1** |
 
-**Wave 2 delivery snapshot (2 Dec 2026):** Eight feature slices are accepted (P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24). One is active (P2-02/P2-03 shared filter slice); six are not yet started. The live work tracker is [wave-2-execution-status.md](wave-2-execution-status.md), with stage-level detail in [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv). Cross-client parity, trusted metadata and real-meeting quality evaluation remain explicit acceptance gates.
+## Wave 2 delivery snapshot (2 Dec 2026)
+
+**Seven feature slices are accepted:** P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. P2-02/P2-03 remains active as a shared filter slice; six Wave 2 items have not started. See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
 
 ## Feature-level status by phase — canonical 173-feature inventory
 
-Every feature row below is sourced directly from `master-feature-inventory.csv`. Dependencies are taken from the canonical inventory. A merged implementation remains distinct from real-data, physical-device, operational and release acceptance.
+Every feature row below is sourced from `master-feature-inventory.csv`. Dependencies are taken from the canonical inventory. A merged implementation remains distinct from real-data, physical-device, operational and release acceptance.
 
 **Legend:** Implemented · Partial · Pending · Deferred · Unverified · Not implemented
 
@@ -94,7 +96,7 @@ Every feature row below is sourced directly from `master-feature-inventory.csv`.
 
 ### Phase 2 — 39 features
 
-<text>Implemented: 17 · Partial: 14 · Pending: 8</text>
+<text>Implemented: 18 · Partial: 13 · Pending: 8</text>
 
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|
@@ -118,7 +120,7 @@ Every feature row below is sourced directly from `master-feature-inventory.csv`.
 | P2-18 | Human text notes during recording | **Partial** | Awaiting: Active-recording capture validation |
 | P2-19 | Built-in summary templates | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-20 | Multiple summaries per recording | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P2-21 | User-created templates | **Partial** | Awaiting Android feature branch CI, API/UI tests and iOS parity. P2-02 participant/customer/project/topic metadata remains an explicit gap; P2-03 timezone boundary/device acceptance remains. |
+| P2-21 | User-created templates | **Implemented** | None for implementation/CRUD acceptance. P2-02/03 participant metadata and cross-client filters are separate feature rows and are not prerequisites for custom template CRUD. |
 | P2-22 | Template auto-detection with override | **Pending** | Awaiting: Classifier and manual override |
 | P2-23 | 1:1, sales, interview and project templates | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-24 | Stand-up, lecture, SOAP, customer and leadership templates | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
@@ -140,7 +142,7 @@ Every feature row below is sourced directly from `master-feature-inventory.csv`.
 
 ### Phase 3 — 19 features
 
-<text>Implemented: 6 · Partial: 8 · Pending: 3 · Deferred: 2</text>
+<text>Implemented: 7 · Partial: 7 · Pending: 3 · Deferred: 2</text>
 
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|
@@ -160,13 +162,13 @@ Every feature row below is sourced directly from `master-feature-inventory.csv`.
 | P3-14 | Contradiction detection | **Partial** | Awaiting: Android Ask > Analyze and Ask responses display model-flagged possible contradictions with cited evidence. This is not ingestion-time detection; deterministic API decision-conflict detection is tracked separately under P4-11. Quality evaluation remains |
 | P3-15 | Retrieval permissions and isolation | **Partial** | Awaiting: Adversarial cross-user tests |
 | P3-16 | Evaluation harness | **Partial** | Awaiting: Golden-meeting evaluation harness |
-| P3-17 | Prompt versioning and output validation | **Partial** | Awaiting: Versioned regression framework |
+| P3-17 | Prompt versioning and output validation | **Implemented** | None for implementation slice; future prompt changes require comparison against a reviewed golden-meeting evaluation set. |
 | P3-18 | Interactive job priority | **Pending** | Awaiting: Phase 0 scheduler priority work |
 | P3-19 | Optional cloud model | **Pending** | Awaiting: Explicit Phase 0 decision and consent model |
 
 ### Phase 4 — 26 features
 
-<text>Implemented: 24 · Partial: 1 · Not implemented: 1</text>
+<text>Implemented: 25 · Not implemented: 1</text>
 
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|
@@ -180,7 +182,7 @@ Every feature row below is sourced directly from `master-feature-inventory.csv`.
 | P4-08 | Decision ownership and approval | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P4-09 | Decision lifecycle | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P4-10 | Decision revision/reversal history | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P4-11 | Decision contradiction detection | **Partial** | API, Web |
+| P4-11 | Decision contradiction detection | **Implemented** | None for implementation/review UI slice; precision/recall evaluation on reviewed real-meeting labeled pairs remains a quality evaluation gate. |
 | P4-12 | Commitment Ledger | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P4-13 | Commitment owner, recipient and due date | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P4-14 | Commitment status and carry-forward | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
@@ -247,6 +249,6 @@ Every feature row below is sourced directly from `master-feature-inventory.csv`.
 
 - **Implemented** is an implementation assessment, not a blanket production release sign-off.
 - **Partial**, **Pending**, **Deferred**, **Unverified** and **Not implemented** remain distinct states.
-- Wave 2 delivery-stage evidence (development, merge, automated testing, deployment, acceptance and next action) is in [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv).
+- Wave 2 feature stages (development, merge, automated testing, deployment, acceptance and next action) are in [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv).
 - The [Wave 2 execution tracker](wave-2-execution-status.md) records active work, merge commits and blockers.
 - No Vercel deployment or preview deployment was triggered as part of the Wave 2 work.
