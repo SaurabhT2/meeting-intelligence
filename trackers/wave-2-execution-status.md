@@ -120,6 +120,15 @@ Start with P2-02 and P2-03 as one search/filter vertical slice, then P2-06 and P
 - Web adds the cross-meeting risk inbox, severity filter, source/evidence inspection and persisted dismiss/resolve controls.
 - API CI run 46803931221 passed Ruff, pytest, authenticated Web browser acceptance, local Phase 0 security and local P6 migration/acceptance; Web authenticated Playwright passed.
 - Accepted for implementation and UI workflow; real-meeting precision/recall evaluation remains open. No deployment triggered.
+### Active feature — P4-11
+
+- Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/19 — merged to `main` (squash commit `d8bb2b8`).
+- Adds a Decision conflicts tab in Executive Memory, backed by the API's owner-scoped list, scan and review lifecycle.
+- Displays both source decisions, conflict type, similarity, detector rationale and source identifiers; reviewers can confirm or dismiss candidates without changing source decisions.
+- CI run 46805458576 passed Web lint, typecheck, production build and authenticated Playwright browser acceptance. API lifecycle/service/repository tests already passed on main.
+- Real-meeting precision/recall evaluation remains open pending a reviewed labeled decision-pair set.
+- No Vercel deployment or preview triggered.
+
 ### Active feature — P4-24
 
 - Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/15 — merged to `main` (squash commit `d5e2762`).
