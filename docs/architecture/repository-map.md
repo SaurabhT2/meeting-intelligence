@@ -1,41 +1,27 @@
 # Repository map
 
-Snapshot date: 2026-12-01. Branch heads were read from GitHub during the initial central-repository import. Recheck before basing implementation or test claims on them.
+**Verified:** 3 December 2026. Repository names, default branches and commit heads were read directly from GitHub.
 
-## Current repositories and working branches
+## Active code repositories
 
-| Platform | Current repository | Snapshot working branch | Head SHA | Role |
-|---|---|---|---|---|
-| Android | [voice-transcriber-android](https://github.com/SaurabhT2/voice-transcriber-android) | `feature/phase1-6-consolidated` | `cf75e05d89abb263307e02b17dc706f78c473755` | Native Android capture, transcription, meeting workspace and Phase 6 location UX |
-| iOS | [meeting-workspace-ios](https://github.com/SaurabhT2/meeting-workspace-ios) | `feature/phase6-location-intelligence` | `2554a0d9f3dd37d607337363e2c3eaed54f4ab9d` | Native iOS meeting workspace |
-| Web | [whisper-platform-web](https://github.com/SaurabhT2/whisper-platform-web) | `feature/phase6-consolidated` | `ba2ec351d569683db5c05f6b5a2b3d85cae2fa2b` | Browser meeting workspace |
-| API | [whisper-platform-api](https://github.com/SaurabhT2/whisper-platform-api) | `feature/phase4-6-consolidated` | `e7be65a441b7c83a6bf9ca8f46285f8d2a65c65f` | Shared API, persistence, workers, memory, workflow and location services |
+| Platform | Repository | Active branch | Main HEAD | Latest main CI | Result / remaining validation |
+|---|---|---|---|---|---|
+| Android | [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `main` | `9fefcc269caf4f68b1c118cf275eac84a8cc2c48` | [46868137068](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46868137068) | Hosted build passed; self-hosted emulator acceptance is queued. Physical-device and supported-OS matrix remain. |
+| iOS | [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `main` | `c449ce9277968961af2d05cf8a1ac6c228901d9d` | [46891269015](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46891269015) | Xcode build passed. Physical-device acceptance remains. |
+| Web | [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `main` | `76f0d7846f6174d7b0de14d2febaff28b986a8b3` | [46865456461](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46865456461) | Lint, typecheck, production build and Playwright browser acceptance passed. Authenticated production/runtime acceptance remains separate. |
+| API | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `main` | `c6e1308e0b5859404940c7b58c80b8b0db70e0ba` | [46865840329](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46865840329) | Quality/tests, local Supabase Phase 0 security, P6 location and Web browser acceptance passed. The optional two-hour expiry soak is skipped on this main push; prior dedicated local soak evidence is recorded in the feature inventory. |
 
-The API feature inventory is sourced from `feature/phase0-foundation-closure` at commit `6084ca3fd645f8e9f69054bbef75b270cf3dd8bf`. The 590-scenario register is sourced from Android branch `test/android-phase-wise-feature-coverage` at commit `7d0014a1181777be4cf9da93e1bdea6cd87551eb`. Those source branches are retained and were not modified by this import.
-
-## Central repository
+## Central documentation repository
 
 - [SaurabhT2/meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence)
-- Public visibility, confirmed 1 December 2026.
 - Default branch: `main`.
-- Purpose: project-wide roadmap, feature/test trackers, architecture, decisions, CI evidence and release history.
-
-## Approved future repository names
-
-The project owner approved these names, but **no repository rename has been performed**:
-
-| Platform | Approved future name |
-|---|---|
-| Android | `meeting-intelligence-android` |
-| iOS | `meeting-intelligence-ios` |
-| Web | `meeting-intelligence-web` |
-| API | `meeting-intelligence-api` |
-
-Do not update links or automation to the future names until the GitHub repository renames have actually been completed and verified.
+- Role: cross-platform roadmap, canonical feature/test trackers, architecture, decisions, CI evidence and release governance.
+- This repository also currently has only `main`.
 
 ## Branch policy
 
-- Keep source and main branches unchanged unless explicitly approved.
-- Do not merge consolidated feature branches into main without explicit approval.
-- Treat the branch heads above as a dated snapshot, not a release designation.
-- Keep the master feature inventory in this central repository; code repositories may retain platform-specific technical documentation and link back here.
+- The five repositories (four code repositories plus this central documentation repository) are consolidated to **one branch each: `main`**.
+- Do not recreate long-lived feature branches. Use reviewed, short-lived pull requests only when a task requires isolated review; delete them after merge.
+- Keep platform implementation details in the owning code repository. Keep cross-platform roadmap, feature status, test traceability and governance in this central repository.
+- Feature implementation status is not release status. Physical-device, authenticated runtime, production deployment, real-data quality and user acceptance gates remain separately tracked.
+- No Vercel preview or production deployment is implied by this repository map.

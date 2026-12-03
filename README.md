@@ -26,15 +26,15 @@ This repository is the central documentation hub for the four Meeting Intelligen
 
 ## Current tracker snapshot
 
-Snapshot date: **2026-12-02**. Counts verified directly against all 173 rows in `trackers/master-feature-inventory.csv`; these are implementation-status counts, not a claim that all work has passed acceptance.
+Snapshot date: **2026-12-03**. Counts verified directly against all 173 rows in `trackers/master-feature-inventory.csv`; these are implementation-status counts, not a claim that all work has passed acceptance.
 
 | Inventory | Count / status |
 |---|---:|
 | Roadmap features, Phases 0–6 | 173 |
-| Feature status: Implemented | 92 |
-| Feature status: Partial | 65 |
+| Feature status: Implemented | 112 |
+| Feature status: Partial | 45 |
 | Feature status: Pending | 13 |
-| Feature status: Unverified | 1 |
+| Feature status: Unverified | 0 |
 | Feature status: Deferred | 2 |
 | Feature status: Not implemented | 1 |
 | Distinct test scenario IDs | 590 |
@@ -44,6 +44,17 @@ Snapshot date: **2026-12-02**. Counts verified directly against all 173 rows in 
 | Test scenarios: Cannot be automated | 0 |
 
 **Important reconciliation note:** an older workbook summary tab reports 23 Automated / 34 Being automated / 533 Not automated. The row-level 590-scenario CSV imported here contains 30 / 148 / 412. The row-level CSV is preserved unchanged and the discrepancy is recorded in [tracker notes](trackers/README.md). Reconcile the workbook summary before using its aggregate counts.
+
+## Main-branch CI snapshot — 3 December 2026
+
+| Platform | Main commit | Latest main CI | Result |
+|---|---|---|---|
+| Android | `9fefcc269caf4f68b1c118cf275eac84a8cc2c48` | [46868137068](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46868137068) | Hosted build passed; trusted emulator acceptance remains queued |
+| iOS | `c449ce9277968961af2d05cf8a1ac6c228901d9d` | [46891269015](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46891269015) | Build passed |
+| Web | `76f0d7846f6174d7b0de14d2febaff28b986a8b3` | [46865456461](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46865456461) | Lint, typecheck, production build and Playwright passed |
+| API | `c6e1308e0b5859404940c7b58c80b8b0db70e0ba` | [46865840329](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46865840329) | Quality/tests, local Supabase Phase 0/P6 and Web browser acceptance passed; optional two-hour expiry soak skipped on this push |
+
+Android's latest main workflow is not fully complete until the queued emulator job runs. CI results are scoped to their configured checks and do not replace physical-device, production or real-data acceptance.
 
 ## Governance rules
 
@@ -57,4 +68,4 @@ Snapshot date: **2026-12-02**. Counts verified directly against all 173 rows in 
 
 ## Code repositories
 
-See [Repository map](docs/architecture/repository-map.md) for current names, branch heads and the approved-but-not-yet-executed rename plan.
+The four active code repositories are [Android](https://github.com/SaurabhT2/meeting-intelligence-android), [iOS](https://github.com/SaurabhT2/meeting-intelligence-ios), [Web](https://github.com/SaurabhT2/meeting-intelligence-web) and [API](https://github.com/SaurabhT2/meeting-intelligence-api). All four currently have only `main`; see the [verified repository map](docs/architecture/repository-map.md).
