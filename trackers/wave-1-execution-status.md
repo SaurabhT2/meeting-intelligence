@@ -20,7 +20,7 @@
 | P0-15 | Feature flags and release configuration | **Implemented** | None for implementation. Optional release smoke: authenticate on each client, flip flags and confirm controls disable/re-enable after refresh; keep production deployment gated by P0-06. |
 | P0-17 | Documentation matches code | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-21 | Parity scorecard baseline | **Implemented** | Baseline deliverable complete. Follow-up evidence enrichment and closure of P0-03/P0-14/P0-15/P0-19 remain tracked under those feature IDs; refresh scorecard after accepted evidence changes. |
-| P0-22 | Port hardening fixes to iOS | **Partial** | Await physical iOS device acceptance for session recovery, secure storage and cross-platform parity. |
+| P0-22 | Port hardening fixes to iOS | **Partial** | iOS PR #14 merged as `b7d6e9d`; CI run `47083769459` passed Swift syntax, Info.plist validation, new source-level security guard and Xcode Simulator build. Physical iPhone session recovery, device-lock/reboot and cross-platform parity remain. |
 | P1-03 | Offline recording and reliable upload/sync | **Partial** | Android PR #17 is merged as `9fefcc2` and hosted main build `46868137068` passed; trusted emulator (Samvad) and physical-device offline interruption acceptance remain open. |
 | P1-32 | Speakers unavailable message | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P5-20 | Webhooks and external API | **Partial** | Await a user-approved public HTTPS receiver URL and approved synthetic event. Do not invent or deploy a receiver. |
