@@ -1,14 +1,14 @@
 # Wave 2 execution status
 
-**Updated:** 2 December 2026  
+**Updated:** 3 December 2026  
 **Purpose:** Execute a parallel fast-track selected from the then-Partial backlog while Wave 1's hardware, external receiver and approval gates continued independently. This execution stream is now complete; remaining release/runtime gates are tracked separately.  
 **Selection rule:** Prefer features with substantial code already present, work that can be completed in owned repositories, shared vertical slices, and automated CI/browser acceptance. Do not wait for third-party OAuth credentials, production deployments, customer data or physical-device availability to make code progress.  
-**Canonical inventory snapshot (2 Dec 2026):** 173 features — 107 Implemented, 50 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
+**Canonical inventory snapshot (3 Dec 2026):** 173 features — 112 Implemented, 45 Partial, 13 Pending, 2 Deferred, 1 Not implemented. Counts are derived from `trackers/master-feature-inventory.csv` on `main`.  
 **Wave 2 scope:** 15 features selected from the Partial backlog at initiation. All 15 implementation slices are now accepted; the canonical inventory independently records each feature's current implementation status and any remaining release/runtime gates.
 
 ## Execution summary
 
-- Wave 2 has been opened as a parallel delivery stream; Wave 1 remains active and is not being closed or reclassified.
+- All 15 Wave 2 fast-track implementation slices are accepted; Wave 1's device, operational and external-receiver gates remain tracked separately.
 - No Vercel deployment or preview deployment is part of Wave 2.
 - No production application deployment is implied.
 - Do not enable external provider integrations or send external messages as part of these work items.
@@ -76,7 +76,7 @@ Completed all 15 Wave 2 feature slices. P2-17 and P2-18 have now been merged acr
 - API CI passed; Web CI run 46805994078 passed ESLint, TypeScript, production build and authenticated Playwright CRUD acceptance.
 - Accepted; no Vercel deployment or preview triggered.
 
-### Active feature — P4-16
+### Completed implementation slice — P4-16
 
 - Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/14 — merged to `main` (merge commit `d9ed6ca`).
 - Uses existing authenticated API endpoint `/api/v1/memory/decision-dashboard?stale_after_days=14`.

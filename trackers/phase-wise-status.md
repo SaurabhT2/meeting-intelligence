@@ -1,6 +1,6 @@
 # Phase-wise feature status
 
-Source: canonical [master feature inventory](master-feature-inventory.csv), 173 feature rows. This dashboard is regenerated from that CSV; update the canonical inventory first, then regenerate this derived view.
+Source: canonical [master feature inventory](master-feature-inventory.csv), 173 feature rows. Reconciled against all four platform `main` branches on 3 Dec 2026. This dashboard is regenerated from that CSV; update the canonical inventory first, then regenerate this derived view.
 
 | Phase | Total | Implemented | Partial | Pending | Deferred | Unverified | Not implemented |
 |---|---:|---:|---:|---:|---:|---:|---:|
