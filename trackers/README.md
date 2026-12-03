@@ -9,52 +9,52 @@
 - `master-feature-inventory.csv`: 173 feature rows (Phases 0–6), now including a row-level **Dependency / blocked on** field for every status, initially sourced from API repository `docs/phase0-6-feature-inventory.csv`, branch `feature/phase0-foundation-closure`, commit `6084ca3fd645f8e9f69054bbef75b270cf3dd8bf`, blob `20afe2e9bc3cb71f29e942b505cb6959f213072b`. Reconciled on 1 Dec 2026 against the `whisper-consolidated.zip` Android/API/Web patches and their documented acceptance limits.
 - `automation-590-scenario-traceability.csv`: 590 scenario rows, copied without semantic edits from Android repository `docs/android-p0-6-590-scenario-traceability.csv`, branch `test/android-phase-wise-feature-coverage`, commit `7d0014a1181777be4cf9da93e1bdea6cd87551eb`, blob `0e6b5d7168c7eb90a86e99529c1b617c2da9796c`.
 
-## Current row-level counts — refreshed 2 Dec 2026
+## Current row-level counts — reconciled 3 Dec 2026
 
 Feature inventory: **173 unique feature IDs** across Phases 0–6. The phase-wise table is derived from the row-level CSV and all 173 rows have exactly one valid implementation status.
-- Implemented: 107
-- Partial: 50
+- Implemented: 112
+- Partial: 45
 - Pending: 13
 - Deferred: 2
 - Unverified: 0
 - Not implemented: 1
 
-The 590-scenario automation traceability file is a separate catalogue, not the denominator for feature implementation status. It contains 590 rows and 590 unique IDs (recounted from the CSV on 2 Dec 2026):
+The 590-scenario automation traceability file is a separate catalogue, not the denominator for feature implementation status. It contains 590 rows and 590 unique IDs (recounted from the CSV on 3 Dec 2026):
 - BEING_AUTOMATED: 148
 - NOT_AUTOMATED: 412
 - AUTOMATED: 30
 
 
-## Four-wave plan — live outstanding counts (2 Dec 2026)
+## Four-wave plan — live outstanding counts (3 Dec 2026)
 
 The canonical inventory assigns 69 features to the original four waves. Counts below are derived from its `Wave / priority` and `Implementation status` columns; each row shows **Implemented / Remaining**.
 
 | Wave | Original allocation | Implemented | Remaining |
 |---|---:|---:|---:|
-| Wave 1 | 15 | 4 | **11** |
-| Wave 2 | 16 | 6 | **10** |
-| Wave 3 | 18 | 3 | **15** |
+| Wave 1 | 15 | 7 | **8** |
+| Wave 2 | 16 | 7 | **9** |
+| Wave 3 | 18 | 4 | **14** |
 | Wave 4 | 20 | 6 | **14** |
-| **Total** | **69** | **19** | **50** |
+| **Total** | **69** | **24** | **45** |
 
 The separate Wave 2 fast-track execution stream contains 15 features and is complete at **15/15 implementation slices accepted**. Those 15 comprise six features from the original Wave 2 allocation, three pulled forward from original Wave 3, and six from original Wave 4. Do not add the 15 fast-track items to the 69-feature denominator or count them as 15 original Wave 2 completions. The live phase-by-wave matrix is in [phase-wise-status.md](phase-wise-status.md).
 
-The stage-level delivery CSV retains the original cohort of 65 features that entered the Partial backlog: 15 have since moved to Implemented, and 50 remain Partial. It is a delivery-stage audit, not a second implementation-status source.
+The stage-level delivery CSV retains the original cohort of 65 features that entered the Partial backlog: 20 have since moved to Implemented, and 45 remain Partial. It is a delivery-stage audit, not a second implementation-status source.
 
-## Main-branch integration and CI status — refreshed 1 Dec 2026
+## Main-branch integration and CI status — verified 3 Dec 2026
 
-Phase 0–6 integration is now present on main across API, Android, Web and iOS. The canonical feature statuses have not been bulk-promoted merely because code was merged; remaining product, platform, hosted workflow, device and real-data acceptance gaps remain explicit.
+All four platform repositories are consolidated to `main` only. The following heads and CI runs were checked directly on GitHub on 3 December 2026.
 
 | Repository | Main commit | Latest main CI | Result and remaining validation |
-| --- | --- | --- | --- |
-| API | `ffdf930346e758299f3976b96bcbc389a411800c` | [46701943567](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46701943567) | **Success after retry**: all four jobs passed — quality/tests, Phase 0 security, P6 local Supabase acceptance and Web browser acceptance. The first P6 attempt hit a transient port-54322 conflict; the failed job rerun passed. Git-free worker artifact `meeting-workspace-local-agent` is available for 7 days. |
-| Android | `41fb09b908d4b69d340525e1b1a8aec8818f0f73` | [46701034249](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46701034249) | **Success**: unit tests, lint, APK assembly and 16 KB alignment passed after notes-disclosure PR #4 merged; emulator job skipped on main. Wave 1 emulator run 46699497918 passed hosted build and remains queued for the owner-controlled runner. |
-| Web | `453be8268e88556e86015e24617c55be9b0219a9` | [46701326543](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46701326543) | Main run's Playwright job was cancelled by a superseding run; Web PR #6 run 46700332737 passed lint/typecheck/build/Playwright and merged. Main run 46701586428 also passed after the stable API URL correction. |
-| iOS | `3af19dee6d89a85aae9196a7dd83ec1ca87b5fb0` (source); docs follow-up `fc5ed99c` | [46691570760](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46691570760) | **Success**: post-merge iOS build job completed successfully. Earlier run 46679339850 was cancelled/failed; physical-device acceptance remains open. |
+|---|---|---|---|
+| Android | `9fefcc269caf4f68b1c118cf275eac84a8cc2c48` | [46868137068](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46868137068) | Hosted build job passed; trusted self-hosted emulator-acceptance job remains queued. Physical-device and supported-OS acceptance remain open. |
+| iOS | `c449ce9277968961af2d05cf8a1ac6c228901d9d` | [46891269015](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46891269015) | Xcode build passed. Physical-device acceptance remains open. |
+| Web | `76f0d7846f6174d7b0de14d2febaff28b986a8b3` | [46865456461](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46865456461) | Lint, typecheck, production build and Playwright browser acceptance passed. |
+| API | `c6e1308e0b5859404940c7b58c80b8b0db70e0ba` | [46865840329](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46865840329) | Quality/tests, local Supabase Phase 0 security, local P6 acceptance and Web browser functional acceptance passed. The dedicated two-hour expiry soak is skipped on this main push; its separate successful local acceptance evidence remains recorded in the canonical feature inventory. |
 
-Hosted Whisper migrations for Phase 6 venues/events, Phase 5 approval payload binding, Phase 4 partial feature closure and Phase 0 final-transcript marker were applied on 1 Dec 2026 and catalog-verified. Details and remaining acceptance gaps are recorded below and in the phase-wise status file.
+The central `meeting-intelligence` documentation repository also has only `main`. No feature branches remain in the five-repository project set.
 
-Branch snapshot: central tracker and API remain on main; temporary Wave 1 implementation/acceptance branches are present in Android, Web and iOS while their PRs and CI checks are being completed. iOS also retains the six earlier phase branches awaiting separate cleanup review. Do not delete Wave 1 branches until PR merge and evidence reconciliation are complete. No Vercel deployment was triggered.
+CI evidence is scoped to the jobs shown. Android emulator/device acceptance, iOS physical-device acceptance, production runtime health and real-meeting AI quality are not inferred from green hosted build jobs. No Vercel preview or production deployment was triggered.
 
 ### ZIP feature-level changes reflected in the canonical inventory
 
@@ -99,6 +99,14 @@ The 30 November workbook's eight sheets are preserved under [source-workbook-sna
 
 The workbook's Phase 0 summary is a historical snapshot (1 Implemented / 21 Partial); the current canonical feature CSV is 5 Implemented / 17 Partial. The workbook's Phase 6 summary is 7 Implemented / 3 Partial, which matches the canonical feature CSV. The phase-wise dashboard is recomputed from the canonical 173-row feature CSV. The workbook sheets remain unchanged historical snapshots until a reviewed workbook refresh is prepared.
 
+## 3 Dec 2026 automation mapping reconciliation
+
+The 590-row scenario catalogue retains historical `test_repo` and `test_branch` provenance from the retired repository names and feature branches. A read-only path audit against the four current `main` trees found 178 rows with one or more mapped test paths and 412 rows without a test-file mapping. Of the 178 mapped rows, 156 have all listed file paths present on the current main tree; 22 rows contain one or more stale/misassigned file paths (23 missing path references across 8 unique paths). Six of those 22 rows are currently labelled `AUTOMATED`, so those mappings need revalidation before their automation status is treated as current-main proof.
+
+The traceability CSV now carries additive `current_test_repo`, `current_test_branch` and `main_branch_mapping_status` columns. The original `test_repo` and `test_branch` columns are retained as historical provenance. `FILE_PATHS_PRESENT_ON_MAIN` confirms path existence only, not method-symbol existence or test execution. `REMAP_REQUIRED` marks rows needing manual path/repository reconciliation; `NO_TEST_MAPPING` marks scenarios without a mapped test file. Do not promote or downgrade automation status solely from this path audit.
+
+See [main-branch reconciliation — 3 Dec 2026](main-branch-reconciliation-2026-12-03.md) for exact heads, CI results, counts and the remaining mapping caveats.
+
 ## Update rules
 
 1. Update the canonical CSV in this repository first.
@@ -138,10 +146,10 @@ The stage-level breakdown in [`partial-feature-delivery-status.csv`](partial-fea
 
 ### Phase 0 delivery-stage audit
 
-The 17 Phase 0 features currently marked `Partial` have now been individually classified in `partial-feature-delivery-status.csv` across development, merge, automated testing, deployment and acceptance. This is a stage-level evidence audit, not a blanket release sign-off. In particular, no application production deployment is claimed; hosted schema migrations are called out separately, and device/GPU/live-workflow acceptance remains open where not executed. P0-08 and P0-14 remain evidence gaps requiring deeper implementation/documentation inspection. P0-13 has been closed after reconciling per-client data flows, worker/inference boundaries and retention behavior with current code; P0-17 has been closed after the cross-repository documentation/config audit. iOS post-merge CI run 46691570760 passed its build job; physical-device acceptance remains open.
+The 13 Phase 0 features currently marked `Partial` have now been individually classified in `partial-feature-delivery-status.csv` across development, merge, automated testing, deployment and acceptance. This is a stage-level evidence audit, not a blanket release sign-off. In particular, no application production deployment is claimed; hosted schema migrations are called out separately, and device/GPU/live-workflow acceptance remains open where not executed. P0-08 and P0-14 remain evidence gaps requiring deeper implementation/documentation inspection. P0-13 has been closed after reconciling per-client data flows, worker/inference boundaries and retention behavior with current code; P0-17 has been closed after the cross-repository documentation/config audit. iOS post-merge CI run 46691570760 passed its build job; physical-device acceptance remains open.
 
 
-The Phase 0 deep audit found that P0-08 has lifecycle-state polling on all three clients but no shared processing-progress metric; P0-14 has Android/Web upload-consent coverage, Android/Web notes-endpoint disclosure merged, and combined iOS PR #4 passed Xcode build and merged. P0-17's cross-repository audit found and corrected the iOS/Android API-host wording, the Web `.env.example` preview API URL, and stale API contract retention/M2 branch statements. The API data-flow map and API contract docs now match the hosted final-transcript marker schema and worker gate. P0-13, P0-17, P0-09 and P1-32 are now marked Implemented. API main CI 46701943567 passed quality/tests and worker-artifact packaging; its P6 local Supabase acceptance hit a transient port-54322 conflict and the failed job was queued for retry; Web main CI 46701586428 passed lint/typecheck/build/Playwright. The iOS main build run 46691570760 passed; combined Wave 1 iOS PR #4 run 46700747226 also passed Xcode build. Physical-device acceptance remains open. See `partial-feature-delivery-status.csv` for per-feature stage evidence.
+The historical Phase 0 deep audit found that P0-08 has lifecycle-state polling on all three clients but no shared processing-progress metric; P0-14 has Android/Web upload-consent coverage, Android/Web notes-endpoint disclosure merged, and combined iOS PR #4 passed Xcode build and merged. P0-17's cross-repository audit found and corrected the iOS/Android API-host wording, the Web `.env.example` preview API URL, and stale API contract retention/M2 branch statements. The API data-flow map and API contract docs now match the hosted final-transcript marker schema and worker gate. P0-13, P0-17, P0-09 and P1-32 are now marked Implemented. API main CI 46701943567 passed quality/tests and worker-artifact packaging; its P6 local Supabase acceptance hit a transient port-54322 conflict and the failed job was queued for retry; Web main CI 46701586428 passed lint/typecheck/build/Playwright. The iOS main build run 46691570760 passed; combined Wave 1 iOS PR #4 run 46700747226 also passed Xcode build. Physical-device acceptance remains open. See `partial-feature-delivery-status.csv` for per-feature stage evidence.
 
 
 ### Phase 1 delivery-stage audit
@@ -179,7 +187,7 @@ No production application deployment is claimed. No Vercel deployment was trigge
 
 > Historical audit snapshot. The 26-feature count and phase breakdown below are as of 1 Dec 2026; use the current canonical inventory for today's status (19 Partial features across Phases 3, 5 and 6; Phase 4 has no Partial features).
 
-The remaining **26 Partial features** across Phases 3–6 had been individually audited and written to `partial-feature-delivery-status.csv`. The master inventory's test-execution evidence was refreshed without changing any implementation status. All work was committed to the central tracker repository's `main` branch.
+The historical audit covered **26 Partial features** across Phases 3–6; the current canonical inventory has 18 Partial features in those phases and no Phase 4 Partial features and written to `partial-feature-delivery-status.csv`. The master inventory's test-execution evidence was refreshed without changing any implementation status. All work was committed to the central tracker repository's `main` branch.
 
 ### Phase 3 — 8 Partial features
 
