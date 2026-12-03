@@ -21,7 +21,7 @@
 | P0-17 | Documentation matches code | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-21 | Parity scorecard baseline | **Implemented** | Baseline deliverable complete. Follow-up evidence enrichment and closure of P0-03/P0-14/P0-15/P0-19 remain tracked under those feature IDs; refresh scorecard after accepted evidence changes. |
 | P0-22 | Port hardening fixes to iOS | **Partial** | Await physical iOS device acceptance for session recovery, secure storage and cross-platform parity. |
-| P1-03 | Offline recording and reliable upload/sync | **Partial** | Await Android PR #17 CI/merge and trusted emulator/physical-device offline interruption acceptance. |
+| P1-03 | Offline recording and reliable upload/sync | **Partial** | Android PR #17 is merged as `9fefcc2` and hosted main build `46868137068` passed; trusted emulator (Samvad) and physical-device offline interruption acceptance remain open. |
 | P1-32 | Speakers unavailable message | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P5-20 | Webhooks and external API | **Partial** | Await a user-approved public HTTPS receiver URL and approved synthetic event. Do not invent or deploy a receiver. |
 
@@ -30,9 +30,9 @@
 | Platform | Main HEAD | Latest main CI | Current result |
 |---|---|---|---|
 | Android | `9fefcc269caf4f68b1c118cf275eac84a8cc2c48` | [46868137068](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46868137068) | Hosted build passed; self-hosted emulator acceptance remains queued. Physical-device acceptance remains open. |
-| iOS | `c449ce9277968961af2d05cf8a1ac6c228901d9d` | [46891269015](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46891269015) | Xcode build passed; physical-device acceptance remains open. |
-| Web | `76f0d7846f6174d7b0de14d2febaff28b986a8b3` | [46865456461](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46865456461) | Lint, typecheck, production build and Playwright passed. |
-| API | `c6e1308e0b5859404940c7b58c80b8b0db70e0ba` | [46865840329](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46865840329) | Quality/tests, local Supabase Phase 0/P6 and Web browser acceptance passed. The dedicated expiry soak is skipped on this push; separate local soak evidence is retained in the inventory. |
+| iOS | `main` (current) | [46891269015](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46891269015) | Xcode build passed; physical-device acceptance remains open. |
+| Web | `main` (current) | [46865456461](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46865456461) | Lint, typecheck, production build and Playwright passed. |
+| API | `main` (current) | [46865840329](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46865840329) | Quality/tests, local Supabase Phase 0/P6 and Web browser acceptance passed. The dedicated expiry soak is skipped on this push; separate local soak evidence is retained in the inventory. |
 
 ## Wave 1 completion interpretation
 
@@ -46,3 +46,17 @@
 ## Branch and tracker governance
 
 All four platform repositories and the central tracker repository now have only `main`. Historical Wave 1 branches were reconciled, their required changes merged or migrated, and then deleted. Keep all current feature status and dependency updates in the central `master-feature-inventory.csv`; do not recreate long-lived Wave 1 branches.
+
+
+## Non-Samvad Wave 1 work — 3 December 2026
+
+The four Wave 1 partial features outside the Samvad-dependent Android acceptance set have been rechecked against current main CI and the live Whisper project:
+
+| Feature | Code / automated checks | Remaining external acceptance |
+|---|---|---|
+| P0-07 — PC/GPU agent online-offline status | Heartbeat repository, immediate startup heartbeat, periodic liveness publisher, `/health/worker`, client banners and stale/online/offline tests are merged. API main CI `46865840329` passed. | Live Whisper query on 3 Dec returned 0 heartbeat rows. Start the owner-controlled Windows/WSL2 GPU worker and verify cross-client status against an approved reachable API. |
+| P0-11 — iOS and Web integration verification | Web main CI `46865456461` passed lint/typecheck/build/Playwright; iOS main CI `46891269015` passed Xcode build. | Authenticated two-user browser/API flow and physical iPhone upload/transcript acceptance require dedicated non-production test accounts, an approved API URL and an iPhone. |
+| P0-22 — iOS hardening | iOS hardening is merged; Keychain session storage is device-only; Xcode main CI `46891269015` passed. | Physical iPhone session restore, device-lock/reboot, interrupted-recording recovery and parity checks. Simulator compilation is not physical-device acceptance. |
+| P5-20 — webhooks and external API | API implementation and local HTTPS/TLS/HMAC/idempotency/DNS/SSRF/retry tests are merged; API main CI `46865840329` passed. | A user-approved public HTTPS receiver URL and synthetic event are required for public DNS/TLS and real external-delivery acceptance. No receiver was provisioned. |
+
+No production deployment, Vercel preview, public receiver, or production data mutation was performed. These four items have no known remaining code-implementation task from the current evidence; they remain **Partial** until their explicitly stated runtime gates pass.
