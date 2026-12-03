@@ -13,9 +13,9 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
 | **Total** | **173** | **112** | **45** | **13** | **2** | **0** | **1** |
 
-## Wave 1 closure update (2 Dec 2026)
+## Wave 1 closure update (3 Dec 2026)
 
-The original fixed Wave 1 allocation contains 15 features. **Seven are now Implemented and eight remain Partial/Pending.** This closure effort includes the previously excluded P0-03 and P0-15; both are now implemented, with optional authenticated runtime smoke checks retained as release verification.
+The original fixed Wave 1 allocation contains 15 features. **Seven are now Implemented and eight remain Partial.** This closure effort includes the previously excluded P0-03 and P0-15; both are now implemented, with optional authenticated runtime smoke checks retained as release verification.
 
 | Feature | Current status | Evidence / remaining gate |
 |---|---|---|
@@ -23,12 +23,12 @@ The original fixed Wave 1 allocation contains 15 features. **Seven are now Imple
 | P0-15 | Implemented | API fail-closed enforcement, Android/Web wiring and iOS PR #12 (`f6e8c1d`) are merged. API direct-bypass tests and iOS build run `46865712078` passed. Authenticated runtime flag-flip smoke is optional release verification. |
 | P0-01 | Partial | Android live capture and chunk pipeline are implemented; unit/build CI passes. Multi-device and supported-Android-version acceptance remain. |
 | P0-04 / P1-03 | Partial | Offline sync preserves pending transcripts and retries transient failures. Android PR #17 is merged as `9fefcc2`; main hosted build run `46868137068` passed and trusted emulator acceptance remains queued. Physical process-death, content-URI and retry-exhaustion acceptance remain. |
-| P0-07 | Partial | Worker heartbeat persistence and status banners are implemented; live heartbeat freshness and cross-client runtime acceptance remain. Production deployment is not currently available. |
-| P0-11 | Partial | Web and iOS builds pass; authenticated API integration and physical-device/browser acceptance remain. |
+| P0-07 | Partial | Heartbeat persistence, immediate startup heartbeat, periodic liveness publishing, `/health/worker` and client status banners are implemented and covered by tests. API main CI `46865840329` passed. Live Whisper query on 3 Dec returned zero heartbeat rows; owner-controlled GPU worker and approved reachable API are still required for runtime acceptance. |
+| P0-11 | Partial | Web main CI `46865456461` passed lint/typecheck/build/Playwright; iOS main CI `46891269015` passed Xcode build. Authenticated two-user API/browser acceptance and physical iPhone integration remain. |
 | P0-12 | Partial | Local recovery markers and JVM tests exist; force-stop/process-crash and interrupted MediaRecorder recovery need device acceptance. |
-| P0-22 | Partial | iOS hardening changes and current-main Xcode build are verified; physical-device recovery/security parity remains. |
+| P0-22 | Partial | iOS hardening is merged; Keychain session storage is device-only; iOS main CI `46891269015` passed. Physical iPhone recovery/security and cross-platform parity remain. |
 | P0-09 / P0-13 / P0-17 / P0-21 / P1-32 | Implemented | Existing implementation and evidence retained in the canonical inventory. |
-| P5-20 | Partial | Webhook implementation and local HTTPS/HMAC/idempotency/retry/SSRF tests pass; public HTTPS receiver acceptance needs an approved endpoint. |
+| P5-20 | Partial | DNS-pinned HTTPS webhook implementation and local TLS/HMAC/idempotency/SSRF/retry tests are merged; API main CI `46865840329` passed. Public DNS/TLS delivery acceptance requires a user-approved receiver URL and synthetic event. |
 
 Supporting cross-wave closures completed during this effort:
 
@@ -43,13 +43,13 @@ Supporting cross-wave closures completed during this effort:
 
 **Wave 1 is not yet complete.** Remaining gates depend on trusted emulator/device acceptance, production deployment approval, and a user-approved public HTTPS receiver for P5-20. No Vercel preview or production deployment was triggered.
 
-## Wave 2 delivery snapshot (2 Dec 2026)
+## Wave 2 delivery snapshot (3 Dec 2026)
 
 **All 15 Wave 2 feature slices are accepted for implementation and configured CI:** P2-02, P2-03, P2-06, P2-08, P2-10, P2-17, P2-18, P2-21, P3-17, P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24. No Wave 2 feature remains active or not started. Live device/runtime validation and release remain separately tracked. See [wave-2-execution-status.md](wave-2-execution-status.md) for feature-level status and [partial-feature-delivery-status.csv](partial-feature-delivery-status.csv) for development, merge, tests, deployment and acceptance stages.
 
 ## Four-wave allocation — original 69-feature plan
 
-The original execution allocation is a fixed baseline: Wave 1 (15), Wave 2 (16), Wave 3 (18) and Wave 4 (20), for 69 features. **Cell format: Completed / Remaining.** Completed means the canonical feature status is Implemented; Remaining means it is not yet Implemented (Partial, Pending, Deferred or Not implemented). The **Remaining** column is the live outstanding count and must decrease as features move to Implemented. The original allocation is retained only for traceability. Counts below are recalculated from the current 2 Dec 2026 master inventory.
+The original execution allocation is a fixed baseline: Wave 1 (15), Wave 2 (16), Wave 3 (18) and Wave 4 (20), for 69 features. **Cell format: Completed / Remaining.** Completed means the canonical feature status is Implemented; Remaining means it is not yet Implemented (Partial, Pending, Deferred or Not implemented). The **Remaining** column is the live outstanding count and must decrease as features move to Implemented. The original allocation is retained only for traceability. Counts below are recalculated from the current 3 Dec 2026 master inventory.
 
 **Overall: 24 completed; 45 remaining out of the original 69.**
 
