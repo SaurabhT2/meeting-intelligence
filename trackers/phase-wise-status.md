@@ -22,7 +22,7 @@ The original fixed Wave 1 allocation contains 15 features. **Seven are now Imple
 | P0-03 | Implemented | API PR #7 merged as `24eaae9`; two-hour local Supabase signed-upload expiry acceptance run `46842448160` passed all five jobs, including expired-token rejection and synthetic-object cleanup. |
 | P0-15 | Implemented | API fail-closed enforcement, Android/Web wiring and iOS PR #12 (`f6e8c1d`) are merged. API direct-bypass tests and iOS build run `46865712078` passed. Authenticated runtime flag-flip smoke is optional release verification. |
 | P0-01 | Partial | Android live capture and chunk pipeline are implemented; unit/build CI passes. Multi-device and supported-Android-version acceptance remain. |
-| P0-04 / P1-03 | Partial | Offline sync preserves pending transcripts and retries transient failures. Android PR #16 adds coordinator retry and delayed-session-close tests; physical process-death, content-URI and retry-exhaustion acceptance remain. |
+| P0-04 / P1-03 | Partial | Offline sync preserves pending transcripts and retries transient failures. Android PR #17 is merged as `9fefcc2`; main hosted build run `46868137068` passed and trusted emulator acceptance remains queued. Physical process-death, content-URI and retry-exhaustion acceptance remain. |
 | P0-07 | Partial | Worker heartbeat persistence and status banners are implemented; live heartbeat freshness and cross-client runtime acceptance remain. Production deployment is not currently available. |
 | P0-11 | Partial | Web and iOS builds pass; authenticated API integration and physical-device/browser acceptance remain. |
 | P0-12 | Partial | Local recovery markers and JVM tests exist; force-stop/process-crash and interrupted MediaRecorder recovery need device acceptance. |
@@ -113,7 +113,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 |---|---|---|---|
 | P1-01 | Native recording, pause/resume/background capture | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-02 | Import existing audio | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P1-03 | Offline recording and reliable upload/sync | **Partial** | Android PR #16 adds retry tests for offline transcript sync and delayed session closure; physical-device network interruption, imported URI persistence and retry exhaustion remain. |
+| P1-03 | Offline recording and reliable upload/sync | **Partial** | Android PR #17 is merged as `9fefcc2`; main hosted build run `46868137068` passed and trusted emulator acceptance remains queued. Physical-device network interruption, imported URI persistence and retry exhaustion remain. |
 | P1-04 | Live transcription beta | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-05 | Whisper and on-device transcription | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-06 | Shared GPU transcription | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
@@ -195,7 +195,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 
 ### Phase 3 — 19 features
 
-<text>Implemented: 7 · Partial: 7 · Pending: 3 · Deferred: 2</text>
+<text>Implemented: 8 · Partial: 6 · Pending: 3 · Deferred: 2</text>
 
 | Feature ID | Feature | Status | Dependency / blocked on |
 |---|---|---|---|

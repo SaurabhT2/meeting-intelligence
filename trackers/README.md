@@ -141,7 +141,7 @@ CI evidence checked in this audit: Android 46643246788 and 46644202951; API 4664
 
 ## Partial-feature delivery stage tracker
 
-The stage-level breakdown in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) retains the original cohort of 65 features that entered the Partial backlog. Fifteen of those features have since moved to Implemented and 50 remain Partial in the canonical inventory. The CSV tracks development, merge-to-main, automated testing, deployment, acceptance, an explicit **Dependency / blocked on** column and next action/evidence. It is a delivery-stage audit, not an independent source for implementation status. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
+The stage-level breakdown in [`partial-feature-delivery-status.csv`](partial-feature-delivery-status.csv) retains the original cohort of 65 features that entered the Partial backlog. Twenty of those features have since moved to Implemented and 45 remain Partial in the canonical inventory. The CSV tracks development, merge-to-main, automated testing, deployment, acceptance, an explicit **Dependency / blocked on** column and next action/evidence. It is a delivery-stage audit, not an independent source for implementation status. `Not verified` means the tracker does not yet contain sufficient evidence; it must not be interpreted as completed. A passing CI job is scoped to the tests it actually ran and does not imply device, live-service, production deployment, or user acceptance. No Vercel deployment is implied by this tracker.
 
 
 ### Phase 0 delivery-stage audit
@@ -185,9 +185,9 @@ No production application deployment is claimed. No Vercel deployment was trigge
 
 ## Full Phase 3–6 partial-feature audit — 1 Dec 2026
 
-> Historical audit snapshot. The 26-feature count and phase breakdown below are as of 1 Dec 2026; use the current canonical inventory for today's status (19 Partial features across Phases 3, 5 and 6; Phase 4 has no Partial features).
+> Historical audit snapshot. The 26-feature count and phase breakdown below are as of 1 Dec 2026; use the current canonical inventory for today's status (18 Partial features across Phases 3, 5 and 6; Phase 4 has no Partial features).
 
-The historical audit covered **26 Partial features** across Phases 3–6; the current canonical inventory has 18 Partial features in those phases and no Phase 4 Partial features and written to `partial-feature-delivery-status.csv`. The master inventory's test-execution evidence was refreshed without changing any implementation status. All work was committed to the central tracker repository's `main` branch.
+The historical audit covered **26 Partial features** across Phases 3–6. The current canonical inventory has 18 Partial features in those phases and no Phase 4 Partial features. The delivery-stage details are retained in `partial-feature-delivery-status.csv`; the master inventory remains the source of implementation status.
 
 ### Phase 3 — 8 Partial features
 

@@ -85,7 +85,7 @@ Completed all 15 Wave 2 feature slices. P2-17 and P2-18 have now been merged acr
 - No deployment triggered.
 
 
-### Active feature — P4-22
+### Completed implementation slice — P4-22
 
 - Web PR #11 was closed because P4-21 changed the shared E2E file after the original branch was cut. The delivery dashboard changes were preserved and then rebuilt on current `main` after P4-24 merged.
 - Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/16 — merged to `main` (commit `0ef45e1`).
@@ -95,7 +95,7 @@ Completed all 15 Wave 2 feature slices. P2-17 and P2-18 have now been merged acr
 - Clean-rebase CI run 46790252290 passed ESLint, TypeScript, production build and authenticated Playwright browser acceptance.
 - Accepted. No Vercel deployment or preview triggered.
 
-### Active feature — P4-21
+### Completed implementation slice — P4-21
 
 - Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/12 — merged to `main` (merge commit `97f3f9b`)
 - Adds priority creation with optional entity linking, lifecycle transitions using the backend's valid transition matrix, optional transition notes and append-only status history.
@@ -104,7 +104,7 @@ Completed all 15 Wave 2 feature slices. P2-17 and P2-18 have now been merged acr
 - No deployment triggered.
 
 
-### Active feature — P4-23
+### Completed implementation slice — P4-23
 
 - API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/12 — merged to `main` (commit `b3016e4`).
 - Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/18 — merged to `main` (commit `b1cd1c8`).
@@ -112,7 +112,7 @@ Completed all 15 Wave 2 feature slices. P2-17 and P2-18 have now been merged acr
 - Web adds the cross-meeting risk inbox, severity filter, source/evidence inspection and persisted dismiss/resolve controls.
 - API CI run 46803931221 passed Ruff, pytest, authenticated Web browser acceptance, local Phase 0 security and local P6 migration/acceptance; Web authenticated Playwright passed.
 - Accepted for implementation and UI workflow; real-meeting precision/recall evaluation remains open. No deployment triggered.
-### Active feature — P4-11
+### Completed implementation slice — P4-11
 
 - Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/19 — merged to `main` (squash commit `d8bb2b8`).
 - Adds a Decision conflicts tab in Executive Memory, backed by the API's owner-scoped list, scan and review lifecycle.
@@ -121,7 +121,7 @@ Completed all 15 Wave 2 feature slices. P2-17 and P2-18 have now been merged acr
 - Real-meeting precision/recall evaluation remains open pending a reviewed labeled decision-pair set.
 - No Vercel deployment or preview triggered.
 
-### Active feature — P4-24
+### Completed implementation slice — P4-24
 
 - Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/15 — merged to `main` (squash commit `d5e2762`).
 - Adds generation and review of deterministic escalation suggestions for overdue commitments, repeated carry-forwards, stale decisions, decision conflicts and at-risk priorities.
