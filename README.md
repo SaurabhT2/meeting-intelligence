@@ -13,6 +13,7 @@ This repository is the central documentation hub for the four Meeting Intelligen
 - [Data flows and privacy](docs/architecture/data-flows-and-privacy.md)
 - [Master feature inventory — 173 features](trackers/master-feature-inventory.csv)
 - [Phase-wise feature status dashboard](trackers/phase-wise-status.md)
+- [Main-branch reconciliation — 3 December 2026](trackers/main-branch-reconciliation-2026-12-03.md)
 - [Wave 1 execution status](trackers/wave-1-execution-status.md)
 - [Wave 2 execution status](trackers/wave-2-execution-status.md)
 - [590-scenario automation traceability](trackers/automation-590-scenario-traceability.csv)
