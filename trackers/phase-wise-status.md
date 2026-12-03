@@ -26,7 +26,7 @@ The original fixed Wave 1 allocation contains 15 features. **Seven are now Imple
 | P0-07 | Partial | API PR #20 merged as `5a9d8d4`; CI run `47082996800` passed Ruff, 539 pytest tests, browser acceptance and local Supabase Phase 0/P6 acceptance. New regression covers immediate startup, periodic and graceful-shutdown heartbeats. Live Whisper query returned zero heartbeat rows; owner-controlled GPU worker and approved reachable API remain required for runtime acceptance. |
 | P0-11 | Partial | Web main CI `46865456461` passed lint/typecheck/build/Playwright; iOS main CI `46891269015` passed Xcode build. Authenticated two-user API/browser acceptance and physical iPhone integration remain. |
 | P0-12 | Partial | Local recovery markers and JVM tests exist; force-stop/process-crash and interrupted MediaRecorder recovery need device acceptance. |
-| P0-22 | Partial | iOS hardening is merged; Keychain session storage is device-only; iOS main CI `46891269015` passed. Physical iPhone recovery/security and cross-platform parity remain. |
+| P0-22 | Partial | iOS PR #14 merged as `b7d6e9d`; CI `47083769459` passed Swift syntax, Info.plist validation, the new security invariant guard and Xcode Simulator build. Physical iPhone recovery/security and cross-platform parity remain. |
 | P0-09 / P0-13 / P0-17 / P0-21 / P1-32 | Implemented | Existing implementation and evidence retained in the canonical inventory. |
 | P5-20 | Partial | DNS-pinned HTTPS webhook implementation and local TLS/HMAC/idempotency/SSRF/retry tests are merged; API main CI `46865840329` passed. Public DNS/TLS delivery acceptance requires a user-approved receiver URL and synthetic event. |
 
