@@ -10,7 +10,7 @@ Implemented in all three client repositories. CI passed for all three implementa
 | iOS | Duration-aware playback and seek slider using AVPlayer | [meeting-intelligence-ios #17](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/17) | Passed | Open draft; not merged or deployed |
 | Web | Native audio controls and signed-link expiry recovery | [meeting-intelligence-web #28](https://github.com/SaurabhT2/meeting-intelligence-web/pull/28) | Passed | Open draft; not merged or deployed |
 
-The API already provides owner-authenticated short-lived signed audio URLs. Android and iOS refresh the URL by requesting it again; Web presents a recovery message when the current link fails. No production data or deployment was touched.
+The API already provides owner-authenticated short-lived signed audio URLs. Android and iOS refresh the URL by requesting it again; Web presents a recovery message when the current link fails. CI is green, but playback/seek acceptance with real recordings on physical devices and a browser remains outstanding. No production data or deployment was touched.
 
 ## Wave 2
 
