@@ -19,7 +19,15 @@ The API already provides owner-authenticated short-lived signed audio URLs. Andr
 | P1-07 multilingual transcription and language detection | Automatic language detection regression tests for Hindi, Marathi and English; offline WER/language-accuracy benchmark harness | [API #23](https://github.com/SaurabhT2/meeting-intelligence-api/pull/23) | Requires consent-cleared Hindi, Marathi, Hinglish and English audio plus human-reviewed references; benchmark has not been run on real samples |
 | P1-08 speaker diarisation | Added overlap-attribution regression test and an RTTM-based DER evaluation harness; optional pyannote adapter and speaker display/correction paths already exist across clients | [API #23](https://github.com/SaurabhT2/meeting-intelligence-api/pull/23) | Requires authorized access to the gated pyannote model and annotated multi-speaker recordings; diarization remains disabled by default |
 | P2-13 alternative ASR adapters | Added local whisper.cpp provider behind the registry, worker adapter, opt-in settings and provider contract tests; Faster-Whisper remains default | [API #23](https://github.com/SaurabhT2/meeting-intelligence-api/pull/23) | Requires a local whisper-cli binary/model and real-audio comparison; no model weights or hosted provider are bundled |
-| P2-27 completion/failure notifications | Owner-scoped, deduplicated terminal inbox events; retryable failures do not notify; optional FCM HTTP v1 sender; iOS inbox added while Android/Web inboxes already existed | [API #23](https://github.com/SaurabhT2/meeting-intelligence-api/pull/23), [iOS #18](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/18) | API CI pending at time of this tracker update; iOS CI passed. Live FCM requires owner-provided project/service-account credentials, push opt-in and a non-production Android device |
+| P2-27 completion/failure notifications | Owner-scoped, deduplicated terminal inbox events; retryable failures do not notify; optional FCM HTTP v1 sender; iOS inbox added while Android/Web inboxes already existed | [API #23](https://github.com/SaurabhT2/meeting-intelligence-api/pull/23), [iOS #18](https://github.com/SaurabhT2/meeting-intelligence-ios/pull/18) | API CI run `47353991942` passed after fixing UUID serialization in terminal notification payloads; iOS PR #18 CI run `47332964059` passed. Live FCM requires owner-provided project/service-account credentials, push opt-in and a non-production Android device |
+
+## Latest CI reconciliation
+
+- API PR #23 run `47353991942` passed quality/tests, browser acceptance, local Phase 0 security acceptance and local P6 acceptance after UUID-safe notification serialization.
+- iOS notification inbox PR #18 run `47332964059` passed.
+- P2-13's local whisper.cpp adapter is implemented and covered by provider contract tests; actual local binary/model execution remains an owner-workstation acceptance gate.
+- P2-27 terminal notifications are implemented and tested; authenticated inbox delivery remains a runtime gate.
+- P5-12 FCM sender and Android token lifecycle code are implemented; live push remains gated on owner-provided credentials and a non-production device.
 
 ## Controls and constraints
 
