@@ -5,7 +5,7 @@ Source: canonical [master feature inventory](master-feature-inventory.csv), 173 
 | Phase | Total | Implemented | Partial | Pending | Deferred | Unverified | Not implemented |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Phase 0 | 22 | 9 | 13 | 0 | 0 | 0 | 0 |
-| Phase 1 | 35 | 25 | 8 | 2 | 0 | 0 | 0 |
+| Phase 1 | 35 | 25 | 9 | 1 | 0 | 0 | 0 |
 | Phase 2 | 39 | 25 | 6 | 8 | 0 | 0 | 0 |
 | Phase 3 | 19 | 8 | 6 | 3 | 2 | 0 | 0 |
 | Phase 4 | 26 | 25 | 0 | 0 | 0 | 0 | 1 |
@@ -145,7 +145,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P1-32 | Speakers unavailable message | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-33 | Language-picker limitation | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-34 | Client job cancellation | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P1-35 | Split MainActivity into per-screen files | **Pending** | Awaiting: Refactoring and regression checks |
+| P1-35 | Split MainActivity into per-screen files | **Partial** | Sign-in screen extracted to `SignInScreen.kt`; remaining screens and regression verification are pending |
 
 ### Phase 2 — 39 features
 
