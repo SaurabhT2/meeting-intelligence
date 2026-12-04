@@ -1,17 +1,17 @@
 # Phase-wise feature status
 
-Source: canonical [master feature inventory](master-feature-inventory.csv), 173 feature rows. Reconciled against all four platform `main` branches on 3 Dec 2026. This dashboard is regenerated from that CSV; update the canonical inventory first, then regenerate this derived view.
+Source: canonical [master feature inventory](master-feature-inventory.csv), 173 feature rows. Reconciled against the five repository `main` branches on 5 Dec 2026. This dashboard is regenerated from that CSV; update the canonical inventory first, then regenerate this derived view.
 
 | Phase | Total | Implemented | Partial | Pending | Deferred | Unverified | Not implemented |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Phase 0 | 22 | 9 | 13 | 0 | 0 | 0 | 0 |
-| Phase 1 | 35 | 25 | 9 | 1 | 0 | 0 | 0 |
-| Phase 2 | 39 | 25 | 6 | 8 | 0 | 0 | 0 |
-| Phase 3 | 19 | 8 | 6 | 3 | 2 | 0 | 0 |
+| Phase 1 | 35 | 25 | 10 | 0 | 0 | 0 | 0 |
+| Phase 2 | 39 | 26 | 6 | 7 | 0 | 0 | 0 |
+| Phase 3 | 19 | 8 | 7 | 2 | 2 | 0 | 0 |
 | Phase 4 | 26 | 25 | 0 | 0 | 0 | 0 | 1 |
 | Phase 5 | 22 | 13 | 9 | 0 | 0 | 0 | 0 |
 | Phase 6 | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
-| **Total** | **173** | **112** | **45** | **13** | **2** | **0** | **1** |
+| **Total** | **173** | **113** | **48** | **9** | **2** | **0** | **1** |
 
 ## Wave 1 closure update (3 Dec 2026)
 
@@ -99,7 +99,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P0-15 | Feature flags and release configuration | **Implemented** | API direct-bypass tests reject disabled upload/transcription/notes/assistant endpoints; Android/Web wiring and iOS PR #12 (`f6e8c1d`) are merged; iOS build passed. Authenticated runtime flag-flip smoke remains optional release verification. |
 | P0-16 | Record Phase 0 decisions | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P0-17 | Documentation matches code | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P0-18 | Scheduler v2 and VRAM measurement | **Partial** | Awaiting: GPU semaphore, strict priority and measured VRAM contention controls |
+| P0-18 | Scheduler v2 and VRAM measurement | **Partial** | Priority scheduler, strict ordering, GPU semaphore and VRAM sampler implemented; target-GPU measurement and contention benchmark remain |
 | P0-19 | Server-side live-chunk retention | **Partial** | API PR #18 (`a0ebe91`) and Android PR #13 (`184c311`) wire owner-validated final-transcript marking through offline sync; API and Android CI passed. Await 24-hour retention and production runtime acceptance; cleanup remains disabled. |
 | P0-20 | Golden-meeting evaluation set | **Partial** | Awaiting: Ten synthetic text-only fixtures exist; add consent-cleared/synthetic audio and approve languages plus human-review annotations before ASR-quality gates |
 | P0-21 | Parity scorecard baseline | **Implemented** | Owner-approved scoring standard and first 173-feature × Android/Web/iOS evidence matrix are committed. P0-03 and P0-14 automatic Red overrides are now closed; the weighted baseline remains a historical snapshot and must be recalculated against current active-repository evidence before release. |
@@ -139,13 +139,13 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P1-26 | Optional Shared GPU processing | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-27 | Optional cloud processing with consent | **Partial** | Awaiting: Separate cloud-model routing and consent decision |
 | P1-28 | Authentication, isolation, encryption and RLS | **Partial** | Read-only Supabase audit found 55/55 public tables RLS-enabled, a private audio bucket and no direct anon SELECT grants; leaked-password protection remains disabled and broader adversarial/provider encryption verification is open. See [P1-28 security assessment](p1-28-security-assessment.md). |
-| P1-29 | Retention and live-chunk cleanup | **Pending** | Awaiting: Server-side cleanup and retention acceptance |
+| P1-29 | Retention and live-chunk cleanup | **Partial** | Live-chunk retention worker, guarded terminal-session cleanup and orphan cleanup implemented; non-production acceptance remains |
 | P1-30 | Recording integrity and idempotent sync | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-31 | Generalised notes contract | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-32 | Speakers unavailable message | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-33 | Language-picker limitation | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-34 | Client job cancellation | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P1-35 | Split MainActivity into per-screen files | **Partial** | Sign-in screen extracted to `SignInScreen.kt`; remaining screens and regression verification are pending |
+| P1-35 | Split MainActivity into per-screen files | **Partial** | Sign-in, overview and live transcript components extracted; Transcribe and remaining screen/navigation extraction plus green Android CI remain |
 
 ### Phase 2 — 39 features
 
@@ -174,7 +174,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P2-19 | Built-in summary templates | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-20 | Multiple summaries per recording | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-21 | User-created templates | **Implemented** | None for implementation/CRUD acceptance. P2-02/03 participant metadata and cross-client filters are separate feature rows and are not prerequisites for custom template CRUD. |
-| P2-22 | Template auto-detection with override | **Pending** | Awaiting: Classifier and manual override |
+| P2-22 | Template auto-detection with override | **Implemented** | Merged to Android main in PR #23 (`dc1f568`); deterministic local suggestions, explicit override and ambiguity tests are present |
 | P2-23 | 1:1, sales, interview and project templates | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-24 | Stand-up, lecture, SOAP, customer and leadership templates | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P2-25 | Human notes combined with AI notes | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
@@ -216,7 +216,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P3-15 | Retrieval permissions and isolation | **Implemented** | API PR #17 and PR #19 merged; cross-owner Q&A, assistant-job, vector-chunk and saved-answer negative tests passed all four CI jobs in run `46865437591`. |
 | P3-16 | Evaluation harness | **Partial** | Awaiting: Golden-meeting evaluation harness |
 | P3-17 | Prompt versioning and output validation | **Implemented** | None for implementation slice; future prompt changes require comparison against a reviewed golden-meeting evaluation set. |
-| P3-18 | Interactive job priority | **Pending** | Awaiting: Phase 0 scheduler priority work |
+| P3-18 | Interactive job priority | **Partial** | Strict interactive job priority is implemented and tested in the API scheduler; target-GPU latency/VRAM acceptance remains under P0-18 |
 | P3-19 | Optional cloud model | **Pending** | Awaiting: Explicit Phase 0 decision and consent model |
 
 ### Phase 4 — 26 features
@@ -274,12 +274,12 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P5-14 | Email integration | **Partial** | Awaiting: Provider OAuth and approved email sending |
 | P5-15 | Task manager integration | **Partial** | Awaiting: Working task/project provider adapters |
 | P5-16 | CRM integration | **Partial** | Awaiting: One working CRM connector |
-| P5-17 | Approved follow-up execution | **Partial** | Awaiting: Android adds expiry-aware approve/reject controls with optional reason; the server remains authoritative. Live API execution and approved external follow-up acceptance remain |
+| P5-17 | Approved follow-up execution | **Partial** | Android expiry-aware approve/reject controls and optional rejection reason are implemented; authenticated non-production API execution acceptance remains |
 | P5-18 | Automatic commitment carry-forward | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P5-19 | ICS export and reminders | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P5-20 | Webhooks and external API | **Partial** | Await a controlled public HTTPS receiver endpoint and approved synthetic test event for end-to-end production DNS/TLS/signature/idempotency/retry validation. |
 | P5-21 | MCP server | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P5-22 | Approval, audit and rollback | **Partial** | Awaiting: Android adds per-action audit trail, execution-attempt visibility and rollback proposals requiring a reason and idempotency key; rollback still requires approval. Actual rollback execution and failure-recovery acceptance remain |
+| P5-22 | Approval, audit and rollback | **Partial** | Android audit/attempt history and reason-bound rollback proposal with idempotency key are implemented; live rollback/failure-recovery acceptance remains |
 
 ### Phase 6 — 10 features
 
