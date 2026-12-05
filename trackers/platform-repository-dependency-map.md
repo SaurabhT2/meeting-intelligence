@@ -10,7 +10,7 @@
 | iOS client | [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | Native capture, upload, transcript and notes workspace | Client application |
 | Web client | [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | Browser workspace and cross-meeting intelligence UI | Client application |
 | Backend | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | Authenticated APIs, queue contracts, job persistence, Supabase integration and authorization | Shared control/data API; no local worker process is assumed to run inside the API deployment |
-| Local execution runtime | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | Windows worker, Faster-Whisper GPU transcription, optional diarization and optional Ollama notes processing | Owner-controlled workstation; claims and processes approved Supabase jobs |
+| Local inference runtime | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | Windows Faster-Whisper/GPU transcription and optional local pyannote diarization | Owner-controlled workstation; API-brokered tasks and signed URLs; no direct Supabase credentials |
 | Central governance | [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | Roadmap, canonical feature inventory, architecture, acceptance evidence and release governance | Documentation and tracker only; not a runtime service |
 
 The platform therefore has **five implementation repositories plus one central governance repository**. The 173-feature product inventory remains the same; adding the Local Agent changes repository ownership/dependency visibility, not the feature denominator.
@@ -39,17 +39,20 @@ meeting-intelligence-api  <---->  Supabase
         |                         jobs, private audio,
         |                         transcripts, notes, metadata
         |
-        | queue contract / durable job state
+        | authenticated task broker + signed audio URLs
         v
 meeting-intelligence-local-agent (Windows host)
         |-- Faster-Whisper transcription (GPU)
         |-- optional pyannote diarization
-        |-- optional Ollama notes generation
         |
-        +---- results and job state ----> API / Supabase ----> clients
+        +---- inference result + lease heartbeat ----> API / Supabase ----> clients
+
+API-side local worker runner (separate process)
+        |-- Ollama meeting notes
+        +-- assistant Q&A / embeddings
 ```
 
-The Local Agent is a **runtime execution dependency**, not another client application and not a replacement for the API. The API remains responsible for authenticated public operations and authorization. Supabase remains the queue, private audio store and persistence layer. The Local Agent uses its server-side credential only from the owner-controlled host to claim and process background work.
+The Local Agent is a **runtime execution dependency**, not another client application and not a replacement for the API. The API is the control plane for queue claims, leases, retries, signed URLs and persistence. Supabase remains the data plane. The Local Agent has no Supabase credentials and performs only local inference; the separate API-side local worker runner continues to execute Ollama notes and assistant workflows.
 
 ## Feature dependency mapping
 
