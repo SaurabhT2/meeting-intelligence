@@ -22,8 +22,8 @@ The platform therefore has **five implementation repositories plus one central g
 | meeting-intelligence-android | `main` | `bf4934f155b47696af403818b86864bd47c348f4` |
 | meeting-intelligence-ios | `main` | `5e16fa5f8af06be9c9d2eaf4c64ddf1b6caaff49` |
 | meeting-intelligence-web | `main` | `c6bc39ee4e0f7d34205c72453c7a6460030290a8` |
-| meeting-intelligence-api | `main` | `00a3993d91646b4fb278e96540976a9285ca7815` |
-| meeting-intelligence-local-agent | `main` | `b8fe819b27640f94839952bb4061b4cf8b7b0bd2` |
+| meeting-intelligence-api | `main` | `dfeafc54cfd7939e7ea4fdd86e3b37af77f43b06` |
+| meeting-intelligence-local-agent | `main` | `e3a91a5fb5ba5588c981801231539119dec54867` |
 | meeting-intelligence | `main` | updated by this tracker reconciliation |
 
 This is a branch/HEAD audit, not a fresh CI or production-health certification. No CI result, deployment, hosted Supabase migration or release acceptance is inferred from a branch existing on `main`.
