@@ -1,6 +1,6 @@
 # Phase-wise feature status
 
-Source: canonical [master feature inventory](master-feature-inventory.csv), 173 feature rows. Reconciled against the five implementation repositories plus the central documentation repository (six repositories total), all on `main`, on 5 Dec 2026. See [platform repository and feature dependency map](platform-repository-dependency-map.md). The CSV retains 173 feature rows and now includes inferred primary implementation repository, dependency repositories and a conservative end-to-end verification status. This dashboard is derived from that CSV; update the canonical inventory first, then regenerate this view.
+**Generated view — read-only.** Source of truth: [Master Engineering Tracker](master-engineering-tracker.csv), 173 feature rows. Update the CSV first and regenerate this dashboard; do not edit feature status here. Reconciled against the five implementation repositories plus the central documentation repository (six repositories total), all on `main`, on 5 Dec 2026. See [platform repository and feature dependency map](platform-repository-dependency-map.md). The CSV retains 173 feature rows and now includes inferred primary implementation repository, dependency repositories and a conservative end-to-end verification status. This dashboard is derived from that CSV; update the canonical inventory first, then regenerate this view.
 
 | Phase | Total | Implemented | Partial | Pending | Deferred | Unverified | Not implemented |
 |---|---:|---:|---:|---:|---:|---:|---:|
