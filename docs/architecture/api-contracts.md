@@ -34,6 +34,10 @@ Base prefix: `/api/v1`
 | GET | `/api/v1/meetings/{meeting_id}/notes/jobs/{job_id}` | Poll an owner-scoped meeting-notes job |
 | GET | `/api/v1/meetings/{meeting_id}/notes` | Retrieve latest persisted meeting notes |
 
+## Local Agent task broker (machine-to-API contract)
+
+The Windows Local Agent is not a public client. It authenticates with `X-Local-Agent-Token` and uses `GET /api/v1/local-worker/health`, `POST /api/v1/local-worker/claim`, `POST /api/v1/local-worker/heartbeat`, `POST /api/v1/local-worker/complete`, `POST /api/v1/local-worker/fail`, and `POST /api/v1/local-worker/status`. Claim responses contain only the local inference payload and an expiring signed audio URL. The API validates worker leases and persists all state transitions. `FEATURE_SHARED_GPU_TRANSCRIPTION_ENABLED` gates batch claims; `FEATURE_LIVE_TRANSCRIPTION_ENABLED` gates live-chunk claims. The dedicated token is stored only in API and owner-controlled Local Agent configuration; never in client apps or this public repository.
+
 ## Authentication and ownership
 
 All meeting and transcription endpoints require `Authorization: Bearer <Supabase access token>`. The API verifies signature, issuer, audience, expiry, and subject. The service-role key is server-side only. API reads and writes are owner-scoped. RLS remains enabled.
@@ -44,7 +48,7 @@ Meeting notes are an explicit action from either Android or web. `POST /api/v1/m
 
 Clients poll `GET /api/v1/meetings/{meeting_id}/notes/jobs/{job_id}` or query `GET /api/v1/meetings/{meeting_id}/notes/status`. Once the job is succeeded, clients retrieve the shared artifact through `GET /api/v1/meetings/{meeting_id}/notes`. Both applications therefore read the same persisted `meeting_artifacts` record. A notes job is completed in the same database transaction that writes its artifact; a succeeded job cannot be visible before the notes have been saved.
 
-The Vercel API does not call back into a workstation or hold a synchronous request open to an LLM. The PC's persistent local agent polls the queue, loads the transcript and timestamped segments from Supabase, calls the local OpenAI-compatible Ollama endpoint, validates the structured JSON against the notes schema, and persists the artifact. The queue uses leases, heartbeats and bounded retries. If the PC is offline, the job remains queued until the local agent starts again.
+The Vercel API does not call back into a workstation or hold a synchronous request open to an LLM. Meeting-notes and assistant Q&A remain API-owned local-model workflows, executed by the separate API-side worker runner against the local OpenAI-compatible Ollama endpoint. The API creates and owns durable jobs, leases, heartbeats, bounded retries and result persistence. These workflows are separate from the Windows Local Agent, which now handles only local Whisper inference and optional diarization through the dedicated Local Agent task broker.
 
 For this Windows/WSL2 setup, the one-command launcher connects the WSL worker to Ollama running on Windows through a private relay bound to the WSL host-gateway interface. Ollama itself remains on Windows localhost. No Cloudflare tunnel, public model endpoint, or inbound internet port is needed. The default model is `qwen2.5:7b`; it must already be installed in Ollama. The launcher writes the private worker URL/model configuration and does not expose the model API key to Android or web clients.
 
