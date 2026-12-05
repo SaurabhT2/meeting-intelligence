@@ -47,15 +47,17 @@ Snapshot date: **2026-12-05**. Counts verified directly against all 173 rows in 
 
 **Important reconciliation note:** an older workbook summary tab reports 23 Automated / 34 Being automated / 533 Not automated. The row-level 590-scenario CSV imported here contains 30 / 148 / 412. The row-level CSV is preserved unchanged and the discrepancy is recorded in [tracker notes](trackers/README.md). Reconcile the workbook summary before using its aggregate counts.
 
-## Main-branch CI snapshot — 3 December 2026
+## Main-branch CI snapshot — 5 December 2026
 
 | Platform | Main commit | Latest main CI | Result |
 |---|---|---|---|
-| Android | `9fefcc269caf4f68b1c118cf275eac84a8cc2c48` | [46868137068](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46868137068) | Hosted build passed; trusted emulator acceptance remains queued |
-| iOS | `c449ce9277968961af2d05cf8a1ac6c228901d9d` | [46891269015](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46891269015) | Build passed |
-| Web | `76f0d7846f6174d7b0de14d2febaff28b986a8b3` | [46865456461](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46865456461) | Lint, typecheck, production build and Playwright passed |
-| API | `c6e1308e0b5859404940c7b58c80b8b0db70e0ba` | [46865840329](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46865840329) | Quality/tests, local Supabase Phase 0/P6 and Web browser acceptance passed; optional two-hour expiry soak skipped on this push |
+| Android | `bf4934a` (current main) | [47490167713](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/47490167713) | Latest run failed; separate investigation remains open |
+| iOS | `5e16fa` (current main) | [47395228759](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/47395228759) | Passed |
+| Web | `c6bc39` (current main) | [47388666778](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/47388666778) | Passed |
+| API | `2c0f1a360edc7c8571ac7f2918eb790bd7872f44` | [47499504389](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/47499504389) | 590 quality tests, lint/format, browser and P6 acceptance passed; Phase 0 acceptance is running; P0-03 soak skipped |
+| Windows Local Agent | `e3a91a5fb5ba5588c981801231539119dec54867` | [47499091773](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/47499091773) | Passed; 88 tests and lint/format passed |
 
+CI results are commit-specific and do not replace physical-device, production or real-data acceptance. The Local Agent 2.0/API broker source is on `main`, but production cutover remains blocked on API token/feature-flag configuration and deployment of the existing API project. No Vercel deployment was triggered.
 Android's latest main workflow is not fully complete until the queued emulator job runs. CI results are scoped to their configured checks and do not replace physical-device, production or real-data acceptance.
 
 ## Governance rules
