@@ -1,11 +1,16 @@
-# Archived tracker inputs and dated reports
+# Tracker archive
 
-These files are preserved for auditability after consolidation on 5 December 2026. They are not live trackers and must not be edited as sources of truth.
+Historical source files and dated evidence snapshots retained for auditability. These files are **not live status sources**. The only operational product-status source is [../product-status-register.md](../product-status-register.md).
 
-Use the four canonical registers linked from [../README.md](../README.md):
-- Master Engineering Tracker
-- Automation Traceability Register
-- Platform Parity Register
-- Security and Compliance Register
+## Superseded live registers archived on 5 December 2026
 
-The phase-wise dashboard remains at [../phase-wise-status.md](../phase-wise-status.md) as a generated, read-only view. Architecture and dependency topology remain in [../platform-repository-dependency-map.md](../platform-repository-dependency-map.md).
+- `automation-traceability-register-2026-12-05.csv`
+- `master-engineering-tracker-2026-12-05.csv`
+- `phase-wise-status-2026-12-05.md`
+- `platform-parity-register-2026-12-05.csv`
+- `platform-parity-register-2026-12-05.md`
+- `platform-repository-dependency-map-2026-12-05.md`
+- `repository-inventory-2026-12-05.csv`
+- `security-compliance-register-2026-12-05.md`
+
+Earlier source inventories, classifications, proposals and execution reports remain archived below. Do not update archived files; update the Product Status Register instead.
