@@ -1,27 +1,32 @@
 # Repository map
 
-**Verified:** 3 December 2026. Repository names, default branches and commit heads were read directly from GitHub.
+**Verified:** 5 December 2026. Repository names, default branches and current branch heads were read directly from GitHub.
 
-## Active code repositories
+## Active implementation repositories
 
-| Platform | Repository | Active branch | Main HEAD | Latest main CI | Result / remaining validation |
-|---|---|---|---|---|---|
-| Android | [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `main` | `9fefcc269caf4f68b1c118cf275eac84a8cc2c48` | [46868137068](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/46868137068) | Hosted build passed; self-hosted emulator acceptance is queued. Physical-device and supported-OS matrix remain. |
-| iOS | [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `main` | `c449ce9277968961af2d05cf8a1ac6c228901d9d` | [46891269015](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46891269015) | Xcode build passed. Physical-device acceptance remains. |
-| Web | [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `main` | `76f0d7846f6174d7b0de14d2febaff28b986a8b3` | [46865456461](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46865456461) | Lint, typecheck, production build and Playwright browser acceptance passed. Authenticated production/runtime acceptance remains separate. |
-| API | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `main` | `c6e1308e0b5859404940c7b58c80b8b0db70e0ba` | [46865840329](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46865840329) | Quality/tests, local Supabase Phase 0 security, P6 location and Web browser acceptance passed. The optional two-hour expiry soak is skipped on this main push; prior dedicated local soak evidence is recorded in the feature inventory. |
+| Platform / role | Repository | Active branch | Main HEAD | Status |
+|---|---|---|---|---|
+| Android client | [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `main` | `bf4934f155b47696af403818b86864bd47c348f4` | Active implementation repository |
+| iOS client | [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `main` | `5e16fa5f8af06be9c9d2eaf4c64ddf1b6caaff49` | Active implementation repository |
+| Web client | [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `main` | `c6bc39ee4e0f7d34205c72453c7a6460030290a8` | Active implementation repository |
+| Backend API | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `main` | `00a3993d91646b4fb278e96540976a9285ca7815` | Active implementation repository |
+| Windows local execution runtime | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | `main` | `b8fe819b27640f94839952bb4061b4cf8b7b0bd2` | Active implementation repository; GPU worker and optional local inference |
 
 ## Central documentation repository
 
 - [SaurabhT2/meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence)
 - Default branch: `main`.
 - Role: cross-platform roadmap, canonical feature/test trackers, architecture, decisions, CI evidence and release governance.
-- This repository also currently has only `main`.
+- This repository is documentation/governance, not a runtime service.
 
-## Branch policy
+The project therefore has **five implementation repositories and one central documentation repository (six repositories total)**.
 
-- The five repositories (four code repositories plus this central documentation repository) are consolidated to **one branch each: `main`**.
-- Do not recreate long-lived feature branches. Use reviewed, short-lived pull requests only when a task requires isolated review; delete them after merge.
-- Keep platform implementation details in the owning code repository. Keep cross-platform roadmap, feature status, test traceability and governance in this central repository.
+## Branch policy and verification boundary
+
+- All six repositories were checked directly and each currently exposes only `main`.
+- Do not recreate long-lived feature branches. Keep implementation work on `main` as requested; use only reviewed, short-lived pull requests if a task requires isolated review, and remove them after merge.
+- Keep platform implementation details in the owning implementation repository. Keep cross-platform roadmap, feature status, dependency mapping, test traceability and governance in the central repository.
+- The Local Agent is a runtime execution component, not a sixth client. It consumes eligible Supabase jobs and returns processing results through the API/data plane.
+- The GitHub Actions runner installed under the Local Agent host directory is separate test infrastructure registered to the Android repository; it is not the transcription worker.
 - Feature implementation status is not release status. Physical-device, authenticated runtime, production deployment, real-data quality and user acceptance gates remain separately tracked.
-- No Vercel preview or production deployment is implied by this repository map.
+- No Vercel preview or production deployment was created as part of this documentation reconciliation.
