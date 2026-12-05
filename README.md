@@ -2,12 +2,13 @@
 
 **Project-wide documentation, roadmap, feature inventory and test governance.**
 
-This repository is the central documentation hub for the four Meeting Intelligence codebases. It is currently public, as explicitly requested by the project owner. Do not place credentials, secrets, private recordings, transcripts, customer data or personal data here.
+This repository is the central documentation hub for the five Meeting Intelligence implementation repositories. It is currently public, as explicitly requested by the project owner. Do not place credentials, secrets, private recordings, transcripts, customer data or personal data here.
 
 ## Start here
 
 - [Combined Product Plan and Roadmap v3.0](docs/product/combined-product-plan-v3.md)
 - [Repository map and active branch snapshot](docs/architecture/repository-map.md)
+- [Platform repository and feature dependency map](trackers/platform-repository-dependency-map.md)
 - [System architecture](docs/architecture/system-architecture.md)
 - [API contracts](docs/architecture/api-contracts.md)
 - [Data flows and privacy](docs/architecture/data-flows-and-privacy.md)
@@ -27,14 +28,14 @@ This repository is the central documentation hub for the four Meeting Intelligen
 
 ## Current tracker snapshot
 
-Snapshot date: **2026-12-03**. Counts verified directly against all 173 rows in `trackers/master-feature-inventory.csv`; these are implementation-status counts, not a claim that all work has passed acceptance.
+Snapshot date: **2026-12-05**. Counts verified directly against all 173 rows in `trackers/master-feature-inventory.csv`; these are implementation-status counts, not a claim that all work has passed acceptance.
 
 | Inventory | Count / status |
 |---|---:|
 | Roadmap features, Phases 0–6 | 173 |
-| Feature status: Implemented | 112 |
-| Feature status: Partial | 45 |
-| Feature status: Pending | 13 |
+| Feature status: Implemented | 113 |
+| Feature status: Partial | 48 |
+| Feature status: Pending | 9 |
 | Feature status: Unverified | 0 |
 | Feature status: Deferred | 2 |
 | Feature status: Not implemented | 1 |
@@ -69,4 +70,4 @@ Android's latest main workflow is not fully complete until the queued emulator j
 
 ## Code repositories
 
-The four active code repositories are [Android](https://github.com/SaurabhT2/meeting-intelligence-android), [iOS](https://github.com/SaurabhT2/meeting-intelligence-ios), [Web](https://github.com/SaurabhT2/meeting-intelligence-web) and [API](https://github.com/SaurabhT2/meeting-intelligence-api). All four currently have only `main`; see the [verified repository map](docs/architecture/repository-map.md).
+The five active implementation repositories are [Android](https://github.com/SaurabhT2/meeting-intelligence-android), [iOS](https://github.com/SaurabhT2/meeting-intelligence-ios), [Web](https://github.com/SaurabhT2/meeting-intelligence-web), [API](https://github.com/SaurabhT2/meeting-intelligence-api) and [Windows Local Agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent). The central documentation repository is this repository. All six repositories currently have only `main`; see the [verified repository map](docs/architecture/repository-map.md) and [feature dependency map](trackers/platform-repository-dependency-map.md).
