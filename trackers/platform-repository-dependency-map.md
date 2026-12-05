@@ -22,7 +22,7 @@ The platform therefore has **five implementation repositories plus one central g
 | meeting-intelligence-android | `main` | `bf4934f155b47696af403818b86864bd47c348f4` |
 | meeting-intelligence-ios | `main` | `5e16fa5f8af06be9c9d2eaf4c64ddf1b6caaff49` |
 | meeting-intelligence-web | `main` | `c6bc39ee4e0f7d34205c72453c7a6460030290a8` |
-| meeting-intelligence-api | `main` | `dfeafc54cfd7939e7ea4fdd86e3b37af77f43b06` |
+| meeting-intelligence-api | `main` | `2c0f1a360edc7c8571ac7f2918eb790bd7872f44` |
 | meeting-intelligence-local-agent | `main` | `e3a91a5fb5ba5588c981801231539119dec54867` |
 | meeting-intelligence | `main` | updated by this tracker reconciliation |
 
