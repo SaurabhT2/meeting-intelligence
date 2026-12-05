@@ -6,17 +6,17 @@
 - `parity-scorecard-proposal.md`: proposed P0-21 platform parity dimensions, weights, evidence scale and status bands; requires product-owner approval before any baseline is scored.
 - `wave-1-execution-status.md`: approved Wave 1 execution order, feature-by-feature progress, explicit dependencies, open acceptance gates and linked implementation PRs.
 
-- `master-feature-inventory.csv`: 173 feature rows (Phases 0–6), now including a row-level **Dependency / blocked on** field for every status. Its initial import lineage is API repository `docs/phase0-6-feature-inventory.csv`, historical branch `feature/phase0-foundation-closure`, commit `6084ca3fd645f8e9f69054bbef75b270cf3dd8bf`, blob `20afe2e9bc3cb71f29e942b505cb6959f213072b`. Reconciled on 1–3 Dec 2026 against consolidated platform main branches and recorded acceptance evidence.
+- `master-feature-inventory.csv`: 173 feature rows (Phases 0–6), including row-level **Dependency / blocked on**, inferred **Primary implementation repository**, inferred **Dependency repositories**, and conservative **End-to-end verification status** fields. Its initial import lineage is API repository `docs/phase0-6-feature-inventory.csv`, historical branch `feature/phase0-foundation-closure`, commit `6084ca3fd645f8e9f69054bbef75b270cf3dd8bf`, blob `20afe2e9bc3cb71f29e942b505cb6959f213072b`. Reconciled on 1–3 Dec 2026 against consolidated platform main branches and recorded acceptance evidence.
 - `automation-590-scenario-traceability.csv`: 590 scenario rows, originally imported from Android repository `docs/android-p0-6-590-scenario-traceability.csv`, historical branch `test/android-phase-wise-feature-coverage`, commit `7d0014a1181777be4cf9da93e1bdea6cd87551eb`, blob `0e6b5d7168c7eb90a86e99529c1b617c2da9796c`. Current-main mapping fields were added on 3 Dec 2026; historical source columns are preserved.
 
 The source branches and repository names in these lineage references are historical provenance only; those branches have since been retired in the main-only consolidation. Current code evidence must be checked against the active repository names and main heads in [repository-map.md](../docs/architecture/repository-map.md).
 
-## Current row-level counts — reconciled 3 Dec 2026
+## Current row-level counts — reconciled 5 Dec 2026
 
 Feature inventory: **173 unique feature IDs** across Phases 0–6. The phase-wise table is derived from the row-level CSV and all 173 rows have exactly one valid implementation status.
-- Implemented: 112
-- Partial: 45
-- Pending: 13
+- Implemented: 113
+- Partial: 48
+- Pending: 9
 - Deferred: 2
 - Unverified: 0
 - Not implemented: 1
@@ -45,7 +45,7 @@ The stage-level delivery CSV retains the original cohort of 65 features that ent
 
 ## Main-branch integration and CI status — verified 3 Dec 2026
 
-All four platform repositories are consolidated to `main` only. The following heads and CI runs were checked directly on GitHub on 3 December 2026.
+All five implementation repositories are consolidated to `main` only; the central documentation repository is also `main` only. The following heads and CI runs were checked directly on GitHub on 3 December 2026.
 
 | Repository | Main commit | Latest main CI | Result and remaining validation |
 |---|---|---|---|
@@ -54,7 +54,7 @@ All four platform repositories are consolidated to `main` only. The following he
 | Web | `76f0d7846f6174d7b0de14d2febaff28b986a8b3` | [46865456461](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/46865456461) | Lint, typecheck, production build and Playwright browser acceptance passed. |
 | API | `c6e1308e0b5859404940c7b58c80b8b0db70e0ba` | [46865840329](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/46865840329) | Quality/tests, local Supabase Phase 0 security, local P6 acceptance and Web browser functional acceptance passed. The dedicated two-hour expiry soak is skipped on this main push; its separate successful local acceptance evidence remains recorded in the canonical feature inventory. |
 
-The central `meeting-intelligence` documentation repository also has only `main`. No feature branches remain in the five-repository project set.
+The central `meeting-intelligence` documentation repository also has only `main`. The six-repository project set therefore has one branch per repository.
 
 CI evidence is scoped to the jobs shown. Android emulator/device acceptance, iOS physical-device acceptance, production runtime health and real-meeting AI quality are not inferred from green hosted build jobs. No Vercel preview or production deployment was triggered.
 
@@ -236,3 +236,7 @@ The historical audit covered **26 Partial features** across Phases 3–6. The cu
 - iOS [46691570760](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/46691570760): post-merge build passed; this is not physical-device acceptance.
 
 No application production deployment is claimed. Hosted Supabase schema migration status is recorded separately from application deployment. No Vercel deployment was triggered.
+
+## 5 Dec 2026 Local Agent reconciliation
+
+The Windows Local Agent is now included as the fifth implementation repository alongside Android, iOS, Web and API. The central documentation repository remains the sixth project repository. All six were checked on GitHub and each currently has only `main`. The Local Agent is the durable queue-processing runtime for Faster-Whisper GPU transcription and optional diarization/notes processing; the Samvad GitHub Actions runner installed under the same host directory is separate CI infrastructure. See [platform-repository-dependency-map.md](platform-repository-dependency-map.md) for the feature-level dependency matrix, current compatibility gaps and explicit unconfirmed mappings.
