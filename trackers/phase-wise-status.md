@@ -145,7 +145,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P1-32 | Speakers unavailable message | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-33 | Language-picker limitation | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-34 | Client job cancellation | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P1-35 | Split MainActivity into per-screen files | **Partial** | Sign-in, overview/live transcript, Transcribe, History, Ask meetings, bottom navigation and the 313-line workspace root composable are extracted into dedicated Kotlin files; `MainActivity.kt` is down to 308 lines. Shared chrome/theme helpers remain. Latest Android CI run `47475268390` is in progress after correcting the workspace footer visibility; emulator acceptance remains pending. |
+| P1-35 | Split MainActivity into per-screen files | **Partial** | Sign-in, overview/live transcript, Transcribe, History, Ask meetings, bottom navigation and workspace root are extracted into dedicated Kotlin files; `MainActivity.kt` is down to 308 lines. Shared chrome/theme helpers remain. CI `47475268390` exposed a stale source-level test path (permission code moved to `WorkspaceRootScreen.kt`); test corrected on main in `5ad23c6eec3f707da8747062304f4d90163810ef`. CI rerun `47479778563` is queued; emulator acceptance remains pending. |
 
 ### Phase 2 — 39 features
 
