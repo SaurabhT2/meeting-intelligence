@@ -23,7 +23,7 @@ Meeting Intelligence is a multi-client meeting capture and intelligence system w
    - The API and Supabase own durable job creation, queue eligibility/claim, lease validation, retries, cancellation, state transitions, signed URL issuance, transcript persistence and worker status.
    - The Local Agent retains a thin polling/execution loop and lease-heartbeat client so long-running local inference can prove that its API-issued lease is still valid. It does not choose persisted retry state or write database rows.
    - Meeting-notes and assistant Q&A remain API-owned local-model workflows, executed by the separate API-side worker runner against local Ollama. They are not part of the Local Agent.
-   - The API broker and Local Agent 2.0 source are committed on `main`, and Local Agent CI passes. Production cutover still requires configuring the dedicated token and feature flags and deploying the existing API project. No deployment is implied by this documentation update.
+   - The API broker and Local Agent 2.0 source are committed on `main`; API CI and Local Agent CI pass, including Phase 0/P6 database acceptance and Phase 5 workflow control-plane acceptance. Production cutover still requires configuring the dedicated token and feature flags and deploying the existing API project. No deployment is implied by this documentation update.
    - The GitHub Actions runner installed under the Samvad Local Agent host directory is separate CI/emulator test infrastructure; it is not the inference runtime.
 5. **Intelligence and workflow services**
    - Phase 3: evidence-grounded Q&A, retrieval and saved answers.
