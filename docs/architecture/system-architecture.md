@@ -18,12 +18,13 @@ Meeting Intelligence is a multi-client meeting capture and intelligence system w
    - Row-level security and server-side ownership checks are core isolation boundaries.
    - Private object storage holds audio; signed upload/download flows are used instead of exposing service credentials to clients.
 4. **Windows Local Agent runtime** ([meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent))
-   - A separately versioned Windows workstation repository runs the background worker and processes eligible durable Supabase jobs.
-   - Faster-Whisper handles batch/live transcription on the NVIDIA GPU; optional pyannote diarization and optional Ollama notes generation are separately configured.
-   - The worker owns queue polling, leases/heartbeats, processing, completion/failure handling and adapter composition. It does not expose a local API server or replace the FastAPI API.
-   - The agent uses server-side Supabase credentials only on the owner-controlled host. Those credentials must never enter client code or this public documentation repository.
-   - Notes processing remains disabled by default until the Local Agent supports the API's template-defined sections and human-note inputs. Its README also records live-chunk retry-cap, word-timestamp and storage MIME compatibility gaps.
-   - The GitHub Actions runner installed under the Samvad Local Agent host directory is separate CI/emulator test infrastructure; it is not the transcription worker.
+   - The Local Agent is a thin, owner-controlled inference runtime. It performs only machine-dependent work: Faster-Whisper transcription on the local NVIDIA GPU and optional pyannote diarization.
+   - It has no Supabase service-role credential, PostgREST adapter or direct Storage access. It authenticates to the API's `/api/v1/local-worker` broker with a dedicated `LOCAL_AGENT_TOKEN`, receives a short-lived signed audio URL, runs inference, and returns the result.
+   - The API and Supabase own durable job creation, queue eligibility/claim, lease validation, retries, cancellation, state transitions, signed URL issuance, transcript persistence and worker status.
+   - The Local Agent retains a thin polling/execution loop and lease-heartbeat client so long-running local inference can prove that its API-issued lease is still valid. It does not choose persisted retry state or write database rows.
+   - Meeting-notes and assistant Q&A remain API-owned local-model workflows, executed by the separate API-side worker runner against local Ollama. They are not part of the Local Agent.
+   - The API broker is implemented in source and covered by CI, but the production cutover requires configuring the dedicated token and feature flags and deploying the existing API project. No deployment is implied by this documentation update.
+   - The GitHub Actions runner installed under the Samvad Local Agent host directory is separate CI/emulator test infrastructure; it is not the inference runtime.
 5. **Intelligence and workflow services**
    - Phase 3: evidence-grounded Q&A, retrieval and saved answers.
    - Phase 4: Executive Memory, Decision Ledger, Commitment Ledger and briefings.
@@ -35,7 +36,7 @@ Meeting Intelligence is a multi-client meeting capture and intelligence system w
 1. A user records or imports audio in a client.
 2. Depending on the selected privacy/processing mode, audio remains local or is explicitly uploaded to private storage through an authenticated flow.
 3. The API creates durable, owner-scoped processing jobs.
-4. The Windows Local Agent claims eligible work, downloads permitted audio, performs inference and persists results.
+4. The API broker claims eligible work and issues a short-lived audio URL; the Windows Local Agent downloads it, performs local inference and returns the result to the API for persistence.
 5. Clients poll authenticated job status and render transcript/notes.
 6. Later intelligence features operate on permitted meeting data and must preserve owner/tenant boundaries and evidence provenance.
 7. Actions with external or consequential effects require explicit approval according to the workflow control-plane contract.
@@ -43,7 +44,7 @@ Meeting Intelligence is a multi-client meeting capture and intelligence system w
 ## Security and privacy boundaries
 
 - Never place Supabase service-role/secret keys, Hugging Face tokens, worker secrets or Ollama endpoints in client code or this public documentation repository.
-- The service-role key remains in private worker/API configuration.
+- The Supabase service-role key remains server-side in API configuration and is never stored by the Local Agent. The Local Agent uses only the dedicated API broker token.
 - Data access is owner-scoped; database RLS supplements, but does not replace, server-side authorization.
 - Local inference is not a claim that all processing is local: shared-GPU mode uploads audio and must be clearly disclosed and user-selected.
 - Location tagging is off by default. Global preference and per-meeting consent are distinct. Exact precision requires separate explicit consent. Location data must remain separately exportable/deletable from meeting content.
