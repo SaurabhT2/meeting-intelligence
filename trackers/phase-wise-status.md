@@ -145,7 +145,7 @@ Every feature row below is sourced from `master-feature-inventory.csv`. Dependen
 | P1-32 | Speakers unavailable message | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-33 | Language-picker limitation | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
 | P1-34 | Client job cancellation | **Implemented** | None — implementation is marked Implemented; no open implementation blocker is recorded in the inventory. |
-| P1-35 | Split MainActivity into per-screen files | **Partial** | Sign-in, overview/live transcript and Transcribe components extracted into dedicated files; History/workspace/navigation extraction and green Android CI remain |
+| P1-35 | Split MainActivity into per-screen files | **Partial** | Sign-in, overview/live transcript, Transcribe, History and Ask meetings screens plus bottom navigation are extracted into dedicated files on Android main. Workspace shell/root orchestration remains. Latest Android CI run `47474536099` is in progress; emulator acceptance remains pending. |
 
 ### Phase 2 — 39 features
 
