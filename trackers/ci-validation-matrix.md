@@ -1,3 +1,14 @@
+## Local Agent 2.0 API-broker cutover evidence — 5 December 2026
+
+| Repository | Main commit | Workflow run | Verified status |
+|---|---|---|---|
+| `meeting-intelligence-api` | `2c0f1a360edc7c8571ac7f2918eb790bd7872f44` | [47499504389](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/47499504389) | Quality/tests: 590 passed; Ruff lint/format passed; browser acceptance passed; P6 Supabase acceptance passed; Phase 0 Supabase acceptance still running; P0-03 soak skipped by workflow condition |
+| `meeting-intelligence-local-agent` | `e3a91a5fb5ba5588c981801231539119dec54867` | [47499091773](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/47499091773) | Passed; 88 tests; lint/format passed. Tests use mocked HTTP and do not require a GPU or Supabase credentials. |
+
+**Cutover note:** source changes are on `main`; the API broker has not been deployed. Production activation still requires the dedicated `LOCAL_AGENT_TOKEN`, API feature flags and deployment of the existing API project, followed by migration of the Windows `worker.env` using the v2.0 launcher. No Vercel deployment was triggered.
+
+---
+
 # CI validation matrix
 
 Snapshot date: 2026-12-01. Evidence is commit-specific. This is a point-in-time matrix, not a deployment record.
