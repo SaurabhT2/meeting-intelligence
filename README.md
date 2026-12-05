@@ -54,7 +54,7 @@ Snapshot date: **2026-12-05**. Counts verified directly against all 173 rows in 
 | Android | `bf4934a` (current main) | [47490167713](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/47490167713) | Latest run failed; separate investigation remains open |
 | iOS | `5e16fa` (current main) | [47395228759](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/47395228759) | Passed |
 | Web | `c6bc39` (current main) | [47388666778](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/47388666778) | Passed |
-| API | `2c0f1a360edc7c8571ac7f2918eb790bd7872f44` | [47499504389](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/47499504389) | 590 quality tests, lint/format, browser and P6 acceptance passed; Phase 0 acceptance is running; P0-03 soak skipped |
+| API | `2c0f1a360edc7c8571ac7f2918eb790bd7872f44` | [47499504389](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/47499504389) | Passed: 590 quality tests, lint/format, browser, P6, Phase 0, P1-28 and Phase 5 acceptance; P0-03 soak skipped |
 | Windows Local Agent | `e3a91a5fb5ba5588c981801231539119dec54867` | [47499091773](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/47499091773) | Passed; 88 tests and lint/format passed |
 
 CI results are commit-specific and do not replace physical-device, production or real-data acceptance. The Local Agent 2.0/API broker source is on `main`, but production cutover remains blocked on API token/feature-flag configuration and deployment of the existing API project. No Vercel deployment was triggered.
