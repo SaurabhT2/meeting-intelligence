@@ -10,7 +10,7 @@
 | iOS client | [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `main` | `5e16fa5f8af06be9c9d2eaf4c64ddf1b6caaff49` | Active implementation repository |
 | Web client | [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `main` | `c6bc39ee4e0f7d34205c72453c7a6460030290a8` | Active implementation repository |
 | Backend API | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `main` | `00a3993d91646b4fb278e96540976a9285ca7815` | Active implementation repository |
-| Windows local execution runtime | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | `main` | `b8fe819b27640f94839952bb4061b4cf8b7b0bd2` | Active implementation repository; GPU worker and optional local inference |
+| Windows local inference runtime | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | `main` | `2.0.0` release source | Active implementation repository; API-brokered Whisper/GPU and optional diarization; no Supabase credentials |
 
 ## Central documentation repository
 
@@ -26,7 +26,7 @@ The project therefore has **five implementation repositories and one central doc
 - All six repositories were checked directly and each currently exposes only `main`.
 - Do not recreate long-lived feature branches. Keep implementation work on `main` as requested; use only reviewed, short-lived pull requests if a task requires isolated review, and remove them after merge.
 - Keep platform implementation details in the owning implementation repository. Keep cross-platform roadmap, feature status, dependency mapping, test traceability and governance in the central repository.
-- The Local Agent is a runtime execution component, not a sixth client. It consumes eligible Supabase jobs and returns processing results through the API/data plane.
+- The Local Agent is a runtime execution component, not a sixth client. It receives API-brokered tasks through signed URLs and returns inference results; it does not connect to Supabase directly.
 - The GitHub Actions runner installed under the Local Agent host directory is separate test infrastructure registered to the Android repository; it is not the transcription worker.
-- Feature implementation status is not release status. Physical-device, authenticated runtime, production deployment, real-data quality and user acceptance gates remain separately tracked.
+- Feature implementation status is not release status. The Local Agent 2.0 source and CI are being reconciled; authenticated production broker cutover, physical-device runtime, real-data quality and user acceptance remain separate gates.
 - No Vercel preview or production deployment was created as part of this documentation reconciliation.
