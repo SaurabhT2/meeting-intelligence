@@ -67,26 +67,23 @@ The feature IDs below are cross-referenced to the canonical 173-row inventory. â
 | P1-05, P1-06, P1-07, P1-26 | Whisper / shared-GPU / multilingual processing | Android + API; Local Agent runtime | Direct: Faster-Whisper execution and model/runtime configuration | P1-05, P1-06 and P1-26 are marked Implemented; P1-07 remains Partial pending multilingual benchmark |
 | P1-08, P2-38 | Speaker diarization | API + clients; Local Agent runtime | Optional direct dependency when diarization is enabled; off by default | P1-08 Partial pending accuracy evaluation; P2-38 Pending pending accuracy measurement |
 | P2-15 | Word-level timestamps and confidence | API + Android; Local Agent payload compatibility | Direct compatibility gate: current Local Agent README says segment payload omits optional word-level timestamps | Partial; payload and quality evidence remain |
-| P2-26 | Automatic transcription-to-summary pipeline | API + clients + Local Agent runtime | Queue/processor integration; notes queue remains disabled until contract parity | Marked Implemented in inventory; Local Agent notes parity is a separate integration gate |
-| P3-02, P3-08, P3-10 | Cross-meeting retrieval and semantic search | API + Supabase | Inventory refers to a local Ollama embedding worker; current Local Agent README does not list an embeddings package or confirm this worker path | Partial/Pending; repository ownership and runtime placement need code-level confirmation |
-| P3-13, P3-14, P3-16 | Unanswered questions, contradictions and evaluation | API/Web + evaluation pipeline | Inventory refers to local-worker predictions/artifacts; direct ownership by this Local Agent repo is not yet confirmed | Partial; human-reviewed annotations and prediction artifacts remain |
+| P2-26 | Automatic transcription-to-summary pipeline | API + clients + API-side local-model worker | Not a Local Agent responsibility; notes orchestration and persistence are API-owned, with local Ollama execution in the API runner | Marked Implemented in inventory; API-side template/human-note E2E remains a separate acceptance gate |
+| P3-02, P3-08, P3-10 | Cross-meeting retrieval and semantic search | API + Supabase + API-side local-model worker | Embedding generation and assistant orchestration are API-owned; local Ollama execution is in the API worker runner, not the Local Agent | Partial/Pending; end-to-end retrieval quality and runtime acceptance remain |
+| P3-13, P3-14, P3-16 | Unanswered questions, contradictions and evaluation | API/Web + API-owned evaluation pipeline | Not a Local Agent responsibility; predictions/artifacts are owned by API-side assistant/evaluation services | Partial; human-reviewed annotations and prediction artifacts remain |
 | P3-18 | Interactive job priority | API + worker | Worker scheduling/runtime behavior must honour queue priority | Partial; target-GPU latency/VRAM acceptance remains |
 
 Other features can rely on the API or clients without requiring the Local Agent as their primary implementation repository. A runtime dependency should only be added where the feature's queue, inference, heartbeat, payload or acceptance flow actually invokes the worker.
 
-## Local Agent integration gaps recorded in its README
+## Local Agent boundary and remaining integration gates
 
-These are explicit compatibility boundaries, not assumptions:
+The Local Agent 2.0 source is now inference-only and CI-tested. These are separate rollout/acceptance gates:
 
-1. **Meeting-notes contract parity:** API supports `template_id`, template-defined sections and human notes; the Local Agent currently generates the generic notes schema. Keep the notes queue disabled and `MEETING_NOTES_BASE_URL` blank until parity is implemented.
-2. **Live-chunk retry cap:** API `claim_live_chunk` currently requeues expired leases without checking `attempt_count` against `max_attempts`; a follow-up API migration is required. No production migration was applied as part of the documented review.
-3. **Word-level timestamps:** Local Agent segment payload omits optional word-level timestamps supported by the API schema.
-4. **Audio MIME allowlist:** private `meeting-audio` bucket has a 50 MB object limit; the worker's extra `.mkv` and `.mov` extensions are not in the current bucket MIME allowlist.
-5. **GPU contention:** monitor VRAM before running a local LLM concurrently with transcription on the 8 GB RTX 3070 target workstation.
+1. **API broker production cutover:** the broker endpoints are implemented and tested, but the existing API project still needs `LOCAL_AGENT_TOKEN`, `FEATURE_SHARED_GPU_TRANSCRIPTION_ENABLED=true`, and a deployment before the new Windows agent can authenticate. No deployment has been made.
+2. **Live-chunk retry exhaustion:** the regression fix is committed and CI acceptance passes, but the separate `20261205120000_live_chunk_lease_retry_exhaustion.sql` migration has not yet been applied to hosted production.
+3. **Word-level timestamps:** verify that the Local Agent segment payload supplies the optional word-level timestamps expected by downstream API/client contracts.
+4. **Audio MIME allowlist:** confirm that the API upload/storage allowlist covers every extension accepted by the local inference runtime.
+5. **GPU contention:** validate VRAM and latency with the separate API-side Ollama notes/assistant worker running alongside Faster-Whisper on the target Windows GPU.
 6. **Diarization:** optional and off by default; requires the separately configured model access and runtime.
-
-See the [Local Agent README](https://github.com/SaurabhT2/meeting-intelligence-local-agent/blob/main/README.md) for setup, package boundaries and operational details.
-
 ## Samvad GitHub Actions runner is not the transcription worker
 
 The Local Agent repository also documents the Windows `github-runner/` installation under the Samvad host directory. This is a separate process registered to the Android repository for CI/emulator acceptance:
