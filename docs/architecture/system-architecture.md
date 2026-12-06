@@ -57,4 +57,4 @@ This is a logical architecture synthesized from the current project README and p
 
 ## Repository ownership
 
-The implementation is split across five code repositories: Android, iOS, Web, API and Windows Local Agent. The central `meeting-intelligence` repository owns cross-platform documentation and governance. See [repository map](repository-map.md) and [platform repository and feature dependency map](../../trackers/platform-repository-dependency-map.md) for the feature-level ownership and runtime dependency matrix.
+The implementation is split across five code repositories: Android, iOS, Web, API and Windows Local Agent. The central `meeting-intelligence` repository owns cross-platform documentation and governance. See [repository map](repository-map.md) and [platform repository and feature dependency map](../../trackers/archive/platform-repository-dependency-map-2026-12-05.md) for the feature-level ownership and runtime dependency matrix.

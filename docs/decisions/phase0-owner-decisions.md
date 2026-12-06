@@ -15,7 +15,7 @@
 | Recording consent / biometrics | Explicit recording consent in each capture mode; do not create voiceprints or persistent speaker identity profiles before legal review | No voiceprint implementation before legal review |
 | Crash telemetry | Local-only crash/recovery markers and sanitized diagnostics in Phase 0; no third-party crash SDK or audio/transcript payloads until a provider and disclosure are explicitly approved | Preserve zero-cost operation and meeting-content privacy |
 | Live chunk retention | Require a durable final-transcript marker, closed session and all chunks terminal; then retain chunk audio for 24 hours. Orphan objects: 24 hours | Cleanup remains disabled until the final-transcript marker is implemented and acceptance passes |
-| Scorecard | Use the provisional weights in `phase0-parity-scorecard.md` | Treat it as a capability baseline, not a release-quality score |
+| Scorecard | Use the weights in [`parity-scorecard-proposal.md`](../../trackers/archive/parity-scorecard-proposal.md) (weights approved by the owner on 2 Dec 2026) | Treat it as a capability baseline, not a release-quality score |
 
 ## Approval record
 
