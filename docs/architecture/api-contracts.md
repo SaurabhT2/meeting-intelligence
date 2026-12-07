@@ -1,4 +1,4 @@
-<!-- Imported from SaurabhT2/whisper-platform-api/docs/api-contracts.md at feature/phase0-foundation-closure. Source blob: 55e7fad762040ff8d7d8c269e4a940fa8b57b242. Snapshot: 2026-12-01. Keep the API repository as implementation owner. -->
+<!-- Imported from SaurabhT2/whisper-platform-api/docs/api-contracts.md at feature/phase0-foundation-closure. Source blob: 55e7fad762040ff8d7d8c269e4a940fa8b57b242. Snapshot: 2026-12-07. Keep the API repository as implementation owner. -->
 
 # API contracts
 
@@ -33,6 +33,32 @@ Base prefix: `/api/v1`
 | GET | `/api/v1/meetings/{meeting_id}/notes/status` | Read latest meeting-notes job status |
 | GET | `/api/v1/meetings/{meeting_id}/notes/jobs/{job_id}` | Poll an owner-scoped meeting-notes job |
 | GET | `/api/v1/meetings/{meeting_id}/notes` | Retrieve latest persisted meeting notes |
+
+## Current assistant, workflow and executive intelligence endpoints
+
+The following routes are implemented in the API source and are grouped by router. They are authenticated and owner-scoped unless explicitly described otherwise. Exact request/response schemas remain owned by the API repository's OpenAPI document and app/schemas/.
+
+| Router group | Route family | Purpose |
+|---|---|---|
+| Assistant jobs | POST /api/v1/assistant/jobs, GET /api/v1/assistant/jobs/{job_id} | Queue and poll durable local-model Q&A/analysis jobs |
+| Assistant indexing | POST /api/v1/assistant/index | Queue assistant evidence indexing |
+| Selected-meeting reports | POST /api/v1/assistant/reports | Generate evidence-grounded reports from 1–20 selected meetings |
+| Saved assistant answers | GET/POST /api/v1/assistant/answers | List and persist owner-scoped answers and citations |
+| Workflow actions | GET/POST /api/v1/workflows/actions | List and create governed actions |
+| Workflow approvals | GET /api/v1/workflows/approvals, POST /api/v1/workflows/approvals/{approval_id}/decision | Review and decide approval requests |
+| Workflow control plane | GET /api/v1/workflows/my-actions, GET /api/v1/workflows/audit | Unified My Actions dashboard and audit history |
+| Action lifecycle | GET /api/v1/workflows/actions/{action_id}/attempts, POST /api/v1/workflows/actions/{action_id}/rollback | Inspect attempts and request rollback |
+| Commitments | /api/v1/commitments | List, review, carry forward, close commitments and inspect events |
+| Agents | GET /api/v1/agents, POST /api/v1/agents/{agent_name}/run | Discover and invoke registered agents |
+| Notifications | /api/v1/notifications | List/update notifications, preferences and push subscriptions |
+| Integrations | /api/v1/integrations/providers, /api/v1/integrations/webhooks | Discover providers and manage owner-scoped webhooks |
+| Calendar | GET /api/v1/calendar/ics | Export calendar entries as ICS |
+| Executive memory | /api/v1/executive-memory | Search, brief, export and manage entities, decisions, observations, relationships and timeline |
+| Meeting library | /api/v1/library | Manage preferences, folders, tags, meeting search, clips, marks, human notes and action items |
+| Location intelligence | /api/v1/locations | Manage location preferences, consent, snapshots, venues, events, map views and travel timeline |
+| MCP | POST /api/v1/mcp | Authenticated MCP request entry point |
+
+The list is a route-family index, not a substitute for generated OpenAPI. Verify exact methods, request bodies and response schemas against the API repository before client integration.
 
 ## Local Agent task broker (machine-to-API contract)
 
