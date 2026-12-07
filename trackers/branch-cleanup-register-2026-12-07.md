@@ -47,3 +47,20 @@ This is a branch-cleanup eligibility register, not an instruction to delete bran
 Repository distribution: core 1, Android 6, iOS 3, Web 4, API 8, Local Agent 1.
 
 **Deletion rule:** delete only rows flagged `YES — can delete`. Keep the `REVIEW` row until its post-merge commits are reconciled. Keep all `NO` rows until their PRs are merged or the work is explicitly abandoned.
+
+
+## Follow-up merge assessment — 7 December 2026
+
+This section records merge readiness separately from deletion eligibility. A branch is not marked deletable until its changes are in the target repository's `main` and the resulting main commit is verified.
+
+| Repository | Branch | PR | Merge assessment | After merge |
+|---|---|---:|---|---|
+| meeting-intelligence | `docs/consolidate-and-refresh-2026-12-06` | #18 | **Merge candidate** — mergeable; PR reports tracker validator passed; no CI run surfaced | Verify docs/validator on main, then **YES — delete** |
+| meeting-intelligence-android | `feature/p2-15-word-detail-tests` | #28 | **Do not merge** — PR explicitly closed as redundant; main already has the relevant coverage | Confirm main coverage, then **YES — delete as redundant** |
+| meeting-intelligence-web | `feature/p6-08-browser-acceptance` | #33 | **Merge candidate** — Web lint/typecheck/build and Playwright acceptance green in run 47755431905 | Verify merge commit on main, then **YES — delete** |
+| meeting-intelligence-web | `feature/p1-16-web-note-timestamp-seek` | #34 | **Hold** — CI green in run 47731282180, but PR remains draft and its own description requires authenticated browser/device acceptance | After acceptance and merge, **YES — delete** |
+| meeting-intelligence-api | `feature/wave1-evaluation-harness-hardening` | #34 | **Merge candidate for stated scope** — quality/tests, browser acceptance, Phase 0 security and P6 location jobs green in run 47753731178; separate two-hour P0-03 soak skipped | Verify merge commit on main, then **YES — delete** |
+
+**Important:** The API PR #34 does not claim the synthetic model-evaluation fixture is human-approved or that live Ollama evaluation is accepted. The skipped P0-03 soak is a separate acceptance item and must remain tracked independently.
+
+No merge or branch deletion is performed by this register update. Deletion flags become final only after merge-to-main is confirmed.
