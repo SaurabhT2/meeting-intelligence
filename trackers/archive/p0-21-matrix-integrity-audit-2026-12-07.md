@@ -43,7 +43,7 @@ The current `trackers/test-traceability.csv` contains 590 scenario rows:
 
 | Main-branch mapping status | Rows |
 |---|---:|
-| File paths present on current main | 156 |
+| File paths present on current main | 159 |
 | Paths require remapping | 22 |
 | No test mapping | 412 |
 | **Total** | **590** |
@@ -51,12 +51,14 @@ The current `trackers/test-traceability.csv` contains 590 scenario rows:
 Execution labels include 413 rows marked `NOT_RUN`. The remaining labels refer to named historical run IDs or pending/script-authored states; they must be rechecked against current-main workflow evidence before being credited to the parity matrix. A path existing on main is not proof that the corresponding test ran or passed.
 
 A fresh recursive Git tree audit was also run against the five current-main SHAs in the companion checkpoint. All five trees were complete (not truncated). Splitting semicolon-separated test paths before checking produced:
-- 156 scenario rows where every listed path exists on the named current repository;
-- 4 scenario rows with a mixture of existing and missing paths;
-- 18 scenario rows where every listed path is missing;
-- 23 individual missing path references across those 22 remap-required rows.
+- 159 scenario rows where every listed path exists on the named current repository;
+- 2 scenario rows with a mixture of existing and missing paths;
+- 17 scenario rows where every listed path is missing;
+- 20 individual missing path references across those 19 remap-required rows.
 
-This confirms the existing 156 / 22 / 412 row mapping counts, while making clear that 4 of the 22 remap rows contain partial rather than wholly stale path lists. The path audit does not execute tests or validate that the test method named in the CSV still exists.
+This confirms the existing 159 / 22 / 412 row mapping counts, while making clear that 4 of the 22 remap rows contain partial rather than wholly stale path lists. The path audit does not execute tests or validate that the test method named in the CSV still exists.
+
+Three rows were remapped to current-main tests with bounded claims: (1) paused elapsed-time behavior to `RecordingStateTest.kt`; (2) pause-time and chunk-sequencing sub-behaviors to `RecordingStateTest.kt` and `LiveChunksTest.kt`; and (3) transient upload retry to `SyncCoordinatorRetryTest.kt`. These are explicitly partial mappings: the test suites do not establish the complete original end-to-end scenarios (physical pause/resume, combined pause/chunk sequencing, or Wi-Fi-to-cellular transport switching).
 
 The traceability file is therefore a useful remediation queue, not a complete current evidence map. It does not yet provide enough verified client × feature × dimension evidence to recalculate all 3,114 score cells.
 
