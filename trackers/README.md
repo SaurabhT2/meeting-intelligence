@@ -2,7 +2,7 @@
 
 **Single operational source of truth:** [Product Status Register](product-status-register.md)  
 **Branch policy:** `main` only  
-**Last baseline reconciliation:** 5 December 2026
+**Last baseline reconciliation:** 7 December 2026
 
 The Product Status Register is the only live product-status file. It covers the full hierarchy:
 
@@ -14,6 +14,8 @@ The Product Status Register is the only live product-status file. It covers the 
 
 Do not maintain separate live feature, phase, parity, security or repository status trackers. Update the Product Status Register when product scope, platform support, capability mapping, code status, verification evidence or dependencies change.
 
-The only other live tracker file is [test-traceability.csv](test-traceability.csv), the 590-scenario register. Update it as automation and execution evidence progress, and check both files with `python3 tools/tracker-validation/validate_trackers.py`.
+The only other live tracking artefact is [test-traceability.csv](test-traceability.csv), a scenario-level evidence register. It is supporting test evidence only, not a feature-status source. Update it as automation and execution evidence progress, and validate it alongside the Product Status Register with `python3 tools/tracker-validation/validate_trackers.py`.
+
+The former [partial-feature-acceptance-matrix.md](partial-feature-acceptance-matrix.md) is retired. Do not use it for current status or percentages.
 
 Historical tracker files and detailed supporting snapshots are retained in [archive](archive/README.md). They are audit evidence only and must not override the Product Status Register.
