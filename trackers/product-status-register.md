@@ -210,7 +210,7 @@ Generate structured notes, summaries, templates, follow-up drafts and combined h
 | P2-25 | Human notes combined with AI notes | Implemented | Not verified | meeting-intelligence-api | None identified from current row | Output-quality testing. |
 | P2-26 | Automatic transcription-to-summary pipeline | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-local-agent; meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligenc… | Real GPU E2E. |
 | P2-28 | Follow-up email and message drafts | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | Content-quality testing. |
-| P2-29 | Tone and language selection | Partial | Partially verified | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | Language selection and translation. |
+| P2-29 | Tone and language selection | Implemented | Partially verified | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | Merged API #28 (027edc7), Android #25 (83e7238), iOS #23 (337d39f) and Web #31 (0813040); CI passed on each PR. Tone/language is persisted with notes jobs and applied to generation/retrieval across clients. Cross-client authenticated output acceptance remains; migration is committed but not applied to hosted Supabase. |
 
 ### Meeting library, sharing & export
 
@@ -277,7 +277,7 @@ Identity, isolation, RLS, consent, retention, processing-mode controls and secur
 | P2-32 | Consent kit and participant notification | Partial | Partially verified | meeting-intelligence (central governance) | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | Participant consent kit and legal review. |
 | P2-33 | Independent audio/transcript/embedding retention | Pending | Not verified | meeting-intelligence-api | External dependency: Supabase | Independent policies and cleanup. |
 | P2-34 | Export-all and delete-all | Pending | Not verified | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | Account-wide operations. |
-| P2-35 | Explicit local-only mode UX | Partial | Partially verified | meeting-intelligence-android | meeting-intelligence-api | Complete privacy controls and verification. |
+| P2-35 | Explicit local-only mode UX | Implemented | Partially verified | meeting-intelligence-android | meeting-intelligence-api | Android PR #25 merged (83e7238), with persistent local-only choice, sync exclusion, local history visibility and live-chunk streaming disabled; PR CI passed. Main-branch build passed in run 47729804265; emulator acceptance is still queued. Cross-platform privacy acceptance remains open. |
 
 ### Quality, evaluation & acceptance
 
