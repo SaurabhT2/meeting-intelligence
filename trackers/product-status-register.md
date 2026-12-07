@@ -277,7 +277,7 @@ Identity, isolation, RLS, consent, retention, processing-mode controls and secur
 | P2-32 | Consent kit and participant notification | Partial | Partially verified | meeting-intelligence (central governance) | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | Participant consent kit and legal review. |
 | P2-33 | Independent audio/transcript/embedding retention | Pending | Not verified | meeting-intelligence-api | External dependency: Supabase | Independent policies and cleanup. |
 | P2-34 | Export-all and delete-all | Pending | Not verified | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | Account-wide operations. |
-| P2-35 | Explicit local-only mode UX | Implemented | Partially verified | meeting-intelligence-android | meeting-intelligence-api | Android PR #25 merged (83e7238), with persistent local-only choice, sync exclusion, local history visibility and live-chunk streaming disabled; PR CI passed. Main-branch build passed in run 47729804265; emulator acceptance is still queued. Cross-platform privacy acceptance remains open. |
+| P2-35 | Explicit local-only mode UX | Implemented | Partially verified | meeting-intelligence-android | meeting-intelligence-api | Android PR #25 merged (83e7238), with persistent local-only choice, sync exclusion, local history visibility and live-chunk streaming disabled; PR CI passed. Main-branch build passed in run 47729804265; its emulator-acceptance job was cancelled. Cross-platform privacy acceptance remains open. |
 
 ### Quality, evaluation & acceptance
 
