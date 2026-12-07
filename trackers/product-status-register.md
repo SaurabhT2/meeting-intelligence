@@ -519,6 +519,43 @@ The current `trackers/test-traceability.csv` contains 590 scenario rows. Reconci
 
 This means the 590-scenario file is not yet a complete, reliable 173-feature coverage map. It has not been used to infer that an unmapped feature is unimplemented; it is treated as a test-mapping debt register. The next QA task is to remap the 412 unmapped and 22 stale-path scenarios, add the four missing feature IDs, and resolve the two extra IDs.
 
+## 6.1 Partial-feature cohort reconciliation — 7 December 2026
+
+The 36 rows whose **Code status** is Partial were reconciled against the feature-specific implementation and verification gate counts recorded in their rows. All 36 have an explicit implementation denominator and verification denominator; the displayed percentages match the completed-gate ratios. No percentage is inferred from a PR merge, repository-wide CI result, or the qualitative Code status.
+
+**Exact 36-feature cohort:** P0-06, P0-11, P0-21, P0-01, P0-02, P0-04, P0-19, P1-03, P1-07, P1-08, P2-15, P1-21, P0-05, P0-07, P0-18, P2-27, P0-22, P1-27, P1-28, P1-29, P2-32, P0-20, P3-02, P3-08, P5-12, P5-13, P5-14, P5-15, P5-16, P5-17, P5-18, P5-20, P5-22, P6-03, P6-04 and P6-08.
+
+**Implementation gate distribution (36 features):**
+
+| Implementation % | Feature count |
+|---|---:|
+| 100% | 22 |
+| 80% | 1 |
+| 75% | 3 |
+| 66.7% | 1 |
+| 50% | 2 |
+| 40% | 1 |
+| 25% | 1 |
+| 0% | 5 |
+| **Total** | **36** |
+
+**Verification gate distribution (36 features):**
+
+| Verification % | Feature count |
+|---|---:|
+| 80% | 3 |
+| 75% | 4 |
+| 66.7% | 10 |
+| 50% | 6 |
+| 40% | 2 |
+| 33.3% | 2 |
+| 0% | 9 |
+| **Total** | **36** |
+
+**Specific baseline discrepancy checked — P1-27 vs P1-28:** The current evidence-backed rows assign **P1-27 Optional cloud processing with consent = 40% implementation (2/5 gates)** and **P1-28 Authentication, isolation, encryption and RLS = 80% (4/5 gates)**. P1-28's remaining implementation gate is production provider-level encryption/key-management, rotation and recovery evidence; its verification remains 50% (2/4). API PR #26 adds synthetic two-owner RLS and signed-URL Storage acceptance, but does not close production key-management or production data-access acceptance. Do not transfer P1-27's 40% value to P1-28. Supporting audit: central commit [70036dde](https://github.com/SaurabhT2/meeting-intelligence/commit/70036dde579af8cbeb123c832f7ff8e9b3d20a05); API PR [#26](https://github.com/SaurabhT2/meeting-intelligence-api/pull/26).
+
+**Reconciliation outcome:** the cohort remains 36 Partial features. The percentage distribution above is the reconciled current-main register view; no additional percentage promotion is justified by this arithmetic check alone. P0-06 and P2-27 retain their separately evidenced 100% implementation values, while their verification remains 0% and 50% respectively. P0-10 remains outside this Partial cohort because its code status is Implemented.
+
 ## 7. Known system-level acceptance gates
 
 These cross-cutting dependencies must remain visible even when individual code rows are marked Implemented:
