@@ -16,7 +16,7 @@ This is a branch-cleanup eligibility register, not an instruction to delete bran
 | meeting-intelligence-android | `feature/p0-12-crash-recording-recovery` | `b93c482` | #31 merged; head matches | **YES — can delete** |
 | meeting-intelligence-android | `feature/p1-16-android-note-timestamp-seek` | `9f3ee5f` | #30 merged; head matches | **YES — can delete** |
 | meeting-intelligence-android | `feature/p1-35-mainactivity-refactor` | `3df947e` | #27 merged; head matches | **YES — can delete** |
-| meeting-intelligence-android | `feature/p2-15-word-detail-tests` | `7c62d43` | #28 closed, not merged | **NO — retain; not merged** |
+| meeting-intelligence-android | `feature/p2-15-word-detail-tests` | `7c62d43` | #28 closed, not merged; main test suite independently confirms word timing/confidence, malformed rows, confidence clamping, speaker merging and millisecond formatting | **YES — can delete as redundant; do not merge** |
 | meeting-intelligence-android | `feature/p2-35-local-only-and-six-feature-closure` | `d8030f5` | #25 merged; head matches | **YES — can delete** |
 | meeting-intelligence-ios | `feature/m1-m2-session-recovery-hardening` | `a335b81` | #24 merged; head matches | **YES — can delete** |
 | meeting-intelligence-ios | `feature/p2-29-notes-tone-language` | `2fb52ae` | #23 merged; head matches | **YES — can delete** |
@@ -56,11 +56,11 @@ This section records merge readiness separately from deletion eligibility. A bra
 | Repository | Branch | PR | Merge assessment | After merge |
 |---|---|---:|---|---|
 | meeting-intelligence | `docs/consolidate-and-refresh-2026-12-06` | #18 | **MERGED** — squash commit `36a3882b4af89139ceecc90a948f240940486f22`; PR verified closed/merged. PR reports validator passed; no separate CI run surfaced | **YES — can delete** after final main/branch cleanup check |
-| meeting-intelligence-android | `feature/p2-15-word-detail-tests` | #28 | **Do not merge** — PR explicitly closed as redundant; main already has the relevant coverage | Confirm main coverage, then **YES — delete as redundant** |
+| meeting-intelligence-android | `feature/p2-15-word-detail-tests` | #28 | **REDUNDANT** — main test file verified directly; PR patch removes existing tests and adds no missing coverage | **YES — can delete as redundant; do not merge** |
 | meeting-intelligence-web | `feature/p6-08-browser-acceptance` | #33 | **MERGED** — squash commit `202871b128a2b40e49a7bc792e0330e68999cb56`; PR verified closed/merged. Web lint/typecheck/build and Playwright acceptance green in run 47755431905 | **YES — can delete** after final main/branch cleanup check |
-| meeting-intelligence-web | `feature/p1-16-web-note-timestamp-seek` | #34 | **Hold** — CI green in run 47731282180, but PR remains draft and its own description requires authenticated browser/device acceptance | After acceptance and merge, **YES — delete** |
+| meeting-intelligence-web | `feature/p1-16-web-note-timestamp-seek` | #34 | **Rebased/synced with current main; mergeable; new CI run 47759584920 pending** | After new CI and authenticated Playwright acceptance pass, merge and **YES — delete** |
 | meeting-intelligence-api | `feature/wave1-evaluation-harness-hardening` | #34 | **Merge candidate for stated scope** — quality/tests, browser acceptance, Phase 0 security and P6 location jobs green in run 47753731178; separate two-hour P0-03 soak skipped | Verify merge commit on main, then **YES — delete** |
 
 **Important:** The API PR #34 does not claim the synthetic model-evaluation fixture is human-approved or that live Ollama evaluation is accepted. The skipped P0-03 soak is a separate acceptance item and must remain tracked independently.
 
-Core #18 and Web #33 are now merged and verified. No branch deletion has been performed. Their branches are eligible for deletion, subject to the final branch-ref cleanup check.
+Core #18 and Web #33 are now merged and verified. No branch deletion has been performed. Core #18 and Web #33 are eligible for deletion; Android P2-15 is independently confirmed redundant and also eligible for deletion. Web #34 remains pending fresh CI.
