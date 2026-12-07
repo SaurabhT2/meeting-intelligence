@@ -48,7 +48,7 @@ The current `trackers/test-traceability.csv` contains 590 scenario rows:
 | No test mapping | 412 |
 | **Total** | **590** |
 
-Execution labels include 413 rows marked `NOT_RUN`. The remaining labels refer to named historical run IDs or pending/script-authored states; they must be rechecked against current-main workflow evidence before being credited to the parity matrix. A path existing on main is not proof that the corresponding test ran or passed.
+Execution labels include 412 rows marked `NOT_RUN`. The remaining labels refer to named historical run IDs or pending/script-authored states; they must be rechecked against current-main workflow evidence before being credited to the parity matrix. A path existing on main is not proof that the corresponding test ran or passed.
 
 A fresh recursive Git tree audit was also run against the five current-main SHAs in the companion checkpoint. All five trees were complete (not truncated). Splitting semicolon-separated test paths before checking produced:
 - 159 scenario rows where every listed path exists on the named current repository;
@@ -57,6 +57,8 @@ A fresh recursive Git tree audit was also run against the five current-main SHAs
 - 20 individual missing path references across those 19 remap-required rows.
 
 This confirms the existing 159 / 19 / 412 row mapping counts, while making clear that 2 of the 19 remap rows contain partial rather than wholly stale path lists. The path audit does not execute tests or validate that the test method named in the CSV still exists.
+
+Six Android scenario rows now cite current-main Android CI run 47831224120, whose unit-test task passed. This refreshes execution evidence for the manifest contract and microphone permission source guard, alongside the three bounded remaps below. The source-level permission tests do not replace runtime permission-dialog or foreground-service device acceptance.
 
 Three rows were remapped to current-main tests with bounded claims: (1) paused elapsed-time behavior to `RecordingStateTest.kt`; (2) pause-time and chunk-sequencing sub-behaviors to `RecordingStateTest.kt` and `LiveChunksTest.kt`; and (3) transient upload retry to `SyncCoordinatorRetryTest.kt`. These are explicitly partial mappings: the test suites do not establish the complete original end-to-end scenarios (physical pause/resume, combined pause/chunk sequencing, or Wi-Fi-to-cellular transport switching).
 
