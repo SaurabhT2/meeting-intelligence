@@ -205,11 +205,11 @@ def calculate(rows: list[dict[str, Any]], critical_p0: set[str] | None = None) -
         for column, weight in DIMENSIONS.items()
     ]
     overall = weighted_score(all_cells)
-    critical_below_three = [
-        feature_id
-        for feature_id, scores in critical_security_scores.items()
-        if not scores or any(score is None or score < 3 for score in scores.values())
-    ]
+    critical_below_three = []
+    for feature_id, scores in critical_security_scores.items():
+        applicable_scores = [score for score in scores.values() if score is not None]
+        if not applicable_scores or any(score < 3 for score in applicable_scores):
+            critical_below_three.append(feature_id)
     if overall is None or overall < 75 or max_gap > 1.0 or critical_below_three:
         status = "RED"
     elif overall >= 90 and max_gap <= 0.5:
