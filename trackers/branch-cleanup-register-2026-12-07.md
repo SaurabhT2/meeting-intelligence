@@ -11,7 +11,7 @@ This is a branch-cleanup eligibility register, not an instruction to delete bran
 
 | Repository | Non-main branch | Current head | PR evidence | Already merged into main / can delete? |
 |---|---|---:|---|---|
-| meeting-intelligence | `docs/consolidate-and-refresh-2026-12-06` | `3bbe4f5` | #18 open | **NO — retain; PR open** |
+| meeting-intelligence | `docs/consolidate-and-refresh-2026-12-06` | `3bbe4f5` | #18 merged as `36a3882` | **YES — merged; can delete** |
 | meeting-intelligence-android | `feature/m1-client-upload-idempotency` | `cae1be3` | #26 merged; head matches | **YES — can delete** |
 | meeting-intelligence-android | `feature/p0-12-crash-recording-recovery` | `b93c482` | #31 merged; head matches | **YES — can delete** |
 | meeting-intelligence-android | `feature/p1-16-android-note-timestamp-seek` | `9f3ee5f` | #30 merged; head matches | **YES — can delete** |
@@ -24,7 +24,7 @@ This is a branch-cleanup eligibility register, not an instruction to delete bran
 | meeting-intelligence-web | `feature/m1-client-upload-idempotency` | `fb6a6b3` | #32 merged; head matches | **YES — can delete** |
 | meeting-intelligence-web | `feature/p1-16-web-note-timestamp-seek` | `f415372` | #34 open | **NO — retain; PR open** |
 | meeting-intelligence-web | `feature/p2-29-notes-tone-language` | `092e452` | #31 merged; head matches | **YES — can delete** |
-| meeting-intelligence-web | `feature/p6-08-browser-acceptance` | `a5efc90` | #33 open | **NO — retain; PR open** |
+| meeting-intelligence-web | `feature/p6-08-browser-acceptance` | `a5efc90` | #33 merged as `202871b` | **YES — merged; can delete** |
 | meeting-intelligence-api | `feature/m1-m2-upload-idempotency-hardening` | `c9b9de2` | #29 merged; head matches | **YES — can delete** |
 | meeting-intelligence-api | `feature/m1-upload-lifecycle-cleanup` | `0e190ae` | #31 merged; head matches | **YES — can delete** |
 | meeting-intelligence-api | `feature/m1-worker-resilience-upload-lifecycle` | `8c4fcf7` | #30 merged; head matches | **YES — can delete** |
@@ -44,7 +44,7 @@ This is a branch-cleanup eligibility register, not an instruction to delete bran
 | Merged PR exists but branch head moved; manual review | **1** |
 | **Total non-main branches audited** | **23** |
 
-Repository distribution: core 1, Android 6, iOS 3, Web 4, API 8, Local Agent 1.
+Repository distribution: core 1, Android 6, iOS 3, Web 4, API 8, Local Agent 1. Updated after merging Core #18 and Web #33 on 7 December 2026.
 
 **Deletion rule:** delete only rows flagged `YES — can delete`. Keep the `REVIEW` row until its post-merge commits are reconciled. Keep all `NO` rows until their PRs are merged or the work is explicitly abandoned.
 
@@ -55,12 +55,12 @@ This section records merge readiness separately from deletion eligibility. A bra
 
 | Repository | Branch | PR | Merge assessment | After merge |
 |---|---|---:|---|---|
-| meeting-intelligence | `docs/consolidate-and-refresh-2026-12-06` | #18 | **Merge candidate** — mergeable; PR reports tracker validator passed; no CI run surfaced | Verify docs/validator on main, then **YES — delete** |
+| meeting-intelligence | `docs/consolidate-and-refresh-2026-12-06` | #18 | **MERGED** — squash commit `36a3882b4af89139ceecc90a948f240940486f22`; PR verified closed/merged. PR reports validator passed; no separate CI run surfaced | **YES — can delete** after final main/branch cleanup check |
 | meeting-intelligence-android | `feature/p2-15-word-detail-tests` | #28 | **Do not merge** — PR explicitly closed as redundant; main already has the relevant coverage | Confirm main coverage, then **YES — delete as redundant** |
-| meeting-intelligence-web | `feature/p6-08-browser-acceptance` | #33 | **Merge candidate** — Web lint/typecheck/build and Playwright acceptance green in run 47755431905 | Verify merge commit on main, then **YES — delete** |
+| meeting-intelligence-web | `feature/p6-08-browser-acceptance` | #33 | **MERGED** — squash commit `202871b128a2b40e49a7bc792e0330e68999cb56`; PR verified closed/merged. Web lint/typecheck/build and Playwright acceptance green in run 47755431905 | **YES — can delete** after final main/branch cleanup check |
 | meeting-intelligence-web | `feature/p1-16-web-note-timestamp-seek` | #34 | **Hold** — CI green in run 47731282180, but PR remains draft and its own description requires authenticated browser/device acceptance | After acceptance and merge, **YES — delete** |
 | meeting-intelligence-api | `feature/wave1-evaluation-harness-hardening` | #34 | **Merge candidate for stated scope** — quality/tests, browser acceptance, Phase 0 security and P6 location jobs green in run 47753731178; separate two-hour P0-03 soak skipped | Verify merge commit on main, then **YES — delete** |
 
 **Important:** The API PR #34 does not claim the synthetic model-evaluation fixture is human-approved or that live Ollama evaluation is accepted. The skipped P0-03 soak is a separate acceptance item and must remain tracked independently.
 
-No merge or branch deletion is performed by this register update. Deletion flags become final only after merge-to-main is confirmed.
+Core #18 and Web #33 are now merged and verified. No branch deletion has been performed. Their branches are eligible for deletion, subject to the final branch-ref cleanup check.
