@@ -9,7 +9,7 @@
 | Android client | [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `main` | `1dd9e13f913e3ae315016e6a1e0f22077a75ff1e` | Active implementation repository |
 | iOS client | [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `main` | `7315ef9fa9af9598fc7beb20ce98c4322d514e2f` | Active implementation repository |
 | Web client | [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `main` | `5af6c3f8376260f5677680c4fb4959198eea11db` | Active implementation repository |
-| Backend API | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `main` | `14fc28f407bfb568a2779560581f0a32de7a66b7` | Active implementation repository; authenticated Local Agent broker and API-owned orchestration |
+| Backend API | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `main` | `37f75519a26ee6fb06629836da727115626d6e0a` | Active implementation repository; authenticated Local Agent broker and API-owned orchestration |
 | Windows local inference runtime | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | `main` | `d7d5e5216fde1ce4e3ef5f3ff6145f65a45a8428` | Active implementation repository; API-brokered Whisper/GPU and optional diarization; no Supabase credentials |
 
 ## Central documentation repository
