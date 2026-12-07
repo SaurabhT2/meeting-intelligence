@@ -14,4 +14,6 @@ The Product Status Register is the only live product-status file. It covers the 
 
 Do not maintain separate live feature, phase, parity, security or repository status trackers. Update the Product Status Register when product scope, platform support, capability mapping, code status, verification evidence or dependencies change.
 
+The only other live tracker file is [test-traceability.csv](test-traceability.csv), the 590-scenario register. Update it as automation and execution evidence progress, and check both files with `python3 tools/tracker-validation/validate_trackers.py`.
+
 Historical tracker files and detailed supporting snapshots are retained in [archive](archive/README.md). They are audit evidence only and must not override the Product Status Register.

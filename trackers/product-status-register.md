@@ -46,9 +46,11 @@ The Local Agent is a runtime dependency, not a fourth end-user client. The centr
 
 All six repositories were recorded on `main` in the 5 December 2026 repository audit. These SHAs are the recorded baseline, not a fresh CI or production-health certification.
 
+**Re-checked 6 December 2026:** only Android's HEAD had moved (`bf4934f` → `5428131`, PR #24). Its latest `main` CI run (47656940586) passed both `build` and the self-hosted `emulator-acceptance` job, replacing the failed run 47490167713 recorded on 5 December. No feature status or verification value was changed by this re-check. See the [code repository review](../docs/reviews/code-repositories-review-2026-12-06.md).
+
 | Repository | Branch | Recorded HEAD |
 |---|---|---|
-| meeting-intelligence-android | main | `bf4934f155b47696af403818b86864bd47c348f4` |
+| meeting-intelligence-android | main | `5428131e38febae89319f076a9f65ee05e5ffe53` |
 | meeting-intelligence-ios | main | `5e16fa5f8af06be9c9d2eaf4c64ddf1b6caaff49` |
 | meeting-intelligence-web | main | `c6bc39ee4e0f7d34205c72453c7a6460030290a8` |
 | meeting-intelligence-api | main | `2c0f1a360edc7c8571ac7f2918eb790bd7872f44` |
@@ -119,8 +121,8 @@ Product decisions, product-wide parity baselines and governance artefacts.
 
 | Feature ID | Feature | Code status | Verified? | Primary code owner | Depends on | Evidence / next action |
 |---|---|---|---|---|---|---|
-| P0-16 | Record Phase 0 decisions | Implemented | Not verified | meeting-intelligence (central governance) | None identified from current row | All 11 owner decisions approved and recorded in docs/phase0-owner-decisions.md; use approved constraints for downstream work. |
-| P0-21 | Parity scorecard baseline | Implemented | Verified | Cross-platform / owner not explicit | None identified from current row | Proposal: https://github.com/SaurabhT2/meeting-intelligence/blob/main/trackers/parity-scorecard-proposal.md. After approval, produce the feature × client evidence matrix using the canonical 173-feature inventory, CI/device evidence and sou… |
+| P0-16 | Record Phase 0 decisions | Implemented | Not verified | meeting-intelligence (central governance) | None identified from current row | All 11 owner decisions approved and recorded in docs/decisions/phase0-owner-decisions.md; use approved constraints for downstream work. |
+| P0-21 | Parity scorecard baseline | Implemented | Verified | Cross-platform / owner not explicit | None identified from current row | Proposal: https://github.com/SaurabhT2/meeting-intelligence/blob/main/trackers/archive/parity-scorecard-proposal.md. After approval, produce the feature × client evidence matrix using the canonical 173-feature inventory, CI/device evidence and sou… |
 
 ### Meeting capture, live sessions & recovery
 

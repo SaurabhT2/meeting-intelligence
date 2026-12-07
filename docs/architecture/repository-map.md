@@ -6,7 +6,7 @@
 
 | Platform / role | Repository | Active branch | Main HEAD | Status |
 |---|---|---|---|---|
-| Android client | [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `main` | `bf4934f155b47696af403818b86864bd47c348f4` | Active implementation repository |
+| Android client | [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `main` | `5428131e38febae89319f076a9f65ee05e5ffe53` | Active implementation repository |
 | iOS client | [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `main` | `5e16fa5f8af06be9c9d2eaf4c64ddf1b6caaff49` | Active implementation repository |
 | Web client | [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `main` | `c6bc39ee4e0f7d34205c72453c7a6460030290a8` | Active implementation repository |
 | Backend API | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `main` | `2c0f1a360edc7c8571ac7f2918eb790bd7872f44` | Active implementation repository; authenticated Local Agent broker and API-owned orchestration |
