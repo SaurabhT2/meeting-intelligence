@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Recalculate the approved Meeting Intelligence platform parity scorecard.
 
-This tool calculates from an evidence matrix; it does not infer evidence or upgrade
-scores. Missing evidence must remain 0/1, and N/A requires an explicit rationale.
+The calculator validates the matrix against the canonical feature inventory.
+It does not infer evidence or upgrade scores. Missing evidence must be scored
+0/1; N/A is allowed only with an explicit applicability rationale.
 """
 from __future__ import annotations
 
@@ -22,15 +23,50 @@ DIMENSIONS = {
     "UX/accessibility score": 0.05,
 }
 CLIENTS = {"Android", "Web", "iOS"}
-REQUIRED = {"Phase", "Feature ID", "Feature", "Client", *DIMENSIONS}
-SCORE_VALUES = {"0", "1", "2", "3", "4", "N/A", "NA", ""}
+INVENTORY_REQUIRED = {"Phase", "Feature ID", "Feature"}
+MATRIX_REQUIRED = {
+    "Phase", "Feature ID", "Feature", "Client",
+    *DIMENSIONS,
+    *(column.replace(" score", " rationale") for column in DIMENSIONS),
+}
+SCORE_VALUES = {"0", "1", "2", "3", "4", "N/A", "NA"}
+
+
+def read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        return list(reader.fieldnames or []), list(reader)
+
+
+def load_inventory(path: Path) -> dict[str, dict[str, str]]:
+    headers, raw_rows = read_csv(path)
+    missing = INVENTORY_REQUIRED - set(headers)
+    if missing:
+        raise ValueError(f"inventory missing columns: {', '.join(sorted(missing))}")
+    inventory: dict[str, dict[str, str]] = {}
+    for row_number, raw in enumerate(raw_rows, start=2):
+        feature_id = (raw.get("Feature ID") or "").strip()
+        if not feature_id:
+            raise ValueError(f"inventory row {row_number}: empty feature ID")
+        if feature_id in inventory:
+            raise ValueError(f"inventory row {row_number}: duplicate feature ID {feature_id}")
+        inventory[feature_id] = {
+            "phase": (raw.get("Phase") or "").strip(),
+            "feature": (raw.get("Feature") or "").strip(),
+        }
+    if not inventory:
+        raise ValueError("inventory is empty")
+    return inventory
 
 
 def parse_score(value: str, row_number: int, column: str) -> int | None:
     normalized = (value or "").strip()
     if normalized not in SCORE_VALUES:
-        raise ValueError(f"row {row_number}: invalid {column} value {value!r}")
-    if normalized in {"N/A", "NA", ""}:
+        raise ValueError(
+            f"row {row_number}: invalid {column} value {value!r}; "
+            "use 0–4 or N/A with a rationale"
+        )
+    if normalized in {"N/A", "NA"}:
         return None
     return int(normalized)
 
@@ -43,52 +79,78 @@ def weighted_score(cells: list[tuple[int | None, float]]) -> float | None:
     return 100.0 * sum((score / 4.0) * weight for score, weight in applicable) / denominator
 
 
-def load_matrix(path: Path) -> list[dict[str, Any]]:
-    with path.open(encoding="utf-8-sig", newline="") as handle:
-        reader = csv.DictReader(handle)
-        missing = REQUIRED - set(reader.fieldnames or [])
-        if missing:
-            raise ValueError(f"matrix missing columns: {', '.join(sorted(missing))}")
-        rows: list[dict[str, Any]] = []
-        seen: set[tuple[str, str]] = set()
-        for row_number, raw in enumerate(reader, start=2):
-            feature_id = (raw.get("Feature ID") or "").strip()
-            client = (raw.get("Client") or "").strip()
-            if not feature_id or client not in CLIENTS:
-                raise ValueError(f"row {row_number}: invalid feature ID or client {client!r}")
-            key = (feature_id, client)
-            if key in seen:
-                raise ValueError(f"row {row_number}: duplicate feature/client row {key}")
-            seen.add(key)
-            scores = {
-                column: parse_score(raw.get(column, ""), row_number, column)
-                for column in DIMENSIONS
-            }
-            for column, score in scores.items():
-                rationale_column = column.replace(" score", " rationale")
-                if score is None and not (raw.get(rationale_column) or "").strip():
-                    raise ValueError(
-                        f"row {row_number}: N/A in {column} requires a written rationale"
-                    )
-            rows.append(
-                {
-                    "phase": (raw.get("Phase") or "").strip(),
-                    "feature_id": feature_id,
-                    "feature": (raw.get("Feature") or "").strip(),
-                    "client": client,
-                    "scores": scores,
-                }
+def load_matrix(path: Path, inventory_path: Path) -> list[dict[str, Any]]:
+    inventory = load_inventory(inventory_path)
+    headers, raw_rows = read_csv(path)
+    missing = MATRIX_REQUIRED - set(headers)
+    if missing:
+        raise ValueError(f"matrix missing columns: {', '.join(sorted(missing))}")
+
+    rows: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    matrix_feature_ids: set[str] = set()
+    for row_number, raw in enumerate(raw_rows, start=2):
+        feature_id = (raw.get("Feature ID") or "").strip()
+        client = (raw.get("Client") or "").strip()
+        if not feature_id or client not in CLIENTS:
+            raise ValueError(f"row {row_number}: invalid feature ID or client {client!r}")
+        if feature_id not in inventory:
+            raise ValueError(f"row {row_number}: feature ID {feature_id} is not in the canonical inventory")
+        expected = inventory[feature_id]
+        phase = (raw.get("Phase") or "").strip()
+        feature = (raw.get("Feature") or "").strip()
+        if phase != expected["phase"] or feature != expected["feature"]:
+            raise ValueError(
+                f"row {row_number}: inventory mismatch for {feature_id}; "
+                f"expected phase/name {expected['phase']!r}/{expected['feature']!r}, "
+                f"got {phase!r}/{feature!r}"
             )
+
+        key = (feature_id, client)
+        if key in seen:
+            raise ValueError(f"row {row_number}: duplicate feature/client row {key}")
+        seen.add(key)
+        matrix_feature_ids.add(feature_id)
+
+        scores = {
+            column: parse_score(raw.get(column, ""), row_number, column)
+            for column in DIMENSIONS
+        }
+        for column, score in scores.items():
+            rationale_column = column.replace(" score", " rationale")
+            if not (raw.get(rationale_column) or "").strip():
+                raise ValueError(
+                    f"row {row_number}: {rationale_column} is required for "
+                    f"{column}={raw.get(column)!r}"
+                )
+        rows.append({
+            "phase": phase,
+            "feature_id": feature_id,
+            "feature": feature,
+            "client": client,
+            "scores": scores,
+        })
+
     if not rows:
         raise ValueError("matrix is empty")
-    feature_ids = {row["feature_id"] for row in rows}
-    expected = {(feature_id, client) for feature_id in feature_ids for client in CLIENTS}
-    if seen != expected:
-        missing_pairs = sorted(expected - seen)
-        extra_pairs = sorted(seen - expected)
+    missing_inventory_ids = sorted(set(inventory) - matrix_feature_ids)
+    extra_matrix_ids = sorted(matrix_feature_ids - set(inventory))
+    if missing_inventory_ids or extra_matrix_ids:
         raise ValueError(
-            f"matrix must contain exactly one row per feature/client; "
-            f"missing={missing_pairs[:5]}, extra={extra_pairs[:5]}"
+            "matrix feature IDs must exactly match the canonical inventory; "
+            f"missing={missing_inventory_ids[:10]}, extra={extra_matrix_ids[:10]}"
+        )
+    expected_pairs = {
+        (feature_id, client)
+        for feature_id in inventory
+        for client in CLIENTS
+    }
+    if seen != expected_pairs:
+        missing_pairs = sorted(expected_pairs - seen)
+        extra_pairs = sorted(seen - expected_pairs)
+        raise ValueError(
+            "matrix must contain exactly one row per inventory feature/client; "
+            f"missing={missing_pairs[:10]}, extra={extra_pairs[:10]}"
         )
     return rows
 
@@ -137,8 +199,11 @@ def calculate(rows: list[dict[str, Any]], critical_p0: set[str] | None = None) -
                 {"feature_id": feature_id, "gap_points": round(max(values) - min(values), 2)}
             )
     max_gap = max((item["gap_points"] for item in feature_gaps), default=0.0)
-    all_cells = [(row["scores"][column], weight) for row in rows
-                 for column, weight in DIMENSIONS.items()]
+    all_cells = [
+        (row["scores"][column], weight)
+        for row in rows
+        for column, weight in DIMENSIONS.items()
+    ]
     overall = weighted_score(all_cells)
     critical_below_three = [
         feature_id
@@ -182,6 +247,7 @@ def calculate(rows: list[dict[str, Any]], critical_p0: set[str] | None = None) -
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--matrix", type=Path, required=True)
+    parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--output", type=Path)
     parser.add_argument(
         "--critical-p0-feature",
@@ -190,7 +256,8 @@ def main() -> None:
         help="Critical P0 feature ID; repeat for each feature requiring the security score >=3 override.",
     )
     args = parser.parse_args()
-    result = calculate(load_matrix(args.matrix), set(args.critical_p0_feature))
+    rows = load_matrix(args.matrix, args.inventory)
+    result = calculate(rows, set(args.critical_p0_feature))
     rendered = json.dumps(result, indent=2)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
