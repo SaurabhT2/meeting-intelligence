@@ -16,7 +16,6 @@
 
 - [SaurabhT2/meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence)
 - Default branch: `main`.
-- Main HEAD at this verification: `f9318208fb1656eceffcf83f424b06afa41b6047`.
 - Role: cross-platform roadmap, canonical feature/test trackers, architecture, decisions, CI evidence and release governance.
 - This repository is documentation/governance, not a runtime service.
 
