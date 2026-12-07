@@ -479,7 +479,7 @@ The current `trackers/test-traceability.csv` contains 590 scenario rows. Reconci
 
 This means the 590-scenario file is not yet a complete, reliable 173-feature coverage map. It has not been used to infer that an unmapped feature is unimplemented; it is treated as a test-mapping debt register. The next QA task is to remap the 412 unmapped and 22 stale-path scenarios, add the four missing feature IDs, and resolve the two extra IDs.
 
-## 6. Known system-level acceptance gates
+## 7. Known system-level acceptance gates
 
 These cross-cutting dependencies must remain visible even when individual code rows are marked Implemented:
 
@@ -492,7 +492,7 @@ These cross-cutting dependencies must remain visible even when individual code r
 7. **Security:** local two-owner RLS/Storage tests are evidence, but provider-level encryption/key-management evidence and the outstanding Auth hardening owner decision remain separate.
 8. **Cross-client acceptance:** CI/build evidence does not replace authenticated multi-user browser acceptance or signed physical-device acceptance.
 
-## 7. Maintenance rules
+## 8. Maintenance rules
 
 - This file is the **single operational source of truth** for product, platform, capability and feature status.
 - Update the capability mapping and feature row in the same change whenever scope, ownership, dependencies, code status or acceptance evidence changes.
@@ -503,7 +503,7 @@ These cross-cutting dependencies must remain visible even when individual code r
 - Any feature that does not fit a capability must be assigned to an existing capability or trigger an explicit capability taxonomy change. Do not leave orphan feature IDs.
 - Refresh the repository HEAD baseline when the six repository heads are audited again.
 
-## 8. Source and mapping caveats
+## 9. Source and mapping caveats
 
 - The 173 feature IDs and descriptions remain the canonical scope. Their Code status and Verified? values were re-evaluated against the current-main source trees and the current CI evidence listed in section 3; old PR merge labels and old test-run IDs were not treated as current acceptance proof.
 - Capability groupings are a product taxonomy layer added for this top-down view. They are mappings of the existing features, not a claim that a new feature was implemented.
