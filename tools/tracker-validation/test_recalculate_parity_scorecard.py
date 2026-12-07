@@ -72,6 +72,20 @@ class ParityScorecardTests(unittest.TestCase):
         self.assertEqual(result["critical_p0_security_below_3"], ["P0-01"])
         self.assertEqual(result["status"], "RED")
 
+    def test_non_applicable_client_does_not_trigger_critical_override(self):
+        rows = self.base_rows()
+        for row in rows:
+            if row["Client"] != "Android":
+                row["Security/privacy score"] = "N/A"
+                row["Security/privacy rationale"] = "Feature is not applicable to this client."
+            else:
+                row["Security/privacy score"] = "3"
+        with tempfile.TemporaryDirectory() as directory:
+            matrix = self.write_matrix(directory, rows)
+            inventory = self.write_inventory(directory)
+            result = calculate(load_matrix(matrix, inventory), {"P0-01"})
+        self.assertEqual(result["critical_p0_security_below_3"], [])
+
     def test_rejects_missing_client_row(self):
         rows = self.base_rows()[:-1]
         with tempfile.TemporaryDirectory() as directory:
