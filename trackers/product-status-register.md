@@ -71,7 +71,7 @@ The following are the exact `main` HEADs used for this feature reconciliation. T
 
 | Repository | Branch | Audited HEAD |
 |---|---|---|
-| meeting-intelligence | main | `1c8ba528aae5b0c6568d737197ec06358694ca9c` |
+| meeting-intelligence | main | `aa80a6438a650b1127155620b5342942c3612f7c` |
 | meeting-intelligence-android | main | `7dc483f851f1c194a06ab90657286fefdbaeb49e` |
 | meeting-intelligence-ios | main | `4b731e23f96a57d329f0dfec061a73362d46c74c` |
 | meeting-intelligence-web | main | `f65d43919af3ea39c113e77313a2eae8d019832e` |
