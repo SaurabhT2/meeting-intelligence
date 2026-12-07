@@ -6,7 +6,7 @@ The five agreed implementation workstreams have code changes prepared. Implement
 
 | Feature | Implementation result | Verification / external acceptance still required | Pull requests |
 |---|---|---|---|
-| P0-06 — Production API configuration | 100% implementation gates complete on current client mains. Android, Web and iOS use the canonical API hostname. | Authenticated production health/connectivity smoke on Web, Android and iOS. No production deployment was created. | Existing Android #33, iOS #30, Web #39 |
+| P0-06 — Production API configuration | 100% implementation gates complete on current client mains. Android, Web and iOS use the canonical API hostname. | Vercel reports an existing READY production deployment (`dpl_5acckZ3CDrJ1jdK6cZfFhtiwPN8w`) on API main SHA `ef8a746`; authenticated Web/Android/iOS connectivity smoke is still missing. No deployment was created in this pass. | Existing Android #33, iOS #30, Web #39 |
 | P5-17 — Approved follow-up execution | Google Workspace OAuth/PKCE, Vault-backed Gmail/Calendar credentials, approved `send_email` and `create_calendar_event` worker actions; Web connect/reconnect UI added. | Live Google OAuth and non-production Gmail/Calendar delivery require configured Google OAuth client ID/secret/redirect URI and an account that explicitly consents. | API #51; Web #41 |
 | P5-22 — Approval, audit and rollback | Approval-bound compensation for supported internal follow-up drafts, rollback reason/idempotency, audit and outcome-unknown handling are implemented. | Live rollback/failure-recovery acceptance remains. External email delivery is not assumed reversible; unknown provider outcomes require manual reconciliation. | API #53 |
 | P1-07 — Multilingual transcription and language detection | Auto-detection and requested-language paths remain in place; benchmark harness, manifest validation, per-language accuracy/confidence/WER, CPU/GPU procedure and regression tests cover English, Hindi, Marathi and Hinglish accepted labels. | Real consent-cleared reference audio, human-reviewed transcripts/language labels and comparable CPU/GPU benchmark runs are still needed to establish recognition quality. | API #52 |
@@ -43,7 +43,7 @@ The five agreed implementation workstreams have code changes prepared. Implement
 
 ## Explicitly not done
 
-- No production Vercel deployment, preview deployment or production endpoint smoke test.
+- No production Vercel deployment or preview deployment was created in this pass. An existing production deployment is READY; no authenticated production endpoint/client smoke test was run.
 - No live Google OAuth consent, email send or calendar event creation.
 - No production Supabase mutation.
 - No customer/participant audio copied into the repository.
