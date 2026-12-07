@@ -28,7 +28,7 @@ The five agreed implementation workstreams have code changes prepared. Implement
 
 ### P5-18
 - API PR #54 run 47871505080: all configured jobs succeeded. The transactional `P5-18 commitment carry-forward acceptance` step passed using synthetic identities and rolled back all fixture writes.
-- Web PR #40 run 47871305664: ESLint, TypeScript, production build and baseline Playwright browser acceptance passed. A feature-specific authenticated carry-forward approval test was then added to the PR; current-head run 47873138329 is running.
+- Web PR #40 run 47871305664 passed baseline quality/browser acceptance; current-head run 47873138329 passed ESLint, TypeScript, production build and the feature-specific authenticated carry-forward discovery/approval/removal Playwright test.
 
 ### P0-06
 - Source-level release configuration is complete. Green builds/config comparisons do not establish deployed endpoint health; no production or preview deployment was triggered.
