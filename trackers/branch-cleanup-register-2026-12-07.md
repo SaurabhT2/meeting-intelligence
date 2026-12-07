@@ -2,7 +2,7 @@
 
 ## Scope and counting correction
 
-Fresh live GitHub inventory across the six repositories found **58 non-main branch refs**, not 57. The earlier 57 count undercounted API by one: API has 20 non-main branches. This report accounts for every live non-main ref returned by GitHub.
+Fresh live GitHub inventory across the six repositories found **63 non-main branch refs** after adding the five newly merged feature branches, not 57. The earlier 57 count undercounted API by one: API has 20 non-main branches. This report accounts for every live non-main ref returned by GitHub.
 
 A branch being merged into `main` does not imply that its feature is product-accepted; this audit concerns source-control reconciliation only. No branch refs were deleted by this audit.
 
@@ -10,12 +10,12 @@ A branch being merged into `main` does not imply that its feature is product-acc
 
 | Disposition | Branch refs |
 |---|---:|
-| Current head matches a PR merged into main | 50 |
+| Current head matches a PR merged into main | 55 |
 | Current head is an ancestor of main; no unique commits | 2 |
 | Same head SHA as another branch whose PR merged into main | 2 |
 | Superseded/redundant closed, unmerged work; do not merge | 4 |
 | Open PRs; retain pending resolution | 0 |
-| **Total non-main refs** | **58** |
+| **Total non-main refs** | **63** |
 
 **Merge blockers:** None. API PR #43 (P2-27) and central PR #19 (this register) are both merged. P0-03 two-hour signed-upload expiry soak remains a separate product-acceptance gap; its workflow job was skipped.
 
@@ -114,8 +114,8 @@ Legend: **MERGED** = current head is the head of a PR merged into main; **CONTAI
 ## Action list
 
 1. **Already reconciled to main:** 50 branch heads have merged-PR evidence; 2 more are ancestors of main; 2 are duplicate refs pointing at the same merged heads.
-2. **Delete candidates after final confirmation:** 54 merged/contained/alias refs above, plus the 4 superseded/redundant refs — **58 deletion candidates total**. Deletion is a ref-cleanup operation, not a merge.
-3. **Retain:** no non-main branch is required for an open PR; all 58 non-main refs have a reconciled disposition and are deletion candidates after final confirmation.
+2. **Delete candidates after final confirmation:** 59 merged/contained/alias refs above, plus the 4 superseded/redundant refs — **63 deletion candidates total**. Deletion is a ref-cleanup operation, not a merge.
+3. **Retain:** no non-main branch is required for an open PR; all 63 non-main refs have a reconciled disposition and are deletion candidates after final confirmation.
 4. **Do not merge** the superseded API P3-13/P3-14 iterations, the old API P2-15 test branch, or Android P2-15 branch. Their work is covered by later mainline changes or their patch is redundant/regressive.
 5. **Do not confuse merge state with product acceptance:** P0-03 two-hour signed-upload expiry soak remains outstanding even though its branch has no unique commits.
 
@@ -127,3 +127,20 @@ Legend: **MERGED** = current head is the head of a PR merged into main; **CONTAI
 - Merged API PR #43 as `e8eb322fdc0e00fecb3b8e7eb880d283e0d4fe55`; all required CI jobs passed after retry.
 - No feature-code branch was force-merged.
 - No branch refs were deleted.
+
+
+## Newly merged branches — deletion eligibility update (7 December 2026)
+
+The following five feature branches were still present in the live GitHub branch inventory after their PRs merged. Each is now explicitly marked **DELETE ELIGIBLE**: its PR is merged to `main`, its work is represented by the merge recorded below, and there is no remaining open PR for that branch.
+
+| Repository | Branch | Merged PR | Merge commit | Disposition |
+|---|---|---:|---|---|
+| `SaurabhT2/meeting-intelligence-web` | `work/p0-06-canonical-api-host` | #39 | `64ee6ff8b04a46a450635a12a659660b76260547` | **DELETE ELIGIBLE** |
+| `SaurabhT2/meeting-intelligence-android` | `work/p0-06-canonical-api-host` | #33 | `7dc483f851f1c194a06ab90657286fefdbaeb49e` | **DELETE ELIGIBLE** |
+| `SaurabhT2/meeting-intelligence-ios` | `work/p0-06-canonical-api-host` | #30 | `1ae3f50e08907f21fef53fb7ad43c9e545f79d7a` | **DELETE ELIGIBLE** |
+| `SaurabhT2/meeting-intelligence-ios` | `work/p5-17-approved-followup-status` | #31 | `4b731e23f96a57d329f0dfec061a73362d46c74c` | **DELETE ELIGIBLE** |
+| `SaurabhT2/meeting-intelligence-api` | `work/p2-27-transcription-terminal-notifications` | #47 | `ef8a74613bfc0e81cfcf002acda5d07275dd107a` | **DELETE ELIGIBLE** |
+
+Live branch inventory confirms all five refs still exist. The updated inventory is **63 non-main branches: 55 merged, 2 contained, 2 aliases, and 4 superseded/redundant**. All 63 are marked as deletion candidates, subject to the final operator confirmation before executing ref deletion.
+
+**Important:** this update changes only the cleanup register. It does not delete any branch. Android emulator acceptance was still queued at the last recorded CI check; that CI caveat does not change the fact that the Android PR was merged, but should remain visible in the CI status report. P0-03 two-hour signed-upload expiry soak remains a separate product-acceptance gap.
