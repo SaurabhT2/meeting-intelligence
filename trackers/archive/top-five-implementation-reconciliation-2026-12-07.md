@@ -23,12 +23,12 @@ The five agreed implementation workstreams have code changes prepared. Implement
 
 ### P1-07
 - API PR #52 run 47872556332: Ruff lint, Ruff format, pytest and Web browser functional acceptance passed.
-- The local Supabase location/security jobs in that repository-wide workflow are still running; these do not replace the real multilingual audio benchmark.
+- The local Supabase location acceptance passed; the Phase 0/security job is still running. These repository-wide gates do not replace the real multilingual audio benchmark.
 - A prior regression found duplicate accepted-language labels (for example `HI|hi`); the parser now de-duplicates them and the regression test passes.
 
 ### P5-18
 - API PR #54 run 47871505080: all configured jobs succeeded. The transactional `P5-18 commitment carry-forward acceptance` step passed using synthetic identities and rolled back all fixture writes.
-- Web PR #40 run 47871305664: ESLint, TypeScript, production build and Playwright browser acceptance all passed.
+- Web PR #40 run 47871305664: ESLint, TypeScript, production build and baseline Playwright browser acceptance passed. A feature-specific authenticated carry-forward approval test was then added to the PR; current-head run 47873138329 is running.
 
 ### P0-06
 - Source-level release configuration is complete. Green builds/config comparisons do not establish deployed endpoint health; no production or preview deployment was triggered.
