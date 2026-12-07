@@ -7,7 +7,7 @@
 | Platform / role | Repository | Active branch | Main HEAD | Status |
 |---|---|---|---|---|
 | Android client | [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `main` | `1dd9e13f913e3ae315016e6a1e0f22077a75ff1e` | Active implementation repository |
-| iOS client | [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `main` | `0d9025565fe5971fd2fcbfc4489518283b48584d` | Active implementation repository |
+| iOS client | [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `main` | `7315ef9fa9af9598fc7beb20ce98c4322d514e2f` | Active implementation repository |
 | Web client | [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `main` | `5af6c3f8376260f5677680c4fb4959198eea11db` | Active implementation repository |
 | Backend API | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `main` | `14fc28f407bfb568a2779560581f0a32de7a66b7` | Active implementation repository; authenticated Local Agent broker and API-owned orchestration |
 | Windows local inference runtime | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | `main` | `d7d5e5216fde1ce4e3ef5f3ff6145f65a45a8428` | Active implementation repository; API-brokered Whisper/GPU and optional diarization; no Supabase credentials |
@@ -16,7 +16,6 @@
 
 - [SaurabhT2/meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence)
 - Default branch: `main`.
-- Main HEAD at this verification: `f9318208fb1656eceffcf83f424b06afa41b6047`.
 - Role: cross-platform roadmap, canonical feature/test trackers, architecture, decisions, CI evidence and release governance.
 - This repository is documentation/governance, not a runtime service.
 

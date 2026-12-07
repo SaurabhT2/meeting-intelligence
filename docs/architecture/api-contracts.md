@@ -61,6 +61,17 @@ The following routes are implemented in the API source and are grouped by router
 
 The list is a route-family index, not a substitute for generated OpenAPI. Verify exact methods, request bodies and response schemas against the API repository before client integration.
 
+### Assistant analysis evidence fields
+
+The selected-meeting analysis response retains the backward-compatible string arrays `unanswered_questions` and `contradictions`, and can additionally return structured evidence:
+
+- `unanswered_question_evidence`: items with `text` and `evidence_ids`; each item must reference at least one evidence ID present in the selected meeting context.
+- `contradiction_evidence`: items with `text` and `evidence_ids`; each item must reference at least two distinct evidence IDs present in the selected meeting context.
+- Unknown or malformed evidence references are discarded by API validation. The model is instructed not to emit a structured item when it cannot ground the finding.
+
+Clients should preserve the legacy strings for compatibility and use structured evidence IDs for per-finding evidence navigation when supported. The active prompt version is `phase3-grounded-qa-v3`.
+
+
 ## Local Agent task broker (machine-to-API contract)
 
 The Windows Local Agent is not a public client. It authenticates with `X-Local-Agent-Token` and uses `GET /api/v1/local-worker/health`, `POST /api/v1/local-worker/claim`, `POST /api/v1/local-worker/heartbeat`, `POST /api/v1/local-worker/complete`, `POST /api/v1/local-worker/fail`, and `POST /api/v1/local-worker/status`. Claim responses contain only the local inference payload and an expiring signed audio URL. The API validates worker leases and persists all state transitions. `FEATURE_SHARED_GPU_TRANSCRIPTION_ENABLED` gates batch claims; `FEATURE_LIVE_TRANSCRIPTION_ENABLED` gates live-chunk claims. The dedicated token is stored only in API and owner-controlled Local Agent configuration; never in client apps or this public repository.
