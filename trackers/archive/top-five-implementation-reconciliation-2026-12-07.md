@@ -6,7 +6,7 @@ The five agreed implementation workstreams have code changes prepared. Implement
 
 | Feature | Implementation result | Verification / external acceptance still required | Pull requests |
 |---|---|---|---|
-| P0-06 — Production API configuration | 100% implementation gates complete on current client mains. Android, Web and iOS use the canonical API hostname. | Vercel reports an existing READY production deployment (`dpl_5acckZ3CDrJ1jdK6cZfFhtiwPN8w`) on API main SHA `ef8a746`; authenticated Web/Android/iOS connectivity smoke is still missing. No deployment was created in this pass. | Existing Android #33, iOS #30, Web #39 |
+| P0-06 — Production API configuration | 100% implementation gates complete on current client mains. Android, Web and iOS use the canonical API hostname. | Vercel reports an existing READY production deployment (`dpl_5acckZ3CDrJ1jdK6cZfFhtiwPN8w`) on API main SHA `ef8a746`; authenticated Web/Android/iOS connectivity smoke is still missing. A separate cross-cutting upload blocker was found in P0-02 and is tracked in API PR #56. No deployment was created in this pass. | Existing Android #33, iOS #30, Web #39; related API fix #56 |
 | P5-17 — Approved follow-up execution | Google Workspace OAuth/PKCE, Vault-backed Gmail/Calendar credentials, approved `send_email` and `create_calendar_event` worker actions; Web connect/reconnect UI added. | Live Google OAuth and non-production Gmail/Calendar delivery require configured Google OAuth client ID/secret/redirect URI and an account that explicitly consents. | API #51; Web #41 |
 | P5-22 — Approval, audit and rollback | Approval-bound compensation for supported internal follow-up drafts, rollback reason/idempotency, audit and outcome-unknown handling are implemented. | Live rollback/failure-recovery acceptance remains. External email delivery is not assumed reversible; unknown provider outcomes require manual reconciliation. | API #53 |
 | P1-07 — Multilingual transcription and language detection | Auto-detection and requested-language paths remain in place; benchmark harness, manifest validation, per-language accuracy/confidence/WER, CPU/GPU procedure and regression tests cover English, Hindi, Marathi and Hinglish accepted labels. | Real consent-cleared reference audio, human-reviewed transcripts/language labels and comparable CPU/GPU benchmark runs are still needed to establish recognition quality. | API #52 |
@@ -41,6 +41,15 @@ The five agreed implementation workstreams have code changes prepared. Implement
 - API PR #52 and #54 are otherwise independent feature branches.
 - All listed PRs remain open and unmerged. The central P0-21 scorecard PR #26 is also still open and separate from this implementation cohort.
 
+## Cross-cutting production blocker discovered during P0-06 check
+
+The existing READY Vercel API deployment produced three recent transcription upload-session failures during the object-existence check. The API calls `HEAD /storage/v1/object/info/{bucket}/{path}`; Supabase's Storage SDK uses GET for object info. This is in the upload flow (P0-02), not a canonical-hostname configuration failure.
+
+- Fix prepared in API PR #56: use GET `/object/info`, return missing only for `NoSuchKey` or 404 without an error code, and propagate `InvalidJWT`, `NoSuchBucket` and other errors.
+- Regression tests cover existing object, missing object, legacy 404, invalid JWT and missing bucket.
+- PR #56 is unmerged; production remains unchanged until CI, review, merge and an approved deployment.
+- This is a release blocker for real upload acceptance. Do not mark the production upload path healthy from a READY deployment status alone.
+
 ## Explicitly not done
 
 - No production Vercel deployment or preview deployment was created in this pass. An existing production deployment is READY; no authenticated production endpoint/client smoke test was run.
@@ -52,9 +61,9 @@ The five agreed implementation workstreams have code changes prepared. Implement
 
 ## Next acceptance gates
 
-1. Complete current-head CI for API #52 and Web #41.
+1. Complete current-head CI for API #52, Web #41 and API #56.
 2. Obtain Google OAuth runtime configuration and explicit test-account consent for P5-17 live acceptance.
 3. Obtain consent-cleared multilingual benchmark audio and reviewed references for P1-07.
-4. Obtain production endpoint approval and signed-client smoke window for P0-06.
+4. Merge/deploy API PR #56 after CI and review, then verify signed upload-session creation and completion against the existing production API; obtain the production client smoke window for P0-06.
 5. Run integrated rollback/recovery acceptance for P5-22 and owner-meeting operational acceptance for P5-18.
 6. Resolve API PR #51/#53 shared-file integration, then merge the feature batch in the agreed sequence.
