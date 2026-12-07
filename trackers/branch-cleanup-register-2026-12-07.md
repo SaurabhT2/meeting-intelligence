@@ -1,0 +1,49 @@
+# Branch cleanup register — 7 December 2026
+
+Scope: all non-`main` branches currently listed in the six Meeting Intelligence repositories at the time of audit.
+
+**Flag meaning**
+- `YES — can delete`: the current branch head SHA matches the head SHA of a PR recorded as merged into `main`. The branch ref is no longer needed for the merged work.
+- `NO — retain`: an open PR, unmerged/closed PR, or otherwise not confirmed merged into `main`.
+- `REVIEW — do not delete`: a merged PR exists for the branch name, but the current branch head differs from the merged PR head; inspect the additional commits first.
+
+This is a branch-cleanup eligibility register, not an instruction to delete branches. No branches were deleted as part of this audit. A merged PR alone is not enough where the current branch head has moved since that PR.
+
+| Repository | Non-main branch | Current head | PR evidence | Already merged into main / can delete? |
+|---|---|---:|---|---|
+| meeting-intelligence | `docs/consolidate-and-refresh-2026-12-06` | `3bbe4f5` | #18 open | **NO — retain; PR open** |
+| meeting-intelligence-android | `feature/m1-client-upload-idempotency` | `cae1be3` | #26 merged; head matches | **YES — can delete** |
+| meeting-intelligence-android | `feature/p0-12-crash-recording-recovery` | `b93c482` | #31 merged; head matches | **YES — can delete** |
+| meeting-intelligence-android | `feature/p1-16-android-note-timestamp-seek` | `9f3ee5f` | #30 merged; head matches | **YES — can delete** |
+| meeting-intelligence-android | `feature/p1-35-mainactivity-refactor` | `3df947e` | #27 merged; head matches | **YES — can delete** |
+| meeting-intelligence-android | `feature/p2-15-word-detail-tests` | `7c62d43` | #28 closed, not merged | **NO — retain; not merged** |
+| meeting-intelligence-android | `feature/p2-35-local-only-and-six-feature-closure` | `d8030f5` | #25 merged; head matches | **YES — can delete** |
+| meeting-intelligence-ios | `feature/m1-m2-session-recovery-hardening` | `a335b81` | #24 merged; head matches | **YES — can delete** |
+| meeting-intelligence-ios | `feature/p2-29-notes-tone-language` | `2fb52ae` | #23 merged; head matches | **YES — can delete** |
+| meeting-intelligence-ios | `feature/p6-08-ios-timezone-acceptance` | `d80b67a` | #25 merged; head matches | **YES — can delete** |
+| meeting-intelligence-web | `feature/m1-client-upload-idempotency` | `fb6a6b3` | #32 merged; head matches | **YES — can delete** |
+| meeting-intelligence-web | `feature/p1-16-web-note-timestamp-seek` | `f415372` | #34 open | **NO — retain; PR open** |
+| meeting-intelligence-web | `feature/p2-29-notes-tone-language` | `092e452` | #31 merged; head matches | **YES — can delete** |
+| meeting-intelligence-web | `feature/p6-08-browser-acceptance` | `a5efc90` | #33 open | **NO — retain; PR open** |
+| meeting-intelligence-api | `feature/m1-m2-upload-idempotency-hardening` | `c9b9de2` | #29 merged; head matches | **YES — can delete** |
+| meeting-intelligence-api | `feature/m1-upload-lifecycle-cleanup` | `0e190ae` | #31 merged; head matches | **YES — can delete** |
+| meeting-intelligence-api | `feature/m1-worker-resilience-upload-lifecycle` | `8c4fcf7` | #30 merged; head matches | **YES — can delete** |
+| meeting-intelligence-api | `feature/p0-03-signed-upload-expiry-soak` | `ca8796e` | #7 merged, but current head differs from merged PR head `077b2c9` | **REVIEW — do not delete yet** |
+| meeting-intelligence-api | `feature/p1-21-delete-meeting-acceptance` | `14deb3a` | #32 merged; head matches | **YES — can delete** |
+| meeting-intelligence-api | `feature/p2-15-api-word-metadata-persistence` | `67a79e0` | #33 merged; head matches | **YES — can delete** |
+| meeting-intelligence-api | `feature/p2-29-notes-tone-language` | `d32a966` | #28 merged; head matches | **YES — can delete** |
+| meeting-intelligence-api | `feature/wave1-evaluation-harness-hardening` | `32c29f9` | #34 open | **NO — retain; PR open** |
+| meeting-intelligence-local-agent | `feature/p2-15-word-level-timestamps` | `748c72c` | #1 merged; head matches | **YES — can delete** |
+
+## Audit summary
+
+| Classification | Count |
+|---|---:|
+| Confirmed merged; eligible for deletion | **17** |
+| Not merged / open PR; retain | **5** |
+| Merged PR exists but branch head moved; manual review | **1** |
+| **Total non-main branches audited** | **23** |
+
+Repository distribution: core 1, Android 6, iOS 3, Web 4, API 8, Local Agent 1.
+
+**Deletion rule:** delete only rows flagged `YES — can delete`. Keep the `REVIEW` row until its post-merge commits are reconciled. Keep all `NO` rows until their PRs are merged or the work is explicitly abandoned.
