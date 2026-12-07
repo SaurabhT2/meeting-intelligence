@@ -113,7 +113,7 @@ Legend: **MERGED** = current head is the head of a PR merged into main; **CONTAI
 
 ## Action list
 
-1. **Already reconciled to main:** 50 branch heads have merged-PR evidence; 2 more are ancestors of main; 2 are duplicate refs pointing at the same merged heads.
+1. **Already reconciled to main:** 55 branch heads have merged-PR evidence; 2 more are ancestors of main; 2 are duplicate refs pointing at the same merged heads.
 2. **Delete candidates after final confirmation:** 59 merged/contained/alias refs above, plus the 4 superseded/redundant refs — **63 deletion candidates total**. Deletion is a ref-cleanup operation, not a merge.
 3. **Retain:** no non-main branch is required for an open PR; all 63 non-main refs have a reconciled disposition and are deletion candidates after final confirmation.
 4. **Do not merge** the superseded API P3-13/P3-14 iterations, the old API P2-15 test branch, or Android P2-15 branch. Their work is covered by later mainline changes or their patch is redundant/regressive.
