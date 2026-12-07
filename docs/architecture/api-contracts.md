@@ -9,7 +9,7 @@ Base prefix: `/api/v1`
 1. Android and web clients use the same versioned backend contract.
 2. Android offline transcription remains client-side and can sync without uploading audio.
 3. Audio upload is an explicit user action and uses a short-lived signed URL to a private bucket.
-4. Server inference is provider-neutral; the first local provider is faster-whisper on a CUDA workstation.
+4. Server inference is provider-neutral. The Local Agent defaults to Faster-Whisper and supports an explicitly configured local whisper.cpp CLI provider for batch jobs; live transcription currently requires Faster-Whisper.
 5. Long-running transcription is asynchronous and represented by a stable job ID.
 6. Transcripts, timestamped segments, speaker attribution, and generated meeting notes are persisted separately.
 7. API errors use stable machine-readable codes.
@@ -41,6 +41,7 @@ The following routes are implemented in the API source and are grouped by router
 | Router group | Route family | Purpose |
 |---|---|---|
 | Assistant jobs | POST /api/v1/assistant/jobs, GET /api/v1/assistant/jobs/{job_id} | Queue and poll durable local-model Q&A/analysis jobs |
+| Assistant analysis | POST /api/v1/assistant/analyze | Analyze selected meeting context, including unanswered questions and potential contradictions with evidence references |
 | Assistant indexing | POST /api/v1/assistant/index | Queue assistant evidence indexing |
 | Selected-meeting reports | POST /api/v1/assistant/reports | Generate evidence-grounded reports from 1–20 selected meetings |
 | Saved assistant answers | GET/POST /api/v1/assistant/answers | List and persist owner-scoped answers and citations |
