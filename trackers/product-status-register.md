@@ -122,7 +122,7 @@ Cross-client foundations, configuration, API contracts, build/release integratio
 | P0-11 | iOS and Web integration verification | Partial | Partially verified | meeting-intelligence-web | meeting-intelligence-ios | Re-run the credential-gated Playwright suite with two isolated test users and execute sign-in, upload, transcript and owner-isolation flows against an approved test API; complete the matching signed iPhone smoke test. |
 | P0-13 | Document processing data flows | Implemented | Partially verified | Cross-platform / owner not explicit | Cross-platform; no single repository owner | Per-client Android local/Shared GPU, Web upload, iOS upload, local worker, notes/assistant inference endpoint and live-chunk retention flows are documented and reconciled with current main code. Private worker endpoint location is explicit… |
 | P0-17 | Documentation matches code | Partial | Partially verified | Cross-platform / owner not explicit | Cross-platform; no single repository owner | Rechecked central and API main documentation. The cross-repository contract and architecture documentation exists, but the parity-scorecard documents conflict on whether starting scores are owner-approved, and the documented baseline is provisional. Complete a fresh cross-repository docs-to-code consistency pass before marking complete. |
-| P1-35 | Split MainActivity into per-screen files | Partial | Partially verified | meeting-intelligence-android | None identified from current row | Sign-in, brand mark, overview/live transcript, transcription, History, Ask meetings, workspace navigation and the 313-line workspace root composable are extracted into dedicated Kotlin files. `MainActivity.kt` is reduced to 308 lines and r… |
+| P1-35 | Split MainActivity into per-screen files | Implemented | Partially verified | meeting-intelligence-android | None identified from current row | `MainActivity.kt` is reduced to 52 lines and now handles Activity lifecycle, authentication callback consumption and top-level signed-in routing. Workspace theme/loading state/design tokens/reusable Compose UI are extracted to `WorkspaceUi.kt`; screen-specific UI is in dedicated files. PR #27 merged to Android main (merge commit `c66123064dfe1cb010e30dbab70968bb120f4246`). Current-main Android CI run 47734850336 passed unit tests, lint, debug APK assembly and 16 KB alignment; emulator-acceptance job remains queued. Keep verification Partially verified until emulator acceptance completes. |
 
 ### Product governance & parity
 
@@ -429,8 +429,8 @@ Consent-based location, venue, meeting context, travel timeline and location dat
 
 | Code status | Feature count |
 |---|---:|
-| Implemented | 116 |
-| Partial | 45 |
+| Implemented | 117 |
+| Partial | 44 |
 | Pending | 9 |
 | Deferred | 2 |
 | Not implemented | 1 |
@@ -457,6 +457,7 @@ The following implementation-status corrections were made after inspecting curre
 - **P0-17 Documentation matches code:** downgraded to Partial. The current parity-scorecard documents disagree about whether the starting score is approved; the score remains provisional.
 - **P0-21 Parity scorecard baseline:** downgraded to Partial / Not verified. Owner approval of the weights is recorded, but the feature × client evidence matrix and approved starting score are not complete.
 - **P1-16 Timestamp-linked notes:** upgraded to Implemented. Current Android, iOS and Web clients all contain timestamp-to-source-audio navigation, backed by API timestamped-note data. Verification remains Partial because the full authenticated, physical-device cross-client acceptance is incomplete.
+- **P1-35 Split MainActivity into per-screen files:** upgraded to Implemented after re-reading Android main. `MainActivity.kt` is 52 lines; PR #27 is merged and current-main unit tests/lint/APK/alignment passed. Emulator acceptance remains queued, so verification stays Partially verified.
 - **P5-18 Automatic commitment carry-forward:** downgraded to Partial. Current implementation is an explicit, user-triggered carry-forward action; it is not unattended automatic carry-forward.
 
 Verification corrections:
