@@ -1,0 +1,32 @@
+name: Parity calculator validation
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/parity-calculator.yml"
+      - "tools/tracker-validation/**"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/parity-calculator.yml"
+      - "tools/tracker-validation/**"
+
+permissions:
+  contents: read
+
+jobs:
+  parity-calculator:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validation tools
+        run: python -m compileall -q tools/tracker-validation
+      - name: Run parity calculator unit tests
+        working-directory: tools/tracker-validation
+        run: python -m unittest -v
