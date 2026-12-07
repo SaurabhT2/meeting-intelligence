@@ -22,8 +22,8 @@ The five agreed implementation workstreams have code changes prepared. Implement
 - API PR #53 run 47849085009: all configured jobs succeeded, including quality/tests, browser acceptance and local Supabase acceptance.
 
 ### P1-07
-- API PR #52 run 47872556332: Ruff lint, Ruff format, pytest and Web browser functional acceptance passed.
-- The local Supabase location acceptance passed; the Phase 0/security job is still running. These repository-wide gates do not replace the real multilingual audio benchmark.
+- API PR #52 run 47872556332: Ruff lint, Ruff format, pytest, Web browser functional acceptance, local Supabase location acceptance and local Supabase Phase 0/security acceptance all passed.
+- These repository-wide gates do not replace the real multilingual audio benchmark; no consent-cleared reference-audio corpus or CPU/GPU quality comparison was run.
 - A prior regression found duplicate accepted-language labels (for example `HI|hi`); the parser now de-duplicates them and the regression test passes.
 
 ### P5-18
