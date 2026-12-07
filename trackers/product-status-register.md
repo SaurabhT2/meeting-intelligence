@@ -42,20 +42,31 @@ The Local Agent is a runtime dependency, not a fourth end-user client. The centr
 | Windows Local Agent | Yes — conditional runtime component | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | Owner-controlled Windows GPU inference runtime; availability depends on host, API broker configuration and worker being online |
 | Central governance | Yes — non-runtime | [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | This product register, architecture and release governance; not a product platform |
 
-### Repository baseline
+### Repository baseline — freshly re-read 7 December 2026
 
-All six repositories were recorded on `main` in the 5 December 2026 repository audit. These SHAs are the recorded baseline, not a fresh CI or production-health certification.
+The following are the exact `main` HEADs used for this feature reconciliation. They supersede the 5–6 December baseline above. A green repository CI run is not equivalent to full product acceptance.
 
-**Re-checked 6 December 2026:** only Android's HEAD had moved (`bf4934f` → `5428131`, PR #24). Its latest `main` CI run (47656940586) passed both `build` and the self-hosted `emulator-acceptance` job, replacing the failed run 47490167713 recorded on 5 December. No feature status or verification value was changed by this re-check. See the [code repository review](../docs/reviews/code-repositories-review-2026-12-06.md).
-
-| Repository | Branch | Recorded HEAD |
+| Repository | Branch | Audited HEAD |
 |---|---|---|
-| meeting-intelligence-android | main | `5428131e38febae89319f076a9f65ee05e5ffe53` |
-| meeting-intelligence-ios | main | `5e16fa5f8af06be9c9d2eaf4c64ddf1b6caaff49` |
-| meeting-intelligence-web | main | `c6bc39ee4e0f7d34205c72453c7a6460030290a8` |
-| meeting-intelligence-api | main | `2c0f1a360edc7c8571ac7f2918eb790bd7872f44` |
-| meeting-intelligence-local-agent | main | `e3a91a5fb5ba5588c981801231539119dec54867` |
-| meeting-intelligence | main | Central governance repository |
+| meeting-intelligence | main | `36a3882b4af89139ceecc90a948f240940486f22` |
+| meeting-intelligence-android | main | `1dd9e13f913e3ae315016e6a1e0f22077a75ff1e` |
+| meeting-intelligence-ios | main | `337d39f163eef6672d6d9e5e86a7810befafd6c5` |
+| meeting-intelligence-web | main | `5af6c3f8376260f5677680c4fb4959198eea11db` |
+| meeting-intelligence-api | main | `6a20834ab77fef753b55a33ec4cecbef7f230495` |
+| meeting-intelligence-local-agent | main | `82ab16bb66fd90dd57db023a5a4e27dff774b91b` |
+
+### Current main CI evidence used in this audit
+
+| Repository | Run | Result | What it proves / does not prove |
+|---|---:|---|---|
+| Android | [47734850336](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/47734850336) | Build, unit tests, lint, APK and 16 KB alignment passed; emulator acceptance queued | Host-side checks passed; no emulator/device acceptance claim |
+| iOS | [47729811756](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/47729811756) | Passed | Swift parse, security and Phase 6 contract scripts, DST formatter test and simulator build; no full UI/XCTest suite |
+| Web | [47761927745](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/47761927745) | Passed | Lint, typecheck, production build and Phase 6 Playwright browser acceptance; workflow explicitly filters browser tests to Phase 6 |
+| API | [47760231620](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/47760231620) | Passed, except separate P0-03 two-hour soak skipped | Ruff, full pytest, Phase 0 security, P1-28 owner isolation, signed-upload URL contract, Phase 5 workflow-control-plane SQL acceptance and Phase 6 DB acceptance passed |
+| Local Agent | [47724772932](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/47724772932) | Passed | Current-main Python unit tests and Ruff passed |
+| Central governance | No CI workflow run found | No CI evidence | Documentation repository; feature-status review is manual |
+
+The Web Phase 4 authenticated Playwright file exists but is not selected by the current Web CI command, which runs only the Phase 6 location suite. The API browser job has no E2E identity credentials, so it does not substitute for authenticated Phase 4 UI acceptance.
 
 ## 3. Product capability coverage
 
@@ -110,7 +121,7 @@ Cross-client foundations, configuration, API contracts, build/release integratio
 | P0-10 | Android CI, lint, unit tests, APK and alignment | Implemented | Partially verified | meeting-intelligence-android | None identified from current row | Run final Phase 0-5 acceptance and instrumentation on the frozen branch head. |
 | P0-11 | iOS and Web integration verification | Partial | Partially verified | meeting-intelligence-web | meeting-intelligence-ios | Re-run the credential-gated Playwright suite with two isolated test users and execute sign-in, upload, transcript and owner-isolation flows against an approved test API; complete the matching signed iPhone smoke test. |
 | P0-13 | Document processing data flows | Implemented | Partially verified | Cross-platform / owner not explicit | Cross-platform; no single repository owner | Per-client Android local/Shared GPU, Web upload, iOS upload, local worker, notes/assistant inference endpoint and live-chunk retention flows are documented and reconciled with current main code. Private worker endpoint location is explicit… |
-| P0-17 | Documentation matches code | Implemented | Partially verified | Cross-platform / owner not explicit | Cross-platform; no single repository owner | Cross-repository API contract, environment, migration, README and native-build consistency audit completed on 1 Dec 2026. Runtime endpoint health/release approval is separately tracked under P0-06. |
+| P0-17 | Documentation matches code | Partial | Partially verified | Cross-platform / owner not explicit | Cross-platform; no single repository owner | Rechecked central and API main documentation. The cross-repository contract and architecture documentation exists, but the parity-scorecard documents conflict on whether starting scores are owner-approved, and the documented baseline is provisional. Complete a fresh cross-repository docs-to-code consistency pass before marking complete. |
 | P1-35 | Split MainActivity into per-screen files | Partial | Partially verified | meeting-intelligence-android | None identified from current row | Sign-in, brand mark, overview/live transcript, transcription, History, Ask meetings, workspace navigation and the 313-line workspace root composable are extracted into dedicated Kotlin files. `MainActivity.kt` is reduced to 308 lines and r… |
 
 ### Product governance & parity
@@ -121,8 +132,8 @@ Product decisions, product-wide parity baselines and governance artefacts.
 
 | Feature ID | Feature | Code status | Verified? | Primary code owner | Depends on | Evidence / next action |
 |---|---|---|---|---|---|---|
-| P0-16 | Record Phase 0 decisions | Implemented | Not verified | meeting-intelligence (central governance) | None identified from current row | All 11 owner decisions approved and recorded in docs/decisions/phase0-owner-decisions.md; use approved constraints for downstream work. |
-| P0-21 | Parity scorecard baseline | Implemented | Verified | Cross-platform / owner not explicit | None identified from current row | Proposal: https://github.com/SaurabhT2/meeting-intelligence/blob/main/trackers/archive/parity-scorecard-proposal.md. After approval, produce the feature × client evidence matrix using the canonical 173-feature inventory, CI/device evidence and sou… |
+| P0-16 | Record Phase 0 decisions | Implemented | Verified | meeting-intelligence (central governance) | None identified from current row | Verified against docs/decisions/phase0-owner-decisions.md on central main: all 11 Phase 0 owner decisions are explicitly recorded as approved on 30 November 2026. Approval is governance evidence only and does not waive implementation or release gates. |
+| P0-21 | Parity scorecard baseline | Partial | Not verified | Cross-platform / owner not explicit | None identified from current row | Current central/API main contains the scorecard proposal and a provisional 24.75% baseline. Owner decision records approval of the weights, but the API phase0-parity-scorecard.md still labels the baseline provisional and says the starting scores are not approved. The feature × client evidence matrix and refreshed score are not complete. |
 
 ### Meeting capture, live sessions & recovery
 
@@ -174,7 +185,7 @@ Listen, navigate, search, edit and annotate transcripts and audio.
 
 | Feature ID | Feature | Code status | Verified? | Primary code owner | Depends on | Evidence / next action |
 |---|---|---|---|---|---|---|
-| P1-16 | Timestamp-linked notes | Partial | Partially verified | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | iOS PR #16 is merged (CI 47352695508); Android PR #30 is merged (1067e81; PR CI 47732334945 and main build job 47732745622 passed; emulator acceptance is queued). Android now loads the owner-scoped signed audio URL on note tap and seeks once the player is ready. Web PR #34 adds the equivalent timestamped-note controls; lint, typecheck and build passed in run 47731282180, but its authenticated browser scenarios were skipped. Remaining acceptance: exercise note tap → signed audio load → seek with an authenticated timestamped recording on Android, iOS and Web.
+| P1-16 | Timestamp-linked notes | Implemented | Partially verified | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | Current main implementations: Android meeting-detail timestamp note navigation and Playback.kt; iOS Views/MeetingDetailView.swift jumpToNoteTimestamp; Web src/app/page.tsx pendingNoteSeek/audioPlayer.currentTime; API app/api/library.py timestamped human-note endpoints. Android unit tests include PlaybackTest.kt; Web PR #34 browser job passed, but Web main CI's browser job is scoped to Phase 6 and Android emulator acceptance remains queued. |
 | P1-17 | Full audio playback | Implemented | Partially verified | meeting-intelligence-android | meeting-intelligence-api | Android #20 (2cd7287), iOS #17 (ef21257) and Web #28 (1fb6024) are merged; CI runs 47331792833, 47387946578 and 47331807038 passed. Remaining acceptance: signed playback, seek, URL refresh and owner isolation on physical devices/browser.
 | P1-18 | Timestamp-to-audio seeking | Implemented | Not verified | meeting-intelligence-android | meeting-intelligence-web; meeting-intelligence-ios | Device-level acceptance. |
 | P1-19 | Highlight active transcript segment | Implemented | Not verified | meeting-intelligence-android | None identified from current row | Device-level acceptance. |
@@ -257,9 +268,9 @@ Identity, isolation, RLS, consent, retention, processing-mode controls and secur
 
 | Feature ID | Feature | Code status | Verified? | Primary code owner | Depends on | Evidence / next action |
 |---|---|---|---|---|---|---|
-| P0-03 | Migrations, RLS and storage policies | Implemented | Verified | meeting-intelligence-api | External dependency: Supabase | GitHub Actions run 46716580246; failed job 142890178619. Other jobs in the run passed. No hosted Supabase URL was used for this expiry-soak job. |
-| P0-14 | Privacy copy matches processing | Implemented | Verified | meeting-intelligence-android | meeting-intelligence-web; meeting-intelligence-ios; meeting-intelligence-api | Complete combined iOS PR #4 CI and merge. Verify cancel sends no audio, accepted upload transfers only the selected file, and notes-generation disclosure identifies transcript transfer plus endpoint-location/retention configuration. |
-| P0-15 | Feature flags and release configuration | Implemented | Verified | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | API PR #9 CI run 46720085210 is green across all four jobs; iOS PR #5 CI run 46706163049 build is green. PR merge state not independently verified in this reconciliation. API enforcement returns 403 FEATURE_DISABLED for new Shared GPU uplo… |
+| P0-03 | Migrations, RLS and storage policies | Implemented | Verified | meeting-intelligence-api | External dependency: Supabase | Current API main run 47760231620: Quality and tests, local Supabase Phase 0 security acceptance, migration-version uniqueness, private audio bucket provisioning, two-owner RLS acceptance and signed-upload URL contract all passed. The separate two-hour signed-upload expiry soak was skipped and remains a distinct acceptance item. |
+| P0-14 | Privacy copy matches processing | Implemented | Partially verified | meeting-intelligence-android | meeting-intelligence-web; meeting-intelligence-ios; meeting-intelligence-api | Current main code contains explicit upload/processing disclosure in Android TranscribeScreen.kt, iOS RecordingView.swift and MeetingDetailView.swift, and Web src/app/page.tsx; Android SensitiveLoggingContractTest.kt is present. No current authenticated end-to-end test verifies cancel/no-transfer and accepted-transfer behavior across all three clients; Android emulator acceptance is still queued. |
+| P0-15 | Feature flags and release configuration | Implemented | Partially verified | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | Current API main contains tests/test_feature_flags.py and tests/test_feature_flag_enforcement.py; Android, iOS and Web clients fetch and apply feature flags. API main run 47760231620 passed the complete pytest suite. Cross-client runtime acceptance of every disabled-feature path is not in the current CI gates. |
 | P0-22 | Port hardening fixes to iOS | Partial | Partially verified | meeting-intelligence-ios | None identified from current row | Run device-lock/reboot, session restore/refresh/logout, interrupted recording recovery and secure-storage checks on a physical iPhone; compare the same flows with Android. Automated source-level security guard is now on main. Keep Keychain… |
 
 ### Privacy, security & processing controls
@@ -315,7 +326,7 @@ Meeting Q&A, cross-meeting search, grounded answers, retrieval, abstention, eval
 | P3-14 | Contradiction detection | Partial | Partially verified | meeting-intelligence-api | meeting-intelligence-web | API PR https://github.com/SaurabhT2/meeting-intelligence-api/pull/25. Token-boundary citation regression passed in run 47347840655. Next: evaluate reviewed conflict labels with local predictions. |
 | P3-15 | Retrieval permissions and isolation | Implemented | Partially verified | meeting-intelligence-api | External dependency: Supabase | Cross-owner retrieval isolation tests now cover per-meeting Q&A, assistant job lookup, vector chunk search and saved assistant answer list/delete operations. Foreign-owner evidence is not returned and the Q&A service is not invoked with fo… |
 | P3-16 | Evaluation harness | Partial | Partially verified | meeting-intelligence-api | None identified from current row | Offline evaluation harness and synthetic golden fixtures are implemented for decisions, unanswered questions, contradictions, actions, citation provenance, abstention and p50/p95 latency. Remaining: run against human-reviewed meetings and … |
-| P3-17 | Prompt versioning and output validation | Implemented | Verified | meeting-intelligence-api | None identified from current row | API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/11 (merged e49e5ad). No hosted data or external model configuration changed. |
+| P3-17 | Prompt versioning and output validation | Implemented | Verified | meeting-intelligence-api | None identified from current row | Current API main: app/services/meeting_qa.py exposes PROMPT_VERSION; tests/test_meeting_qa.py includes test_qa_prompt_version_is_returned_with_verified_response and rejects unknown/mismatched citations. Both are included in API main run 47760231620, whose Quality and tests job passed. Human-reviewed model-quality evaluation remains separately tracked under P3-16. |
 | P3-18 | Interactive job priority | Partial | Not verified | meeting-intelligence-api | meeting-intelligence-local-agent | Interactive Q&A is scheduled ahead of notes and batch transcription after latency-sensitive live chunks; strict next-job priority is implemented. |
 | P3-19 | Optional cloud model | Pending | Not verified | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | Explicit Phase 0 decision and consent model. |
 
@@ -351,16 +362,16 @@ Decision and commitment ledgers, ownership, lifecycle, actions, reminders and fo
 | P4-08 | Decision ownership and approval | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-web | Workflow acceptance. |
 | P4-09 | Decision lifecycle | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-web | Lifecycle regression tests. |
 | P4-10 | Decision revision/reversal history | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-web | Full UI acceptance. |
-| P4-11 | Decision contradiction detection | Implemented | Verified | Cross-platform / owner not explicit | None identified from current row | Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/19 (merged d8bb2b8). Review state does not mutate source decisions. |
+| P4-11 | Decision contradiction detection | Implemented | Partially verified | meeting-intelligence-api | meeting-intelligence-web | Current API main implements detect_decision_conflict in app/services/executive_insights.py; tests/test_executive_insights_service.py covers antonym, negation and value-mismatch candidates and passed in run 47760231620. Web conflict inbox exists, but current Web CI runs only Phase 6 browser acceptance; full authenticated Phase 4 UI acceptance has not run. |
 | P4-12 | Commitment Ledger | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-web | Full application E2E. |
 | P4-13 | Commitment owner, recipient and due date | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-web | Extraction quality testing. |
 | P4-14 | Commitment status and carry-forward | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-web | Cross-meeting acceptance. |
 | P4-15 | Commitment closure verification | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-web | Real-meeting validation. |
-| P4-16 | Pending decision dashboard | Implemented | Verified | meeting-intelligence-web | meeting-intelligence-api | Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/14 (merged d9ed6ca). |
-| P4-21 | Strategic priority tracking | Implemented | Verified | meeting-intelligence-api | meeting-intelligence-web | Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/12 (merged 97f3f9b); API lifecycle contracts in tests/test_executive_insights_api.py. |
-| P4-22 | Promise-to-delivery tracking | Implemented | Verified | Cross-platform / owner not explicit | None identified from current row | Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/16 (merged 0ef45e1). No Vercel deployment or preview. |
-| P4-23 | Cross-meeting risk detection | Implemented | Verified | Cross-platform / owner not explicit | None identified from current row | API PR: https://github.com/SaurabhT2/meeting-intelligence-api/pull/12 (merged b3016e4); Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/18 (merged b1cd1c8). Review state is separate from source records; no source mutatio… |
-| P4-24 | Commitment escalation suggestions | Implemented | Verified | Cross-platform / owner not explicit | None identified from current row | Web PR: https://github.com/SaurabhT2/meeting-intelligence-web/pull/15 (merged d5e2762). Review-only; no external message sending. |
+| P4-16 | Pending decision dashboard | Implemented | Partially verified | meeting-intelligence-web | meeting-intelligence-api | Current API main exposes the owner-scoped decision dashboard and tests it in tests/test_executive_insights_api.py; Web memory UI includes the Pending decision dashboard. API main pytest passed in run 47760231620. The authenticated Phase 4 Playwright scenario exists but is not selected by the Web main CI workflow, so full UI acceptance remains open. |
+| P4-21 | Strategic priority tracking | Implemented | Partially verified | meeting-intelligence-api | meeting-intelligence-web | Current API main implements priority lifecycle and status history in app/api/executive_insights.py and repository/service layers; tests/test_executive_insights_api.py and tests/test_executive_insights_service.py run in API main CI 47760231620. Web priorities UI exists; authenticated Phase 4 browser acceptance is not run by current Web CI. |
+| P4-22 | Promise-to-delivery tracking | Implemented | Partially verified | meeting-intelligence-api | meeting-intelligence-web | Current API main implements promise-to-delivery analytics in app/services/executive_insights.py and app/api/executive_insights.py; service/API tests run in API main CI 47760231620. Web /delivery UI exists; current browser CI does not execute the authenticated Phase 4 delivery scenario. |
+| P4-23 | Cross-meeting risk detection | Implemented | Partially verified | meeting-intelligence-api | meeting-intelligence-web | Current API main implements cross-meeting risk detection and review persistence in app/services/executive_insights.py and app/api/executive_insights.py; tests run in API main CI 47760231620. Web risk-review UI exists; authenticated Phase 4 browser acceptance is not part of the current Web CI selection. |
+| P4-24 | Commitment escalation suggestions | Implemented | Partially verified | meeting-intelligence-api | meeting-intelligence-web | Current API main implements escalation suggestions and review-only state in app/services/executive_insights.py and app/api/executive_insights.py; tests run in API main CI 47760231620. Web escalation UI exists; authenticated Phase 4 browser acceptance is not part of current Web CI. |
 | P4-25 | Memory correction, export and deletion | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-web | Final privacy UX and retention acceptance. |
 | P4-26 | Persistent speaker voiceprints | Not implemented | Not verified | meeting-intelligence (central governance) | meeting-intelligence-api; meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | Separate opt-in, consent, deletion and legal review. |
 
@@ -389,7 +400,7 @@ Specialist agents, orchestration, external systems, approved execution, MCP, web
 | P5-15 | Task manager integration | Partial | Partially verified | meeting-intelligence-api | None identified from current row | Working task/project provider adapters. |
 | P5-16 | CRM integration | Partial | Partially verified | meeting-intelligence-api | meeting-intelligence-web | One working CRM connector. |
 | P5-17 | Approved follow-up execution | Partial | Not verified | meeting-intelligence-api | meeting-intelligence-android | Android expiry-aware approve/reject UI, optional rejection reason and server-authoritative decisions are implemented; authenticated live API execution acceptance remains. |
-| P5-18 | Automatic commitment carry-forward | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-web | Cross-meeting operational validation. |
+| P5-18 | Automatic commitment carry-forward | Partial | Partially verified | meeting-intelligence-api | meeting-intelligence-web | Current API main exposes an explicit user-triggered carry-forward operation in the commitments API/repository; Web Commitment Ledger provides a Carry forward action. This is reviewed/manual carry-forward, not automatic carry-forward. API commitment and repository tests are included in main CI run 47760231620; unattended automatic carry-forward remains unimplemented. |
 | P5-19 | ICS export and reminders | Implemented | Not verified | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | External calendar sync. |
 | P5-20 | Webhooks and external API | Partial | Partially verified | meeting-intelligence-api | External dependency: Supabase | DNS-pinned HTTPS webhook delivery, TLS verification, HMAC signing, stable idempotency, retry classification and local TLS/SSRF acceptance tests are implemented and merged. Public DNS/TLS/external delivery acceptance remains. |
 | P5-21 | MCP server | Implemented | Not verified | meeting-intelligence-api | None identified from current row | External MCP client integration and security acceptance. |
@@ -418,14 +429,55 @@ Consent-based location, venue, meeting context, travel timeline and location dat
 
 | Code status | Feature count |
 |---|---:|
-| Implemented | 113 |
-| Partial | 48 |
+| Implemented | 116 |
+| Partial | 45 |
 | Pending | 9 |
 | Deferred | 2 |
 | Not implemented | 1 |
 | **Total** | **173** |
 
 These are code/inventory states, not a release-readiness score. The verification column in each capability section is the separate evidence view.
+
+### Fresh verification roll-up
+
+| Verification status | Feature count |
+|---|---:|
+| Verified | 3 |
+| Partially verified | 71 |
+| Not verified | 99 |
+| **Total** | **173** |
+
+The verification bar is deliberately stricter than “PR merged” or “repository CI green.” Verified means current-main, feature-specific evidence exists at the layer the feature claims. A passing API unit test can support partial verification when client integration or acceptance remains open.
+
+## 6. Fresh 173-feature reconciliation — 7 December 2026
+
+All 173 feature rows above were re-read against the current `main` source trees of the six repositories listed above. The previous roll-up (113 Implemented / 48 Partial / 9 Pending / 2 Deferred / 1 Not implemented) did not match the 173 feature rows on central `main`; the row-level counts before this audit were 118 / 43 / 9 / 2 / 1. The row-level status was recalculated rather than copying the old roll-up.
+
+The following implementation-status corrections were made after inspecting current code and contracts:
+- **P0-17 Documentation matches code:** downgraded to Partial. The current parity-scorecard documents disagree about whether the starting score is approved; the score remains provisional.
+- **P0-21 Parity scorecard baseline:** downgraded to Partial / Not verified. Owner approval of the weights is recorded, but the feature × client evidence matrix and approved starting score are not complete.
+- **P1-16 Timestamp-linked notes:** upgraded to Implemented. Current Android, iOS and Web clients all contain timestamp-to-source-audio navigation, backed by API timestamped-note data. Verification remains Partial because the full authenticated, physical-device cross-client acceptance is incomplete.
+- **P5-18 Automatic commitment carry-forward:** downgraded to Partial. Current implementation is an explicit, user-triggered carry-forward action; it is not unattended automatic carry-forward.
+
+Verification corrections:
+- **P0-03** now cites current API main run 47760231620. Migration reset, local security/RLS, storage provisioning and signed-upload URL contract passed; the separate two-hour expiry soak was skipped.
+- **P0-14 and P0-15** are Partially verified, not Verified: source code and API/client contracts exist, but full cross-client authenticated acceptance is absent.
+- **P0-16** is Verified from the explicit approval record for all 11 owner decisions in `docs/decisions/phase0-owner-decisions.md`.
+- **P0-21** is Not verified.
+- **P3-17** remains Verified at the API prompt-version/output-validation contract layer; human-reviewed model-quality evaluation remains separate.
+- **P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24** are Partially verified. API/service tests pass on current main, but the Web CI workflow does not execute the authenticated Phase 4 browser suite.
+
+### Test-traceability audit (supporting evidence, not a status source)
+
+The current `trackers/test-traceability.csv` contains 590 scenario rows. Reconciliation against current main trees found:
+- 156 scenario rows point to test file paths present on current main.
+- 22 rows are marked `REMAP_REQUIRED`.
+- 412 rows have `NO_TEST_MAPPING`.
+- 413 rows carry `NOT_RUN` in the execution-status field; the other execution labels refer to older run IDs and are not accepted as current-main CI evidence without rechecking.
+- Four current feature IDs are absent from the scenario inventory: P3-11, P3-12, P3-13 and P3-14.
+- Two IDs appear in the scenario inventory but not in the canonical 173-feature register: P5-23 and P5-24.
+
+This means the 590-scenario file is not yet a complete, reliable 173-feature coverage map. It has not been used to infer that an unmapped feature is unimplemented; it is treated as a test-mapping debt register. The next QA task is to remap the 412 unmapped and 22 stale-path scenarios, add the four missing feature IDs, and resolve the two extra IDs.
 
 ## 6. Known system-level acceptance gates
 
@@ -453,7 +505,7 @@ These cross-cutting dependencies must remain visible even when individual code r
 
 ## 8. Source and mapping caveats
 
-- The feature rows are carried forward from the canonical 173-feature inventory and preserve its current code status, primary owner, dependency mapping and acceptance/next-action descriptions.
+- The 173 feature IDs and descriptions remain the canonical scope. Their Code status and Verified? values were re-evaluated against the current-main source trees and the current CI evidence listed in section 3; old PR merge labels and old test-run IDs were not treated as current acceptance proof.
 - Capability groupings are a product taxonomy layer added for this top-down view. They are mappings of the existing features, not a claim that a new feature was implemented.
 - Platform Yes/No is based on explicit client repository ownership/dependency in the inventory. No is a mapping gap unless the feature evidence explicitly establishes non-support.
-- Verification is conservatively derived from the existing test execution and delivery acceptance evidence. Where evidence is missing or incomplete, the status remains Partially verified or Not verified.
+- Verification is based on current-main, feature-specific evidence. Repository-wide build/test success is supporting evidence only; missing client/device, authenticated UI, real-model, production or human-reviewed acceptance keeps the feature Partially verified or Not verified.
