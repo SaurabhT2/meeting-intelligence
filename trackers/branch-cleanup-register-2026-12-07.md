@@ -32,16 +32,16 @@ This is a branch-cleanup eligibility register, not an instruction to delete bran
 | meeting-intelligence-api | `feature/p1-21-delete-meeting-acceptance` | `14deb3a` | #32 merged; head matches | **YES — can delete** |
 | meeting-intelligence-api | `feature/p2-15-api-word-metadata-persistence` | `67a79e0` | #33 merged; head matches | **YES — can delete** |
 | meeting-intelligence-api | `feature/p2-29-notes-tone-language` | `d32a966` | #28 merged; head matches | **YES — can delete** |
-| meeting-intelligence-api | `feature/wave1-evaluation-harness-hardening` | `32c29f9` | #34 open | **NO — retain; PR open** |
+| meeting-intelligence-api | `feature/wave1-evaluation-harness-hardening` | `32c29f9` | #34 merged as `6a20834` | **YES — merged; can delete** |
 | meeting-intelligence-local-agent | `feature/p2-15-word-level-timestamps` | `748c72c` | #1 merged; head matches | **YES — can delete** |
 
 ## Audit summary
 
 | Classification | Count |
 |---|---:|
-| Confirmed merged; eligible for deletion | **17** |
-| Not merged / open PR; retain | **5** |
-| Merged PR exists but branch head moved; manual review | **1** |
+| Confirmed merged; eligible for deletion | **21** |
+| Not merged / open PR; retain | **2** |
+| Merged PR exists but branch head moved; manual review | **0** |
 | **Total non-main branches audited** | **23** |
 
 Repository distribution: core 1, Android 6, iOS 3, Web 4, API 8, Local Agent 1. Updated after merging Core #18 and Web #33 on 7 December 2026.
@@ -63,8 +63,8 @@ This section records merge readiness separately from deletion eligibility. A bra
 
 | meeting-intelligence-api | `feature/p0-03-signed-upload-expiry-soak` | #7 | **AUDITED — no unique commits**. Branch head `ca8796e7` is exactly the merge base of API `main` (`027edc78`); comparison reports 0 ahead / 43 behind. The workflow and soak script are present in `main`. PR #7 CI passed, but the dedicated two-hour soak is a `workflow_dispatch` workflow and no completed soak run was found in the commit-run evidence checked. | **YES — branch can be deleted; keep the soak acceptance outstanding and dispatch it from `main` separately** |
 
-| meeting-intelligence-api | `feature/wave1-evaluation-harness-hardening` | #34 | **Merge candidate for stated scope** — quality/tests, browser acceptance, Phase 0 security and P6 location jobs green in run 47753731178; separate two-hour P0-03 soak skipped | Verify merge commit on main, then **YES — delete** |
+| meeting-intelligence-api | `feature/wave1-evaluation-harness-hardening` | #34 | **MERGED** — squash commit `6a20834ab77fef753b55a33ec4cecbef7f230495`; PR verified merged. Quality/tests, browser acceptance, Phase 0 security and P6 location jobs green in run 47753731178; separate two-hour P0-03 soak skipped | **YES — can delete**; keep the skipped P0-03 soak as a separate acceptance item |
 
 **Important:** The API PR #34 does not claim the synthetic model-evaluation fixture is human-approved or that live Ollama evaluation is accepted. The skipped P0-03 soak is a separate acceptance item and must remain tracked independently.
 
-Core #18 and Web #33 are merged and verified. Android P2-15 is independently confirmed redundant. API P0-03's current branch head is an ancestor of API main, so its branch is also eligible for deletion. No branch deletion has been performed. Web #34 remains pending fresh CI and authenticated acceptance.
+Core #18, Web #33 and API #34 are merged and verified. Android P2-15 is independently confirmed redundant. API P0-03's current branch head is an ancestor of API main, so its branch is also eligible for deletion. API #34's branch is now eligible for deletion after squash merge `6a20834`. No branch deletion has been performed. Web #34 remains pending fresh green CI and authenticated acceptance.
