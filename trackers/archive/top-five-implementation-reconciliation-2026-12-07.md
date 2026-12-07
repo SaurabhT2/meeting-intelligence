@@ -16,7 +16,7 @@ The five agreed implementation workstreams have code changes prepared. Implement
 
 ### P5-17
 - API PR #51 runs 47844335774 and 47844358964: all configured jobs succeeded, including quality/tests and local Supabase acceptance.
-- Web PR #41 run 47872447194: ESLint, TypeScript and production build passed. Authenticated Playwright acceptance is still running.
+- Web PR #41 run 47872447194: ESLint, TypeScript, production build and authenticated Playwright browser acceptance all passed.
 
 ### P5-22
 - API PR #53 run 47849085009: all configured jobs succeeded, including quality/tests, browser acceptance and local Supabase acceptance.
