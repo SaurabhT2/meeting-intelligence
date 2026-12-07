@@ -22,15 +22,29 @@ class ParityScorecardTests(unittest.TestCase):
             writer.writerows(rows)
         return path
 
+    def write_inventory(self, directory: str, feature: str = "Test feature") -> Path:
+        path = Path(directory) / "inventory.csv"
+        with path.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=["Phase", "Feature ID", "Feature"])
+            writer.writeheader()
+            writer.writerow({"Phase": "Phase 0", "Feature ID": "P0-01", "Feature": feature})
+        return path
+
     def base_rows(self) -> list[dict[str, str]]:
         rows = []
         for client in ("Android", "Web", "iOS"):
-            rows.append({
+            row = {
                 "Phase": "Phase 0", "Feature ID": "P0-01", "Feature": "Test feature",
                 "Client": client, "Capability score": "2", "Workflow score": "2",
                 "API/data score": "2", "Security/privacy score": "2",
                 "Reliability score": "2", "UX/accessibility score": "2",
-            })
+            }
+            for dimension in (
+                "Capability", "Workflow", "API/data", "Security/privacy",
+                "Reliability", "UX/accessibility",
+            ):
+                row[f"{dimension} rationale"] = "Synthetic test evidence."
+            rows.append(row)
         return rows
 
     def test_weighted_score_uses_approved_dimension_weights(self):
@@ -38,7 +52,9 @@ class ParityScorecardTests(unittest.TestCase):
 
     def test_calculates_balanced_three_client_matrix(self):
         with tempfile.TemporaryDirectory() as directory:
-            result = calculate(load_matrix(self.write_matrix(directory, self.base_rows())))
+            matrix = self.write_matrix(directory, self.base_rows())
+            inventory = self.write_inventory(directory)
+            result = calculate(load_matrix(matrix, inventory))
         self.assertEqual(result["feature_count"], 1)
         self.assertEqual(result["row_count"], 3)
         self.assertEqual(result["overall_weighted_score_percent"], 50.0)
@@ -50,17 +66,46 @@ class ParityScorecardTests(unittest.TestCase):
         for row in rows:
             row["Security/privacy score"] = "2"
         with tempfile.TemporaryDirectory() as directory:
-            result = calculate(
-                load_matrix(self.write_matrix(directory, rows)), {"P0-01"}
-            )
+            matrix = self.write_matrix(directory, rows)
+            inventory = self.write_inventory(directory)
+            result = calculate(load_matrix(matrix, inventory), {"P0-01"})
         self.assertEqual(result["critical_p0_security_below_3"], ["P0-01"])
         self.assertEqual(result["status"], "RED")
 
     def test_rejects_missing_client_row(self):
         rows = self.base_rows()[:-1]
         with tempfile.TemporaryDirectory() as directory:
+            matrix = self.write_matrix(directory, rows)
+            inventory = self.write_inventory(directory)
             with self.assertRaisesRegex(ValueError, "exactly one row"):
-                load_matrix(self.write_matrix(directory, rows))
+                load_matrix(matrix, inventory)
+
+    def test_rejects_feature_title_drift_from_inventory(self):
+        rows = self.base_rows()
+        rows[0]["Feature"] = "Different feature title"
+        with tempfile.TemporaryDirectory() as directory:
+            matrix = self.write_matrix(directory, rows)
+            inventory = self.write_inventory(directory)
+            with self.assertRaisesRegex(ValueError, "inventory mismatch"):
+                load_matrix(matrix, inventory)
+
+    def test_rejects_blank_score_instead_of_treating_it_as_na(self):
+        rows = self.base_rows()
+        rows[0]["Capability score"] = ""
+        with tempfile.TemporaryDirectory() as directory:
+            matrix = self.write_matrix(directory, rows)
+            inventory = self.write_inventory(directory)
+            with self.assertRaisesRegex(ValueError, "invalid Capability score"):
+                load_matrix(matrix, inventory)
+
+    def test_requires_rationale_for_numeric_score(self):
+        rows = self.base_rows()
+        rows[0]["Capability rationale"] = ""
+        with tempfile.TemporaryDirectory() as directory:
+            matrix = self.write_matrix(directory, rows)
+            inventory = self.write_inventory(directory)
+            with self.assertRaisesRegex(ValueError, "Capability rationale is required"):
+                load_matrix(matrix, inventory)
 
 
 if __name__ == "__main__":
