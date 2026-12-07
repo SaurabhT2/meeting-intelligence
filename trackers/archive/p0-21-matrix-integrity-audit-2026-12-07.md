@@ -50,6 +50,14 @@ The current `trackers/test-traceability.csv` contains 590 scenario rows:
 
 Execution labels include 413 rows marked `NOT_RUN`. The remaining labels refer to named historical run IDs or pending/script-authored states; they must be rechecked against current-main workflow evidence before being credited to the parity matrix. A path existing on main is not proof that the corresponding test ran or passed.
 
+A fresh recursive Git tree audit was also run against the five current-main SHAs in the companion checkpoint. All five trees were complete (not truncated). Splitting semicolon-separated test paths before checking produced:
+- 156 scenario rows where every listed path exists on the named current repository;
+- 4 scenario rows with a mixture of existing and missing paths;
+- 18 scenario rows where every listed path is missing;
+- 23 individual missing path references across those 22 remap-required rows.
+
+This confirms the existing 156 / 22 / 412 row mapping counts, while making clear that 4 of the 22 remap rows contain partial rather than wholly stale path lists. The path audit does not execute tests or validate that the test method named in the CSV still exists.
+
 The traceability file is therefore a useful remediation queue, not a complete current evidence map. It does not yet provide enough verified client × feature × dimension evidence to recalculate all 3,114 score cells.
 
 ## 4. Current source and CI snapshot
@@ -79,3 +87,8 @@ Next:
 4. Recalculate with the inventory-validating utility and publish denominators, evidence coverage, client/phase results and critical-P0 exceptions together.
 
 No production deployment, production database mutation or paid service is part of this work.
+
+
+## 7. Critical override reconciliation
+
+The old example command included P0-03, P0-14 and P0-19. Current evidence records P0-03 (RLS/storage expiry acceptance) and P0-14 (privacy disclosure flows) as closed; P0-19 (retention/data-loss acceptance) remains open. The utility example is now aligned to P0-19 only as of this checkpoint. The critical override also excludes N/A clients from its score threshold; it fails if no client is applicable or any applicable client scores below 3.
