@@ -7,6 +7,29 @@
 
 > This file replaces the separate live feature, phase, parity and security status views. Feature-level status must be maintained here. Supporting historical evidence may remain archived, but it must not become a competing status source.
 
+## 0. Canonical status snapshot — 7 December 2026
+
+This is the **only authoritative product/feature status record**. All 173 feature rows below were counted from this file on the audited `main` branch. These counts are a snapshot, not a separate tracker.
+
+| Code status | Features |
+|---|---:|
+| Implemented | 125 |
+| Partial | 36 |
+| Pending | 9 |
+| Deferred | 2 |
+| Not implemented | 1 |
+| **Total** | **173** |
+
+| Verification status | Features |
+|---|---:|
+| Verified | 3 |
+| Partially verified | 72 |
+| Not verified | 98 |
+| **Total** | **173** |
+
+**Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
+
+
 ## 1. Product definition
 
 **Product:** Meeting Intelligence (user-facing workspace: **Meeting Workspace**).
@@ -498,6 +521,8 @@ These cross-cutting dependencies must remain visible even when individual code r
 ## 8. Maintenance rules
 
 - This file is the **single operational source of truth** for product, platform, capability and feature status.
+- The former `partial-feature-acceptance-matrix.md` is superseded and is not a live status source. Acceptance criteria, evidence, blockers and next actions must be maintained in the relevant feature row in this register.
+- Never publish a separate feature total, implementation percentage or phase summary unless it is derived from these 173 rows at the time of reporting.
 - Update the capability mapping and feature row in the same change whenever scope, ownership, dependencies, code status or acceptance evidence changes.
 - Keep **Code status**, **Verified?**, and **Depends on** as independent fields.
 - Do not mark a platform Yes merely because an API exists; record an explicit client repository mapping or a verified client integration.
