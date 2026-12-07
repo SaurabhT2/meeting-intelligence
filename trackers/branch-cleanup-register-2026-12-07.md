@@ -10,7 +10,7 @@ A branch being merged into `main` does not imply that its feature is product-acc
 
 | Disposition | Branch refs |
 |---|---:|
-| Current head matches a PR merged into main | 49 |
+| Current head matches a PR merged into main | 50 |
 | Current head is an ancestor of main; no unique commits | 2 |
 | Same head SHA as another branch whose PR merged into main | 2 |
 | Superseded/redundant closed, unmerged work; do not merge | 4 |
@@ -113,9 +113,9 @@ Legend: **MERGED** = current head is the head of a PR merged into main; **CONTAI
 
 ## Action list
 
-1. **Already reconciled to main:** 49 branch heads have merged-PR evidence; 2 more are ancestors of main; 2 are duplicate refs pointing at the same merged heads.
-2. **Delete candidates after final confirmation:** 53 merged/contained/alias refs above, plus the 4 superseded/redundant refs — **57 deletion candidates total**. Deletion is a ref-cleanup operation, not a merge.
-3. **Retain:** no non-main branch is required for an open PR; all 58 refs have a reconciled disposition. All 57 non-main refs except the retained mainline itself are deletion candidates.
+1. **Already reconciled to main:** 50 branch heads have merged-PR evidence; 2 more are ancestors of main; 2 are duplicate refs pointing at the same merged heads.
+2. **Delete candidates after final confirmation:** 54 merged/contained/alias refs above, plus the 4 superseded/redundant refs — **58 deletion candidates total**. Deletion is a ref-cleanup operation, not a merge.
+3. **Retain:** no non-main branch is required for an open PR; all 58 non-main refs have a reconciled disposition and are deletion candidates after final confirmation.
 4. **Do not merge** the superseded API P3-13/P3-14 iterations, the old API P2-15 test branch, or Android P2-15 branch. Their work is covered by later mainline changes or their patch is redundant/regressive.
 5. **Do not confuse merge state with product acceptance:** P0-03 two-hour signed-upload expiry soak remains outstanding even though its branch has no unique commits.
 
