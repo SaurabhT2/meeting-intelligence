@@ -1,0 +1,60 @@
+# Top-five implementation reconciliation — 7 December 2026
+
+## Executive status
+
+The five agreed implementation workstreams have code changes prepared. Implementation completion is tracked separately from production and live-provider acceptance. All work remains in open pull requests; nothing has been merged into `main` as part of this pass.
+
+| Feature | Implementation result | Verification / external acceptance still required | Pull requests |
+|---|---|---|---|
+| P0-06 — Production API configuration | 100% implementation gates complete on current client mains. Android, Web and iOS use the canonical API hostname. | Authenticated production health/connectivity smoke on Web, Android and iOS. No production deployment was created. | Existing Android #33, iOS #30, Web #39 |
+| P5-17 — Approved follow-up execution | Google Workspace OAuth/PKCE, Vault-backed Gmail/Calendar credentials, approved `send_email` and `create_calendar_event` worker actions; Web connect/reconnect UI added. | Live Google OAuth and non-production Gmail/Calendar delivery require configured Google OAuth client ID/secret/redirect URI and an account that explicitly consents. | API #51; Web #41 |
+| P5-22 — Approval, audit and rollback | Approval-bound compensation for supported internal follow-up drafts, rollback reason/idempotency, audit and outcome-unknown handling are implemented. | Live rollback/failure-recovery acceptance remains. External email delivery is not assumed reversible; unknown provider outcomes require manual reconciliation. | API #53 |
+| P1-07 — Multilingual transcription and language detection | Auto-detection and requested-language paths remain in place; benchmark harness, manifest validation, per-language accuracy/confidence/WER, CPU/GPU procedure and regression tests cover English, Hindi, Marathi and Hinglish accepted labels. | Real consent-cleared reference audio, human-reviewed transcripts/language labels and comparable CPU/GPU benchmark runs are still needed to establish recognition quality. | API #52 |
+| P5-18 — Automatic commitment carry-forward | Owner-scoped API discovers eligible open/confirmed commitments for a selected meeting; Web surfaces suggestions. Transfer remains explicit user-approved and audit-recorded. | Operational validation with real owner meetings remains; no unattended mutation is performed. | API #54; Web #40 |
+
+## CI evidence
+
+### P5-17
+- API PR #51 runs 47844335774 and 47844358964: all configured jobs succeeded, including quality/tests and local Supabase acceptance.
+- Web PR #41 run 47872447194: ESLint, TypeScript and production build passed. Authenticated Playwright acceptance is still running.
+
+### P5-22
+- API PR #53 run 47849085009: all configured jobs succeeded, including quality/tests, browser acceptance and local Supabase acceptance.
+
+### P1-07
+- API PR #52 run 47872556332: Ruff lint, Ruff format, pytest and Web browser functional acceptance passed.
+- The local Supabase location/security jobs in that repository-wide workflow are still running; these do not replace the real multilingual audio benchmark.
+- A prior regression found duplicate accepted-language labels (for example `HI|hi`); the parser now de-duplicates them and the regression test passes.
+
+### P5-18
+- API PR #54 run 47871505080: all configured jobs succeeded. The transactional `P5-18 commitment carry-forward acceptance` step passed using synthetic identities and rolled back all fixture writes.
+- Web PR #40 run 47871305664: ESLint, TypeScript, production build and Playwright browser acceptance all passed.
+
+### P0-06
+- Source-level release configuration is complete. Green builds/config comparisons do not establish deployed endpoint health; no production or preview deployment was triggered.
+
+## Batch merge dependencies and sequencing
+
+- API PR #51 and API PR #53 both change workflow worker/repository code. Integrate these together and resolve the shared-file changes before the API batch merge; do not assume they can be independently merged without reconciliation.
+- Web PR #41 depends on API PR #51.
+- Web PR #40 depends on API PR #54.
+- API PR #52 and #54 are otherwise independent feature branches.
+- All listed PRs remain open and unmerged. The central P0-21 scorecard PR #26 is also still open and separate from this implementation cohort.
+
+## Explicitly not done
+
+- No production Vercel deployment, preview deployment or production endpoint smoke test.
+- No live Google OAuth consent, email send or calendar event creation.
+- No production Supabase mutation.
+- No customer/participant audio copied into the repository.
+- No automatic carry-forward without user approval.
+- No claim that the five features are fully production-verified.
+
+## Next acceptance gates
+
+1. Complete current-head CI for API #52 and Web #41.
+2. Obtain Google OAuth runtime configuration and explicit test-account consent for P5-17 live acceptance.
+3. Obtain consent-cleared multilingual benchmark audio and reviewed references for P1-07.
+4. Obtain production endpoint approval and signed-client smoke window for P0-06.
+5. Run integrated rollback/recovery acceptance for P5-22 and owner-meeting operational acceptance for P5-18.
+6. Resolve API PR #51/#53 shared-file integration, then merge the feature batch in the agreed sequence.
