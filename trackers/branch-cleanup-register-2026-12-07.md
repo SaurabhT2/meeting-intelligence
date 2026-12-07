@@ -10,14 +10,14 @@ A branch being merged into `main` does not imply that its feature is product-acc
 
 | Disposition | Branch refs |
 |---|---:|
-| Current head matches a PR merged into main | 48 |
+| Current head matches a PR merged into main | 49 |
 | Current head is an ancestor of main; no unique commits | 2 |
 | Same head SHA as another branch whose PR merged into main | 2 |
 | Superseded/redundant closed, unmerged work; do not merge | 4 |
-| Open PRs; retain pending resolution | 2 |
+| Open PRs; retain pending resolution | 0 |
 | **Total non-main refs** | **58** |
 
-**Merge blockers:** API PR #43 (P2-27) is open and its Quality and tests check failed. Central PR #19 is the audit-register PR itself; this updated register is on its head branch and should be merged after its checks/review are clear.
+**Merge blockers:** None. API PR #43 (P2-27) and central PR #19 (this register) are both merged. P0-03 two-hour signed-upload expiry soak remains a separate product-acceptance gap; its workflow job was skipped.
 
 ## Full branch-by-branch reconciliation
 
@@ -27,7 +27,7 @@ Legend: **MERGED** = current head is the head of a PR merged into main; **CONTAI
 
 | Branch | Head | Reconciliation |
 |---|---|---|
-| `chore/branch-cleanup-register-2026-12-07` | `08ead54` | **OPEN** — PR #19; this register is being updated on this branch |
+| `chore/branch-cleanup-register-2026-12-07` | `08ead54` | **MERGED** — PR #19 |
 | `docs/consolidate-and-refresh-2026-12-06` | `3bbe4f5` | **MERGED** — PR #18 |
 | `docs/p0-17-current-architecture-and-client-docs` | `54aa34c` | **MERGED** — PR #22 |
 | `docs/p0-17-refresh-current-heads-and-runtime-contract` | `e103317` | **MERGED** — PR #23 |
@@ -49,7 +49,7 @@ Legend: **MERGED** = current head is the head of a PR merged into main; **CONTAI
 | `feature/p1-21-delete-meeting-acceptance` | `14deb3a` | **MERGED** — PR #32 |
 | `feature/p2-15-api-word-metadata-persistence` | `67a79e0` | **MERGED** — PR #33 |
 | `feature/p2-15-word-timestamp-roundtrip-tests` | `a10dbe6` | **SUPERSEDED** — closed unmerged PR #35; round-trip coverage was subsequently re-established and merged by PR #44 |
-| `feature/p2-27-terminal-job-notifications` | `b001d86` | **OPEN** — PR #43; Quality and tests failed. Do not merge until fixed and CI is green |
+| `feature/p2-27-terminal-job-notifications` | `ede6e41` | **MERGED** — PR #43; all required CI jobs passed on retry |
 | `feature/p2-29-notes-tone-language` | `d32a966` | **MERGED** — PR #28 |
 | `feature/p3-13-14-structured-evidence` | `b7e603d` | **SUPERSEDED** — closed unmerged PR #37; later final implementation merged via PR #41 |
 | `feature/p3-13-14-structured-evidence-final` | `3856300` | **ALIAS** — same head SHA as the implementation merged via PR #41 |
@@ -113,9 +113,9 @@ Legend: **MERGED** = current head is the head of a PR merged into main; **CONTAI
 
 ## Action list
 
-1. **Already reconciled to main:** 48 branch heads have merged-PR evidence; 2 more are ancestors of main; 2 are duplicate refs pointing at the same merged heads.
-2. **Delete candidates after final confirmation:** the 52 merged/contained/alias refs above, plus the 4 superseded/redundant refs. Deletion is a ref-cleanup operation, not a merge.
-3. **Retain:** central cleanup PR #19 until this audit-register update is merged; API PR #43 until its failing tests are fixed and CI passes.
+1. **Already reconciled to main:** 49 branch heads have merged-PR evidence; 2 more are ancestors of main; 2 are duplicate refs pointing at the same merged heads.
+2. **Delete candidates after final confirmation:** 53 merged/contained/alias refs above, plus the 4 superseded/redundant refs — **57 deletion candidates total**. Deletion is a ref-cleanup operation, not a merge.
+3. **Retain:** no non-main branch is required for an open PR; all 58 refs have a reconciled disposition. All 57 non-main refs except the retained mainline itself are deletion candidates.
 4. **Do not merge** the superseded API P3-13/P3-14 iterations, the old API P2-15 test branch, or Android P2-15 branch. Their work is covered by later mainline changes or their patch is redundant/regressive.
 5. **Do not confuse merge state with product acceptance:** P0-03 two-hour signed-upload expiry soak remains outstanding even though its branch has no unique commits.
 
@@ -123,5 +123,7 @@ Legend: **MERGED** = current head is the head of a PR merged into main; **CONTAI
 
 - Merged Android PR #32 as `05d83ee191dd3d58f382f351ffe218960594e230`.
 - Merged Web PR #35 as `bf829c2a6a1b2dae7307882340cf4203b6d7e06a`.
+- Merged central audit-register PR #19 as `53bc716621f573e1b674c39142ec474291475d67`.
+- Merged API PR #43 as `e8eb322fdc0e00fecb3b8e7eb880d283e0d4fe55`; all required CI jobs passed after retry.
 - No feature-code branch was force-merged.
 - No branch refs were deleted.
