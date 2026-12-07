@@ -22,8 +22,8 @@ This is the **only authoritative product/feature status record**. All 173 featur
 
 | Verification status | Features |
 |---|---:|
-| Verified | 2 |
-| Partially verified | 108 |
+| Verified | 3 |
+| Partially verified | 107 |
 | Not verified | 63 |
 | **Total** | **173** |
 
@@ -479,8 +479,8 @@ These are code/inventory states, not a release-readiness score. The verification
 
 | Verification status | Feature count |
 |---|---:|
-| Verified | 2 |
-| Partially verified | 108 |
+| Verified | 3 |
+| Partially verified | 107 |
 | Not verified | 63 |
 | **Total** | **173** |
 
