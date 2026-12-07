@@ -1,100 +1,127 @@
-# Branch cleanup register — 7 December 2026
+# Branch reconciliation against main — 7 December 2026
 
-Scope: all non-`main` branches currently listed in the six Meeting Intelligence repositories at the time of audit.
+## Scope and counting correction
 
-**Flag meaning**
-- `YES — can delete`: the current branch head SHA matches the head SHA of a PR recorded as merged into `main`. The branch ref is no longer needed for the merged work.
-- `NO — retain`: an open PR, unmerged/closed PR, or otherwise not confirmed merged into `main`.
-- `REVIEW — do not delete`: a merged PR exists for the branch name, but the current branch head differs from the merged PR head; inspect the additional commits first.
+Fresh live GitHub inventory across the six repositories found **58 non-main branch refs**, not 57. The earlier 57 count undercounted API by one: API has 20 non-main branches. This report accounts for every live non-main ref returned by GitHub.
 
-This is a branch-cleanup eligibility register, not an instruction to delete branches. No branches were deleted as part of this audit. A merged PR alone is not enough where the current branch head has moved since that PR.
+A branch being merged into `main` does not imply that its feature is product-accepted; this audit concerns source-control reconciliation only. No branch refs were deleted by this audit.
 
-| Repository | Non-main branch | Current head | PR evidence | Already merged into main / can delete? |
-|---|---|---:|---|---|
-| meeting-intelligence | `docs/consolidate-and-refresh-2026-12-06` | `3bbe4f5` | #18 merged as `36a3882` | **YES — merged; can delete** |
-| meeting-intelligence-android | `feature/m1-client-upload-idempotency` | `cae1be3` | #26 merged; head matches | **YES — can delete** |
-| meeting-intelligence-android | `feature/p0-12-crash-recording-recovery` | `b93c482` | #31 merged; head matches | **YES — can delete** |
-| meeting-intelligence-android | `feature/p1-16-android-note-timestamp-seek` | `9f3ee5f` | #30 merged; head matches | **YES — can delete** |
-| meeting-intelligence-android | `feature/p1-35-mainactivity-refactor` | `3df947e` | #27 merged; head matches | **YES — can delete** |
-| meeting-intelligence-android | `feature/p2-15-word-detail-tests` | `7c62d43` | #28 closed, not merged; main test suite independently confirms word timing/confidence, malformed rows, confidence clamping, speaker merging and millisecond formatting | **YES — can delete as redundant; do not merge** |
-| meeting-intelligence-android | `feature/p2-35-local-only-and-six-feature-closure` | `d8030f5` | #25 merged; head matches | **YES — can delete** |
-| meeting-intelligence-ios | `feature/m1-m2-session-recovery-hardening` | `a335b81` | #24 merged; head matches | **YES — can delete** |
-| meeting-intelligence-ios | `feature/p2-29-notes-tone-language` | `2fb52ae` | #23 merged; head matches | **YES — can delete** |
-| meeting-intelligence-ios | `feature/p6-08-ios-timezone-acceptance` | `d80b67a` | #25 merged; head matches | **YES — can delete** |
-| meeting-intelligence-web | `feature/m1-client-upload-idempotency` | `fb6a6b3` | #32 merged; head matches | **YES — can delete** |
-| meeting-intelligence-web | `feature/p1-16-web-note-timestamp-seek` | `606e511` | #34 merged as `5af6c3f` | **YES — merged; can delete** |
-| meeting-intelligence-web | `feature/p2-29-notes-tone-language` | `092e452` | #31 merged; head matches | **YES — can delete** |
-| meeting-intelligence-web | `feature/p6-08-browser-acceptance` | `a5efc90` | #33 merged as `202871b` | **YES — merged; can delete** |
-| meeting-intelligence-api | `feature/m1-m2-upload-idempotency-hardening` | `c9b9de2` | #29 merged; head matches | **YES — can delete** |
-| meeting-intelligence-api | `feature/m1-upload-lifecycle-cleanup` | `0e190ae` | #31 merged; head matches | **YES — can delete** |
-| meeting-intelligence-api | `feature/m1-worker-resilience-upload-lifecycle` | `8c4fcf7` | #30 merged; head matches | **YES — can delete** |
-| meeting-intelligence-api | `feature/p0-03-signed-upload-expiry-soak` | `ca8796e` | #7 merged; current head is an ancestor of API `main` (`6a20834`); 0 commits ahead, 44 behind | **YES — all branch commits already in main; can delete** |
-| meeting-intelligence-api | `feature/p1-21-delete-meeting-acceptance` | `14deb3a` | #32 merged; head matches | **YES — can delete** |
-| meeting-intelligence-api | `feature/p2-15-api-word-metadata-persistence` | `67a79e0` | #33 merged; head matches | **YES — can delete** |
-| meeting-intelligence-api | `feature/p2-29-notes-tone-language` | `d32a966` | #28 merged; head matches | **YES — can delete** |
-| meeting-intelligence-api | `feature/wave1-evaluation-harness-hardening` | `32c29f9` | #34 merged as `6a20834` | **YES — merged; can delete** |
-| meeting-intelligence-local-agent | `feature/p2-15-word-level-timestamps` | `748c72c` | #1 merged; head matches | **YES — can delete** |
+## Summary
 
-## Audit summary
-
-| Classification | Count |
+| Disposition | Branch refs |
 |---|---:|
-| Confirmed merged; eligible for deletion | **22** |
-| Redundant; safe to delete without merging | **1** |
-| Not merged / open PR; retain | **0** |
-| Merged PR exists but branch head moved; manual review | **0** |
-| **Total feature/docs branches audited** | **23** |
+| Current head matches a PR merged into main | 48 |
+| Current head is an ancestor of main; no unique commits | 2 |
+| Same head SHA as another branch whose PR merged into main | 2 |
+| Superseded/redundant closed, unmerged work; do not merge | 4 |
+| Open PRs; retain pending resolution | 2 |
+| **Total non-main refs** | **58** |
 
-Repository distribution: core 1, Android 6, iOS 3, Web 4, API 8, Local Agent 1. Updated after merging Core #18, Web #33, API #34 and Web #34 on 7 December 2026. The separate cleanup-register branch (`chore/branch-cleanup-register-2026-12-07`) remains open for this register PR and is intentionally excluded from the 23 feature/docs branches.
+**Merge blockers:** API PR #43 (P2-27) is open and its Quality and tests check failed. Central PR #19 is the audit-register PR itself; this updated register is on its head branch and should be merged after its checks/review are clear.
 
-**Deletion rule:** delete only rows flagged `YES — can delete`. No `REVIEW` rows remain after the API P0-03 ancestry audit. Keep all `NO` rows until their PRs are merged or the work is explicitly abandoned.
+## Full branch-by-branch reconciliation
 
+Legend: **MERGED** = current head is the head of a PR merged into main; **CONTAINED** = branch head is already an ancestor of main; **ALIAS** = same head SHA as another merged branch; **SUPERSEDED** = closed/unmerged iteration whose work is covered or redundant; **OPEN** = retain.
 
-## Follow-up merge assessment — 7 December 2026
+### Central — `SaurabhT2/meeting-intelligence` (9)
 
-This section records merge readiness separately from deletion eligibility. A branch is not marked deletable until its changes are in the target repository's `main` and the resulting main commit is verified.
+| Branch | Head | Reconciliation |
+|---|---|---|
+| `chore/branch-cleanup-register-2026-12-07` | `08ead54` | **OPEN** — PR #19; this register is being updated on this branch |
+| `docs/consolidate-and-refresh-2026-12-06` | `3bbe4f5` | **MERGED** — PR #18 |
+| `docs/p0-17-current-architecture-and-client-docs` | `54aa34c` | **MERGED** — PR #22 |
+| `docs/p0-17-refresh-current-heads-and-runtime-contract` | `e103317` | **MERGED** — PR #23 |
+| `governance/close-nine-feature-implementation` | `d423a64` | **MERGED** — PR #24 |
+| `governance/close-nine-feature-implementation-final` | `21b8cb6` | **MERGED** — PR #25 |
+| `governance/p1-35-mark-implemented` | `9e0d861` | **MERGED** — PR #21 |
+| `reconcile/173-feature-status-2026-12-07` | `e6dcd10` | **MERGED** — PR #20 |
+| `reconcile-feature-progress-2026-12-07` | `c24774a` | **CONTAINED** — main is five commits ahead; branch has zero unique commits |
 
-| Repository | Branch | PR | Merge assessment | After merge |
-|---|---|---:|---|---|
-| meeting-intelligence | `docs/consolidate-and-refresh-2026-12-06` | #18 | **MERGED** — squash commit `36a3882b4af89139ceecc90a948f240940486f22`; PR verified closed/merged. PR reports validator passed; no separate CI run surfaced | **YES — can delete** after final main/branch cleanup check |
-| meeting-intelligence-android | `feature/p2-15-word-detail-tests` | #28 | **REDUNDANT** — main test file verified directly; PR patch removes existing tests and adds no missing coverage | **YES — can delete as redundant; do not merge** |
-| meeting-intelligence-web | `feature/p6-08-browser-acceptance` | #33 | **MERGED** — squash commit `202871b128a2b40e49a7bc792e0330e68999cb56`; PR verified closed/merged. Web lint/typecheck/build and Playwright acceptance green in run 47755431905 | **YES — can delete** after final main/branch cleanup check |
-| meeting-intelligence-web | `feature/p1-16-web-note-timestamp-seek` | #34 | **MERGED** — squash commit `5af6c3f8376260f5677680c4fb4959198eea11db`; CI run 47760471048 passed both lint/typecheck/build and authenticated Playwright browser acceptance | **YES — can delete** |
+### API — `SaurabhT2/meeting-intelligence-api` (20)
 
+| Branch | Head | Reconciliation |
+|---|---|---|
+| `feat/auditable-internal-workflow-rollback` | `8fc0b99` | **MERGED** — PR #42 |
+| `feature/m1-m2-upload-idempotency-hardening` | `c9b9de2` | **MERGED** — PR #29 |
+| `feature/m1-upload-lifecycle-cleanup` | `0e190ae` | **MERGED** — PR #31 |
+| `feature/m1-worker-resilience-upload-lifecycle` | `8c4fcf7` | **MERGED** — PR #30 |
+| `feature/p0-03-signed-upload-expiry-soak` | `ca8796e` | **CONTAINED** — branch head is an ancestor of main; no unique commits. Keep the separate two-hour soak acceptance outstanding |
+| `feature/p1-21-delete-meeting-acceptance` | `14deb3a` | **MERGED** — PR #32 |
+| `feature/p2-15-api-word-metadata-persistence` | `67a79e0` | **MERGED** — PR #33 |
+| `feature/p2-15-word-timestamp-roundtrip-tests` | `a10dbe6` | **SUPERSEDED** — closed unmerged PR #35; round-trip coverage was subsequently re-established and merged by PR #44 |
+| `feature/p2-27-terminal-job-notifications` | `b001d86` | **OPEN** — PR #43; Quality and tests failed. Do not merge until fixed and CI is green |
+| `feature/p2-29-notes-tone-language` | `d32a966` | **MERGED** — PR #28 |
+| `feature/p3-13-14-structured-evidence` | `b7e603d` | **SUPERSEDED** — closed unmerged PR #37; later final implementation merged via PR #41 |
+| `feature/p3-13-14-structured-evidence-final` | `3856300` | **ALIAS** — same head SHA as the implementation merged via PR #41 |
+| `feature/p3-13-14-structured-evidence-ready` | `3856300` | **MERGED** — PR #41 |
+| `feature/p3-13-14-structured-evidence-validated` | `0bcefee` | **SUPERSEDED** — closed unmerged PR #39; later final implementation merged via PR #41 |
+| `feature/p3-16-evidence-evaluation-and-local-runner` | `26f8daa` | **MERGED** — PR #36 |
+| `feature/p3-18-runtime-priority-contract` | `a8963e7` | **MERGED** — PR #38 |
+| `feature/wave1-evaluation-harness-hardening` | `32c29f9` | **MERGED** — PR #34 |
+| `fix/p3-18-bounded-priority-fairness` | `0de138f` | **ALIAS** — same head SHA as merged PR #46 |
+| `fix/p3-18-bounded-priority-fairness-ci` | `0de138f` | **MERGED** — PR #46 |
+| `test/p2-15-word-timestamp-roundtrip-current-main` | `dd532a5` | **MERGED** — PR #44 |
 
-| meeting-intelligence-api | `feature/p0-03-signed-upload-expiry-soak` | #7 | **AUDITED — no unique commits**. Branch head `ca8796e7` is an ancestor of current API `main` (`6a20834`); comparison reports 0 ahead / 44 behind. The workflow and soak script are present in `main`. PR #7 CI passed, but the dedicated two-hour soak is a `workflow_dispatch` workflow and no completed soak run was found in the commit-run evidence checked. | **YES — branch can be deleted; keep the soak acceptance outstanding and dispatch it from `main` separately** |
+### Android — `SaurabhT2/meeting-intelligence-android` (7)
 
-| meeting-intelligence-api | `feature/wave1-evaluation-harness-hardening` | #34 | **MERGED** — squash commit `6a20834ab77fef753b55a33ec4cecbef7f230495`; PR verified merged. Quality/tests, browser acceptance, Phase 0 security and P6 location jobs green in run 47753731178; separate two-hour P0-03 soak skipped | **YES — can delete**; keep the skipped P0-03 soak as a separate acceptance item |
+| Branch | Head | Reconciliation |
+|---|---|---|
+| `docs/p0-17-current-readme` | `449caea` | **MERGED** — PR #32 (merged during this audit) |
+| `feature/m1-client-upload-idempotency` | `cae1be3` | **MERGED** — PR #26 |
+| `feature/p0-12-crash-recording-recovery` | `b93c482` | **MERGED** — PR #31; older PR #29 is an earlier head |
+| `feature/p1-16-android-note-timestamp-seek` | `9f3ee5f` | **MERGED** — PR #30 |
+| `feature/p1-35-mainactivity-refactor` | `3df947e` | **MERGED** — PR #27 |
+| `feature/p2-15-word-detail-tests` | `7c62d43` | **SUPERSEDED / REDUNDANT** — closed unmerged PR #28 removes more existing tests than it adds; do not merge |
+| `feature/p2-35-local-only-and-six-feature-closure` | `d8030f5` | **MERGED** — PR #25 |
 
-**Important:** The API PR #34 does not claim the synthetic model-evaluation fixture is human-approved or that live Ollama evaluation is accepted. The skipped P0-03 soak is a separate acceptance item and must remain tracked independently.
+### iOS — `SaurabhT2/meeting-intelligence-ios` (7)
 
-Core #18, Web #33, API #34 and Web #34 are merged and verified. Android P2-15 is independently confirmed redundant. API P0-03's current branch head is an ancestor of API main, so its branch is also eligible for deletion. The Web #34 squash merge is `5af6c3f8376260f5677680c4fb4959198eea11db`; both quality gates and authenticated Playwright acceptance passed in run 47760471048. All 23 feature/docs branches are now eligible for deletion (22 merged, one redundant). The cleanup-register branch itself remains until PR #19 is merged. No branch deletion has been performed.
+| Branch | Head | Reconciliation |
+|---|---|---|
+| `docs/p0-17-ios-readme` | `0b87315` | **MERGED** — PR #28 |
+| `feature/m1-m2-session-recovery-hardening` | `a335b81` | **MERGED** — PR #24 |
+| `feature/p2-29-notes-tone-language` | `2fb52ae` | **MERGED** — PR #23 |
+| `feature/p3-13-ios-unanswered-questions` | `54bad1f` | **MERGED** — PR #27 |
+| `feature/p3-14-ios-contradiction-analysis` | `b4332b1` | **MERGED** — PR #29 |
+| `feature/p5-11-ios-dashboard-auto-refresh` | `cd3018a` | **MERGED** — PR #26 |
+| `feature/p6-08-ios-timezone-acceptance` | `d80b67a` | **MERGED** — PR #25 |
 
+### Web — `SaurabhT2/meeting-intelligence-web` (8)
 
-## Final live branch audit — 7 December 2026
+| Branch | Head | Reconciliation |
+|---|---|---|
+| `docs/p0-17-web-readme` | `a5b54a3` | **MERGED** — PR #35 (merged during this audit) |
+| `feat/notifications-preferences-and-dismissal` | `6263796` | **MERGED** — PR #36 |
+| `feat/privacy-center-data-flow` | `97683c6` | **MERGED** — PR #38 |
+| `feat/web-followup-draft-rollback` | `a177765` | **MERGED** — PR #37 |
+| `feature/m1-client-upload-idempotency` | `fb6a6b3` | **MERGED** — PR #32 |
+| `feature/p1-16-web-note-timestamp-seek` | `606e511` | **MERGED** — PR #34 |
+| `feature/p2-29-notes-tone-language` | `092e452` | **MERGED** — PR #31 |
+| `feature/p6-08-browser-acceptance` | `a5efc90` | **MERGED** — PR #33 |
 
-Audited the live branch inventory and pull-request records across all six repositories. The live inventory contains 23 feature/documentation branches plus the separate cleanup-register branch.
+### Local Agent — `SaurabhT2/meeting-intelligence-local-agent` (7)
 
-| Repository | Live non-main branches | Feature/docs branches eligible for deletion |
-|---|---:|---:|
-| meeting-intelligence | 2 (1 docs + cleanup register) | 1 |
-| meeting-intelligence-android | 6 | 6 |
-| meeting-intelligence-ios | 3 | 3 |
-| meeting-intelligence-web | 4 | 4 |
-| meeting-intelligence-api | 8 | 8 |
-| meeting-intelligence-local-agent | 1 | 1 |
-| **Total** | **24** | **23** |
+| Branch | Head | Reconciliation |
+|---|---|---|
+| `docs/p3-18-queue-priority-contract` | `538e8cf` | **MERGED** — PR #3 |
+| `feat/resource-aware-gpu-admission` | `b4797f6` | **MERGED** — PR #5 |
+| `feature/p2-13-whisper-cpp-local-agent-adapter` | `4d64210` | **MERGED** — PR #4 |
+| `feature/p2-15-word-level-timestamps` | `748c72c` | **MERGED** — PR #1 |
+| `feature/p3-18-bounded-live-priority` | `a31c6ec` | **MERGED** — PR #2 |
+| `fix/p2-13-whisper-cpp-cpu-install-preflight` | `6c84bb8` | **MERGED** — PR #6 |
+| `test/p3-18-live-batch-contention-bound` | `1772241` | **MERGED** — PR #7 |
 
-Final disposition of the 23 feature/documentation branches:
-- **21** branches have current branch heads matching the head SHA of their merged PR.
-- **1** branch, API `feature/p0-03-signed-upload-expiry-soak`, is not the same SHA as the historical PR #7 head, but its current head is an ancestor of current API main: 0 commits ahead / 44 behind. It has no unique commits.
-- **1** branch, Android `feature/p2-15-word-detail-tests`, has one unique commit and PR #28 was closed unmerged. Direct comparison of its patch with the current main test file confirms it removes existing coverage and does not add missing coverage; it is redundant and safe to delete without merging.
-- **0** feature/documentation branches remain open for merge or require additional branch-head review.
+## Action list
 
-The apparent ahead/diverged counts reported by GitHub compare for squash-merged branches (including Core #18, Web #33 and API #34) are commit-graph differences, not unmerged code. For these branches, the live branch head matches the closed-and-merged PR head, and the corresponding squash merge commit is on main. Do not interpret those graph counts alone as unique unmerged changes.
+1. **Already reconciled to main:** 48 branch heads have merged-PR evidence; 2 more are ancestors of main; 2 are duplicate refs pointing at the same merged heads.
+2. **Delete candidates after final confirmation:** the 52 merged/contained/alias refs above, plus the 4 superseded/redundant refs. Deletion is a ref-cleanup operation, not a merge.
+3. **Retain:** central cleanup PR #19 until this audit-register update is merged; API PR #43 until its failing tests are fixed and CI passes.
+4. **Do not merge** the superseded API P3-13/P3-14 iterations, the old API P2-15 test branch, or Android P2-15 branch. Their work is covered by later mainline changes or their patch is redundant/regressive.
+5. **Do not confuse merge state with product acceptance:** P0-03 two-hour signed-upload expiry soak remains outstanding even though its branch has no unique commits.
 
-The separate `chore/branch-cleanup-register-2026-12-07` branch is **not** eligible yet: PR #19 remains open. Keep it until PR #19 is merged and its merge is verified.
+## Changes performed during this audit
 
-Main-branch CI caveats are tracked separately from branch cleanup: Web post-merge run #47761927745 was still in progress at the last check; Android run #47734850336 had build/unit/lint checks green but emulator acceptance queued. API P0-03 two-hour soak remains a separate outstanding acceptance; its branch can still be deleted because its commits are already contained in main.
-
-**Final audit result:** all 23 feature/documentation branches are approved for deletion eligibility; the cleanup-register branch is the only non-main branch to retain for now. **No branch refs were deleted.**
+- Merged Android PR #32 as `05d83ee191dd3d58f382f351ffe218960594e230`.
+- Merged Web PR #35 as `bf829c2a6a1b2dae7307882340cf4203b6d7e06a`.
+- No feature-code branch was force-merged.
+- No branch refs were deleted.
