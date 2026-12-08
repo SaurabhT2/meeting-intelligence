@@ -31,7 +31,7 @@
 | Optional location intelligence | 10 | Location tagging, maps, timelines and location-aware workflows |
 | **Total** | **173** | |
 
-**Interpretation:** Core is the beta priority, not a deletion of the remaining roadmap. All 173 features are classified and audited. Optional and extended features remain visible with explicit verification requirements; they are not silently included in the core beta acceptance gate.
+**Interpretation:** The core beta candidate set is **95 features** (22 foundation, 35 meeting workflow, 30 workspace, 5 privacy/control, 2 action management and 1 workflow-governance feature). Four optional extensions and 74 extended/optional capabilities remain visible in the audit but are not silently included in the core beta acceptance gate. This is a verification prioritization, not a deletion or implementation change to the roadmap.
 
 ## 3. Existing test traceability baseline
 
@@ -52,6 +52,16 @@ Additional inventory integrity findings:
 - Three scenario records refer to out-of-catalogue IDs P5-23 and P5-24.
 - Existing traceability assignments name Android (86 scenarios) and API (92 scenarios) only. Web, iOS and Windows Local Agent have test assets, but need explicit feature-level traceability and current-main execution evidence.
 - Of the 19 remap rows, 17 have no referenced test file present on current main; two have at least one path present but still need mapping review.
+
+## 3.1 Core beta verification snapshot
+
+The 95 core features currently have 386 feature-to-scenario links (a scenario may link to more than one feature):
+- 87 Implemented, 5 Partial and 3 Pending.
+- 2 Verified, 80 Partially verified and 13 Not verified.
+- 89 scenario links point to current-main test files; 19 require remapping; 278 have no test mapping.
+- 35 of the 95 features have at least one current-main mapped test path; 60 have none.
+
+The feature matrix contains 591 feature-to-scenario links across all 173 features because three generic Phase 3 scenarios map to two canonical features each. This is not a count of unique scenario records: the unique traceability catalogue remains 590 rows. Of those, 159 have current-main test paths, 19 require remapping and 412 remain unmapped/not run.
 
 ## 4. Verification method taxonomy
 
