@@ -13,8 +13,8 @@ This is the **only authoritative product/feature status record**. All 173 featur
 
 | Code status | Features |
 |---|---:|
-| Implemented | 147 |
-| Partial | 14 |
+| Implemented | 148 |
+| Partial | 13 |
 | Pending | 9 |
 | Deferred | 2 |
 | Not implemented | 1 |
@@ -170,7 +170,7 @@ Product decisions, product-wide parity baselines and governance artefacts.
 | Feature ID | Feature | Code status | Implementation % | Verified? | Verification % | Primary code owner | Depends on | Evidence / next action |
 |---|---|---:|---:|---|---:|---|---|---|
 | P0-16 | Record Phase 0 decisions | Implemented | 100% | Verified | 100% | meeting-intelligence (central governance) | None identified from current row | **Implementation gates: 11/11 decisions recorded (100%).** The approved Phase 0 owner-decision table contains all 11 decisions, including hosting, cloud inference, recording consent, retention and scorecard weights. **Verification gates: 11/11 approval records present (100%).** The document explicitly records product-owner approval on 30 November 2026; approval is governance evidence and does not waive implementation or release gates. |
-| P0-21 | Parity scorecard baseline | Partial | 66.7% | Not verified | 0% | Cross-platform / owner not explicit | None identified from current row | **Implementation gates: 2/3 complete (66.7%).** (1) Six-dimension weights and 0–4 evidence scale were approved on 2 December 2026 in the archived scorecard proposal and Phase 0 owner decisions; (2) a historical feature × client evidence matrix exists in `trackers/archive/parity-scorecard-baseline.csv` with 519 data rows (173 features × 3 clients), plus its baseline report; (3) refresh against the current five implementation-repository `main` heads is not complete. **Verification gates: 0/1 current-baseline gate (0%).** The 24.75% value in API `docs/phase0-parity-scorecard.md` is a 30 November provisional capability score, not the approved six-dimension scorecard; the historical matrix explicitly warns its numeric scores use legacy commits. The API doc's claim that weights are still awaiting owner approval is stale. Recalculate the approved matrix against current main and attach current evidence before publishing a current parity percentage. |
+| P0-21 | Parity scorecard baseline | Implemented | 100% | Not verified | 0% | Cross-platform / owner not explicit | None identified from current row | **Implementation gates: 3/3 complete (100%).** (1) Owner-approved six-dimension weights, 0–4 evidence scale and Red/Amber/Green rules are recorded in `trackers/archive/parity-scorecard-proposal.md`; (2) the 173-feature × 3-client (519-row) baseline, inventory validator, weighted calculator, eight unit tests and CI workflow are present in this PR; (3) current-main source and successful CI evidence has been refreshed for all five implementation repositories in `trackers/archive/parity-scorecard-current-evidence-2026-12-08.md`. **Verification gates: 0/1 current-scorecard gate (0%).** The 2 December numeric score remains historical. The 7 December traceability audit records 590 scenarios, 159 current-main path-complete mappings, 19 requiring remap and 412 unmapped/NOT_RUN; those gaps prevent a defensible current 3,114-cell score today. Reconcile feature × client × dimension evidence and rerun the calculator before publishing a current parity percentage. |
 
 ### Meeting capture, live sessions & recovery
 
