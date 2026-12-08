@@ -90,7 +90,7 @@ The following are the exact `main` HEADs used for this feature reconciliation. T
 | Local Agent | [47724772932](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/47724772932) | Passed | Current-main Python unit tests and Ruff passed |
 | Central governance | No CI workflow run found | No CI evidence | Documentation repository; feature-status review is manual |
 
-On current Web main, the browser CI command still runs only the Phase 6 location suite. Web PR #44 now changes its branch workflow to run the full authenticated E2E suite, including Phase 4/5 and two-owner acceptance; its browser CI is pending. PR #45 was closed as superseded by #44. The API browser job has no E2E identity credentials, so it does not substitute for authenticated Phase 4 UI acceptance.
+On current Web main, the browser CI command still runs only the Phase 6 location suite. Web PR #44 changes its branch workflow to run the full authenticated E2E suite; its CI is green: lint/typecheck/build passed and Playwright reported 17 passed, 3 skipped, including Phase 4/5 and two-owner commitment isolation. PR #44 remains open/unmerged, so current main has not yet gained this CI evidence. PR #45 was closed as superseded by #44. The API browser job has no E2E identity credentials, so it does not substitute for authenticated Phase 4 UI acceptance.
 
 ## 3. Product capability coverage
 
@@ -580,7 +580,7 @@ The original 36-feature cohort still has **27/36 at 100% implementation and 9/36
 
 | Feature | Main implementation | Main verification | Reconciliation |
 |---|---:|---:|---|
-| P0-11 | 50% | 0% | Web authenticated Phase 4 suite exists but is not yet in main CI. Web PR [#44](https://github.com/SaurabhT2/meeting-intelligence-web/pull/44) is the consolidated open/unmerged merge target; its full authenticated browser CI is pending. PR #45 was closed as superseded. Two-user owner-isolation acceptance remains pending CI, and signed-device iOS acceptance remains open. |
+| P0-11 | 50% | 0% | Web authenticated Phase 4 suite exists but is not yet in main CI. Web PR [#44](https://github.com/SaurabhT2/meeting-intelligence-web/pull/44) is the consolidated open/unmerged merge target; its full authenticated browser CI passed (17 passed, 3 skipped), including two-owner commitment isolation. PR #45 was closed as superseded. Current main verification remains unchanged until #44 is merged; signed-device iOS acceptance remains open. |
 | P0-20 | 25% | 0% | Ten synthetic text fixtures exist. The merged multilingual ASR manifest/evaluation work in API PR [#57](https://github.com/SaurabhT2/meeting-intelligence-api/pull/57) is scoped to P1-07 and does not provide the missing consent-cleared golden audio corpus or human-approved reference annotations for P0-20. |
 | P1-27 | 40% | 33.3% | API PR [#59](https://github.com/SaurabhT2/meeting-intelligence-api/pull/59) is open/unmerged and adds release configuration gates only. No provider, consent persistence, withdrawal, retention/deletion enforcement or fallback is implemented; cloud processing remains disabled. |
 | P1-28 | 80% | 50% | Current main has JWT/RLS, signed URLs and client secure-session storage. Production provider-level encryption/key-management, rotation/recovery evidence and production data-access acceptance remain open. |
