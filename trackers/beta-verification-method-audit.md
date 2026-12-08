@@ -105,6 +105,18 @@ The beta-wide platform acceptance set is:
 4. API and Supabase services
 5. Windows Local Agent
 
+
+**Platform verification targets (overlapping counts):**
+
+| Platform | All 173 features | Core 95 features |
+|---|---:|---:|
+| Android | 111 | 82 |
+| iOS | 73 | 53 |
+| Web | 120 | 54 |
+| API/Supabase | 154 | 77 |
+| Windows Local Agent | 23 | 18 |
+
+These are applicability/verification targets inferred from ownership, dependencies and implementation evidence—not claims that every listed feature is already implemented or passing on that platform.
 ## 7. Execution order
 
 1. Repair traceability first: add feature-linked scenarios for P3-13/P3-14, preserve/validate the 13 generic Phase 3 scenarios' canonical catalogue_group links (including the four multi-feature cases), remove or explicitly classify P5-23/P5-24 and remap the 19 stale records.
