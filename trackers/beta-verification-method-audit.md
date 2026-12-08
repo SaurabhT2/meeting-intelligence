@@ -39,13 +39,13 @@ The 590 scenario records reconcile as follows:
 
 | Mapping status | Scenarios |
 |---|---:|
-| Test paths present on current main | 159 |
+| Test paths present on current main | 173 |
 | Remapping required | 19 |
-| No test mapping / not run | 412 |
+| No test mapping / not run | 398 |
 | **Total** | **590** |
 
 Additional inventory integrity findings:
-- 169 canonical feature IDs have at least one linked scenario; four do not.
+- 169 canonical feature IDs have at least one linked scenario; four do not. 86 features now have at least one current-main mapped path; 87 still have none.
 - Missing canonical scenario coverage: P3-11 and P3-12 (deferred), P3-13 and P3-14 (implemented).
 - Thirteen Phase 3 scenario records (AND-P3-S01–S13) have generic IDs and no canonical feature linkage.
 - Feature-linked scenario counts in the 173-row feature matrix total 574: 159 mapped to current-main paths, 19 require remapping and 396 have no test mapping. The remaining 16 rows in the 590-row catalogue are the 13 generic Phase 3 records and three out-of-catalogue P5-23/P5-24 records; they are not assigned to any canonical feature.
@@ -58,10 +58,10 @@ Additional inventory integrity findings:
 The 95 core features currently have 386 feature-to-scenario links (a scenario may link to more than one feature):
 - 87 Implemented, 5 Partial and 3 Pending.
 - 2 Verified, 80 Partially verified and 13 Not verified.
-- 89 scenario links point to current-main test files; 19 require remapping; 278 have no test mapping.
-- 35 of the 95 features have at least one current-main mapped test path; 60 have none.
+- 103 scenario links point to current-main test files; 19 require remapping; 264 have no test mapping.
+- 44 of the 95 features have at least one current-main mapped test path; 51 have none.
 
-The feature matrix contains 591 feature-to-scenario links across all 173 features because three generic Phase 3 scenarios map to two canonical features each. This is not a count of unique scenario records: the unique traceability catalogue remains 590 rows. Of those, 159 have current-main test paths, 19 require remapping and 412 remain unmapped/not run.
+The feature matrix contains 591 feature-to-scenario links across all 173 features because three generic Phase 3 scenarios map to two canonical features each. This is not a count of unique scenario records: the unique traceability catalogue remains 590 rows. Of those, 173 have current-main test paths, 19 require remapping and 398 remain unmapped/not run.
 
 ## 4. Verification method taxonomy
 
@@ -129,6 +129,6 @@ The detailed 173-feature inventory is in [`beta-verification-audit-173.csv`](bet
 - [P2/P3 candidate crosswalk — 43 features](beta-verification-candidate-mappings-p2-p3.csv)
 - [P4/P5/P6 candidate crosswalk — 24 features](beta-verification-candidate-mappings-p4-p6.csv)
 
-These crosswalks review all 96 features that had no current-main test path linked in the original traceability CSV: 29 P0/P1 features, 43 P2/P3 features and 24 P4–P6 features. This is a review of existing test assets and evidence gaps; it does not imply 96 missing tests and does not promote any feature verification status.
+These crosswalks review all 96 features that had no current-main test path linked in the original traceability CSV: 29 P0/P1 features, 43 P2/P3 features and 24 P4–P6 features. Fourteen scenario-to-test links have since been reconciled across nine feature IDs, leaving 87 features without any current-main mapped test path. This is a review of existing test assets and evidence gaps; it does not imply 96 missing tests and does not promote any feature verification status.
 
 The complete scope classification contains **95 core features** (22 foundation, 35 meeting workflow, 30 workspace, 5 privacy/control, 2 action management and 1 workflow governance) and **78 optional/extended features** (4 optional extensions, 19 extended intelligence, 26 extended memory/execution, 10 agentic workflows, 2 extended workflow execution, 7 external integrations and 10 optional location-intelligence features). All 173 feature IDs are present exactly once in the repaired method matrix.
