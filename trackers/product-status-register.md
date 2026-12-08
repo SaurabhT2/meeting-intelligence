@@ -763,3 +763,6 @@ The verification method audit is recorded in `trackers/beta-verification-method-
 The matrix is a verification plan, not a claim that tests have passed. All 96 features without a traceability-linked current-main test path have candidate-test/artifact reviews in the three companion crosswalks. The next step is to promote only exact test-to-feature matches into the canonical scenario inventory, then reconcile them to current CI run IDs and SHAs.
 
 **Audit completion boundary:** All 173 canonical features have a feature-level audit row, scope classification and required verification method. All five runtime platforms are included in the applicability audit. No product feature, production implementation code, production configuration or deployment was changed. Feature verification percentages remain unchanged pending evidence execution and review.
+
+
+The 19 stale QA mappings have been individually reviewed in [`trackers/beta-traceability-remediation.md`](beta-traceability-remediation.md). No mapping was promoted solely because a similar current test exists; partial coverage is explicitly distinguished from exact scenario coverage.
