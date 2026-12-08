@@ -9,7 +9,7 @@
 - 173 canonical features: 95 Core beta; 78 extended/optional.
 - Core implementation: 87 implemented, 5 partial, 3 pending.
 - Core verification: 2 verified, 80 partially verified, 13 not verified.
-- Scenario catalogue: 590 unique rows; 173 current-main test paths linked, 19 stale mappings to repair, 398 without a current-main mapping.
+- Scenario catalogue: 590 unique rows; 174 current-main test paths linked, 19 stale mappings to repair, 397 without a current-main mapping.
 - 86 features have at least one current-main mapped path; 87 do not.
 - These are traceability counts, not pass rates. A file path or green build does not prove full feature acceptance.
 
@@ -19,9 +19,9 @@
 |---|---|---|---|
 | Android | Unit/instrumentation tests; [main CI run](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/47831224120) passed | Mapped test methods execute in CI | Device-level microphone, background capture, upload recovery and full scenario acceptance |
 | API/Supabase | Pytest, repository/worker tests and database acceptance; [main CI run #621](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/48032904192) passed | Backend contracts and selected data/worker paths | Unmapped scenarios, RLS/security and end-to-end workflow coverage |
-| Web | 5 Playwright spec files; latest main CI run #205 passed | Authenticated browser flows cover memory, priorities, decision dashboard, commitments, Google OAuth and location surfaces | Some cases are environment-gated/skipped; feature-level scenario links need to be recorded before verification promotion |
+| Web | 5 Playwright spec files; latest main CI run #205 passed | Authenticated browser flows cover memory, priorities, decision dashboard, commitments, Google OAuth and location surfaces | Some cases are environment-gated/skipped; exact feature-scenario links are being recorded; remaining feature areas still need scenario-level mapping before verification promotion |
 | iOS | Latest main CI run #188 passed: Swift parse, plist/security/Phase 6 checks, DST formatter test and simulator build | Static/security checks, a focused formatter test and build | No XCTest suite; no broad UI, recording, audio, permissions or lifecycle acceptance |
-| Windows Local Agent | 12 Python test files; 114 tests passed in the latest main CI run #111 | Worker, live-chunk, queue, transcription, diarization, config and resource logic | No real Windows host/audio/GPU acceptance; tests are not yet linked feature-by-feature |
+| Windows Local Agent | 12 Python test files; 114 tests passed in the latest main CI run #111 | Worker, live-chunk, queue, transcription, diarization, config and resource logic | No real Windows host/audio/GPU acceptance; selected scenario-level links are recorded; broader feature-level mapping and real-host acceptance remain |
 
 CI references:
 - [Web run #205](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/47978536276)
