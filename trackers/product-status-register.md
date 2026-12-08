@@ -763,7 +763,7 @@ Explicitly gated or unverified:
 
 ## 6.12 Verification method and platform matrix
 
-The verification method audit is recorded in `trackers/beta-verification-method-audit.md`; the repaired `trackers/beta-verification-method-matrix.csv` contains exactly 173 valid, uniquely identified feature rows. It records scope disposition, required verification layers, automation readiness, human/environment prerequisites, platforms to verify and current scenario mapping counts.
+The verification method audit is recorded in `trackers/beta-verification-method-audit.md`; the repaired `trackers/beta-verification-method-matrix.csv` contains exactly 173 valid, uniquely identified feature rows. It records scope disposition, required verification layers, automation readiness, human/environment prerequisites, platforms to verify and current scenario mapping counts. Platform verification targets are Android 111 features, iOS 73, Web 120, API/Supabase 154 and Windows Local Agent 23 (counts overlap; they are applicability targets, not passing implementation claims).
 
 The matrix is a verification plan, not a claim that tests have passed. The original crosswalks cover all 96 features that lacked traceability links before the 14 exact mappings were promoted; 87 features currently remain without a linked current-main test path. The next step is to promote only exact remaining test-to-feature matches into the canonical scenario inventory, then reconcile them to current CI run IDs and SHAs.
 
