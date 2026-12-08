@@ -569,6 +569,29 @@ The following API pull requests were checked on 8 December and are **not merged*
 
 The retired `partial-feature-acceptance-matrix.md` remains retired. Do not create a parallel feature-status tracker. The 590-row `test-traceability.csv` remains supporting scenario evidence only; update it only when individual scenario-to-test mappings and current execution evidence have been revalidated.
 
+
+
+## 6.3 Reconciliation of the later four-remaining assessment — 8 December 2026
+
+A later implementation update named four outstanding items: **P0-11, P0-20, P1-27 and P1-28**. Those four are indeed four items in that separate, narrower implementation workstream; they are **not** the complete remainder of the original 36-feature cohort. The two scopes must not be conflated.
+
+The original 36-feature cohort still has **27/36 at 100% implementation and 9/36 Partial** on the audited main branches. The other five Partial rows omitted by the four-item update remain in scope and have not been evidenced as 100% complete:
+
+| Feature | Main implementation | Main verification | Reconciliation |
+|---|---:|---:|---|
+| P0-11 | 50% | 0% | Web authenticated Phase 4 suite exists but is not yet in main CI. Web PRs [#44](https://github.com/SaurabhT2/meeting-intelligence-web/pull/44) and [#45](https://github.com/SaurabhT2/meeting-intelligence-web/pull/45) are open/unmerged; signed-device iOS and two-user owner-isolation acceptance remain open. |
+| P0-20 | 25% | 0% | Ten synthetic text fixtures exist. The merged multilingual ASR manifest/evaluation work in API PR [#57](https://github.com/SaurabhT2/meeting-intelligence-api/pull/57) is scoped to P1-07 and does not provide the missing consent-cleared golden audio corpus or human-approved reference annotations for P0-20. |
+| P1-27 | 40% | 33.3% | API PR [#59](https://github.com/SaurabhT2/meeting-intelligence-api/pull/59) is open/unmerged and adds release configuration gates only. No provider, consent persistence, withdrawal, retention/deletion enforcement or fallback is implemented; cloud processing remains disabled. |
+| P1-28 | 80% | 50% | Current main has JWT/RLS, signed URLs and client secure-session storage. Production provider-level encryption/key-management, rotation/recovery evidence and production data-access acceptance remain open. |
+| P2-32 | 0% | 0% | No participant consent kit, reusable notification flow or consent capture workflow is present on current main. P0-14 processing consent is a different feature. |
+| P5-13 | 66.7% | 50% | API PR [#57](https://github.com/SaurabhT2/meeting-intelligence-api/pull/57) and Web PR [#43](https://github.com/SaurabhT2/meeting-intelligence-web/pull/43) are merged. OAuth/connect and approved Calendar event creation exist; calendar listing/synchronization and update/conflict resolution do not. |
+| P5-14 | 66.7% | 50% | API PR [#57](https://github.com/SaurabhT2/meeting-intelligence-api/pull/57) and Web PR [#43](https://github.com/SaurabhT2/meeting-intelligence-web/pull/43) are merged. Approved Gmail send exists; post-send delivery-status reconciliation and live sandbox acceptance remain. |
+| P5-15 | 0% | 0% | No task-manager provider adapter, OAuth connection or create/update synchronization flow is present on current API main. |
+| P5-16 | 0% | 0% | No CRM provider adapter, OAuth connection or account/contact/deal mapping and synchronization flow is present on current API main. |
+
+**Result:** retain the original cohort count at **27 complete / 9 partial**. The later four-item statement is accurate only for its narrower workstream and cannot be used to mark the other five Partial features complete. No verification percentage is increased by an unmerged PR or by unrelated CI.
+
+
 ## 7. Known system-level acceptance gates
 
 These cross-cutting dependencies must remain visible even when individual code rows are marked Implemented:
