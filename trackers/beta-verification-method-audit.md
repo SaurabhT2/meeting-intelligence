@@ -124,6 +124,11 @@ A passing feature-level gate must identify the test, current-main commit, run/re
 
 ## 9. Candidate test crosswalk completion — 8 December 2026
 
-The three companion candidate-mapping files review all 96 features that had no current-main test path linked in the original traceability CSV: 29 P0/P1 features, 43 P2/P3 features and 24 P4–P6 features. This is a review of existing test assets and evidence gaps; it does not imply 96 missing tests and does not promote any feature verification status.
+The detailed 173-feature inventory is in [`beta-verification-audit-173.csv`](beta-verification-audit-173.csv). Candidate evidence for the 96 features without a current-main test path in the original traceability catalogue is split into:
+- [P0/P1 candidate crosswalk — 29 features](beta-verification-candidate-mappings-p0-p1.csv)
+- [P2/P3 candidate crosswalk — 43 features](beta-verification-candidate-mappings-p2-p3.csv)
+- [P4/P5/P6 candidate crosswalk — 24 features](beta-verification-candidate-mappings-p4-p6.csv)
+
+These crosswalks review all 96 features that had no current-main test path linked in the original traceability CSV: 29 P0/P1 features, 43 P2/P3 features and 24 P4–P6 features. This is a review of existing test assets and evidence gaps; it does not imply 96 missing tests and does not promote any feature verification status.
 
 The complete scope classification contains **95 core features** (22 foundation, 35 meeting workflow, 30 workspace, 5 privacy/control, 2 action management and 1 workflow governance) and **78 optional/extended features** (4 optional extensions, 19 extended intelligence, 26 extended memory/execution, 10 agentic workflows, 2 extended workflow execution, 7 external integrations and 10 optional location-intelligence features). All 173 feature IDs are present exactly once in the repaired method matrix.
