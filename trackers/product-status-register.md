@@ -518,6 +518,8 @@ The current `trackers/test-traceability.csv` contains 590 scenario rows. Reconci
 - Four canonical feature IDs are absent from the scenario inventory: P3-11, P3-12, P3-13 and P3-14 (including implemented P3-13 and P3-14, which need scenario records).
 - Two IDs appear in the scenario inventory but not in the canonical 173-feature register: P5-23 and P5-24.
 - Scenario records currently map only to Android (86 cases) and API (92 cases); there are no current-repository traceability assignments for Web, iOS or Windows Local Agent, despite test assets existing in those repositories.
+- Across the 173 canonical features, 77 have at least one currently mapped main-branch test path, 92 have scenario records but no current mapped test path, and four have no scenario records. Within the 153 Implemented features, 75 have at least one mapped path, 76 have scenarios but no current mapped path, and two (P3-13/P3-14) lack scenario records.
+- The P0/P1 cohort contains 57 features and 266 scenarios. All 57 have scenario records, but only 28 features have at least one currently mapped main-branch test path; 29 have none. Across those 266 cases, 74 are mapped to current-main files, 18 require remapping and 174 have no test mapping. This is the first beta verification priority.
 
 This means the 590-scenario file is not yet a complete, reliable 173-feature coverage map. The 590 cases cover 169 of the 173 canonical feature IDs; two out-of-catalogue IDs (P5-23 and P5-24) also appear. It has not been used to infer that an unmapped feature is unimplemented; it is treated as a test-mapping debt register. The next QA task is to remap the 412 unmapped and 22 stale-path scenarios, add the four missing feature IDs, and resolve the two extra IDs.
 
