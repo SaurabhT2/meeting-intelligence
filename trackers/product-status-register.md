@@ -686,3 +686,34 @@ The current implementation roll-up is **153 Implemented / 8 Partial / 9 Pending 
 6. Keep provider integrations and optional/cloud processing gated until their separate OAuth, consent and live-provider acceptance conditions are met.
 
 **Audit rule:** This section records a dated audit baseline and supporting evidence. The feature-level Code status, Verified? and Verification % fields in this register remain the sole operational status source. Do not promote a feature based only on the existence of a test file or a repository-wide green CI run.
+
+
+## 6.8 Feature-by-feature beta verification ledger — 8 December 2026
+
+The detailed audit ledger is `trackers/beta-verification-audit-173.csv`. It contains exactly one row for each of the 173 canonical features and preserves the feature register's code status, implementation percentage, verification status and evidence/next-action text. It adds scenario counts, current-main path mapping, remap/unmapped counts, historical execution labels, automation feasibility, existing test layers/repository assignments, platform applicability prompts, required verification methods, beta priority and audit disposition.
+
+**Scope convention for this audit:** P0–P3 (115 features) are treated as the core beta cohort: platform foundations, capture/transcription, meeting workspace/notes/library and conversational intelligence. P4–P6 (58 features) remain in the 173-feature audit but are classified as extended or gated rather than initial core-beta blockers. This is an audit prioritization convention, not a change to product scope or implementation status. Platform applicability is reviewed across Android, iOS, Web, API and Windows Local Agent; a platform is not assumed to implement a capability merely because it is included in the overall beta platform coverage.
+
+**Feature-level traceability baseline:**
+
+| Measure | All 173 features | Core P0–P3 |
+|---|---:|---:|
+| Features in audit ledger | 173 | 115 |
+| Features with at least one scenario record | 169 | 111 |
+| Features with at least one current-main mapped test path | 77 | 43 |
+| Features with no current-main mapped test path | 96 | 72 |
+| Scenario rows | 590 | 436 |
+| Scenario rows mapped to current-main test files | 159 | 101 |
+| Scenario rows requiring remap | 19 | 19 |
+| Scenario rows without a test mapping | 412 | 316 |
+
+The four canonical features without feature-linked scenarios are P3-11, P3-12, P3-13 and P3-14. P3-13 and P3-14 are marked Implemented and therefore require scenario coverage. P3-11 and P3-12 are Deferred and require an explicit negative/scope-gate record rather than a false pass. The inventory also contains 13 generic Phase 3 scenarios without canonical feature IDs, and three scenarios linked to out-of-catalogue IDs P5-23/P5-24; reconcile these before calculating feature coverage.
+
+**Interpretation guardrails:**
+- “Current-main mapped” means a traceability row points to a file path found in the current main repository tree. It does not mean that the test exercises the feature's complete acceptance behavior or that it passed in the latest run.
+- The CSV's historical execution labels are not treated as fresh evidence unless reconciled to a current-main run ID and commit SHA.
+- The five platform columns record primary-owner/dependency evidence or require an applicability review. They are not blanket claims that every feature must exist on every client.
+- The required verification method is an audit starting point. Feature-specific positive, negative, boundary, security, recovery and quality oracles must be checked against the actual behavior before accepting a feature.
+- Do not change feature code status or verification percentage from this ledger alone. Update the canonical feature row only after evidence has been reviewed and linked.
+
+**Next audit tranche:** P0–P3 features without current-main mapped tests, beginning with P0/P1 capture, recovery, transcription, notes and client/API integration paths. First reuse and remap existing tests; create tests only where the audit confirms a real coverage gap. No product feature work is authorized by this audit.
