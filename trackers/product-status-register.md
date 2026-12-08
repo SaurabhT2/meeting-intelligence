@@ -690,27 +690,32 @@ The current implementation roll-up is **153 Implemented / 8 Partial / 9 Pending 
 
 
 
+
+
 ## 6.8 Feature-by-feature beta verification ledger — 8 December 2026
 
 The detailed audit ledger is `trackers/beta-verification-audit-173.csv`. It contains exactly one row for each of the 173 canonical features and preserves the canonical code status, implementation percentage, verification status and evidence/next-action text. It adds scenario mapping, current-main test-path references, remap/unmapped counts, execution labels, automation feasibility, test layers, repository assignments, platform applicability, required verification methods, beta priority and audit disposition.
 
 **Beta scope classification:** The method audit defines **95 core features** and **78 optional/extended features**. Core comprises 22 foundation, 35 meeting workflow, 30 workspace, 5 privacy/control, 2 action management and 1 workflow-governance feature. Optional/extended comprises 4 optional extensions, 19 extended intelligence, 26 extended memory/execution, 10 agentic workflows, 2 extended workflow execution, 7 external integrations and 10 optional location-intelligence features. All 173 remain in the audit; optional/extended features are not initial core-beta blockers unless they are a security/privacy dependency.
 
-**Feature-level traceability baseline:** The existing traceability CSV has 590 scenario rows. Of these, 574 are linked to canonical feature IDs; 16 are not (13 generic Phase 3 scenarios and three out-of-catalogue P5-23/P5-24 scenarios).
+**Traceability baseline:** The original traceability CSV contains 590 scenario rows. 587 rows link to canonical feature IDs; three rows use out-of-catalogue IDs P5-23/P5-24. Four generic Phase 3 scenarios link to more than one canonical feature, so the sum of per-feature scenario assignments is 591.
 
 | Measure | All features | Core (95) | Optional/extended (78) |
 |---|---:|---:|---:|
 | Features in audit ledger | 173 | 95 | 78 |
 | Features with at least one scenario record | 169 | 95 | 74 |
-| Features with at least one current-main test path linked in the original traceability CSV | 77 | 35 | 42 |
-| Features with no current-main test path linked in the original traceability CSV | 96 | 60 | 36 |
-| Feature-linked scenario rows | 574 | 386 | 188 |
-| Scenario rows linked to current-main test files | 159 | 89 | 70 |
+| Features with at least one current-main test path linked | 86 | 44 | 42 |
+| Features with no current-main test path linked | 87 | 51 | 36 |
+| Unique scenario rows linked to canonical features | 587 | 386 | 201 |
+| Per-feature scenario assignments (multi-feature cases counted per feature) | 591 | 386 | 205 |
+| Scenario rows mapped to current-main test files | 173 | 103 | 70 |
 | Scenario rows requiring remap | 19 | 19 | 0 |
-| Feature-linked scenario rows without a test mapping | 396 | 278 | 118 |
-| Additional generic/out-of-catalogue scenario rows | 16 | — | — |
+| Feature-linked unique scenario rows without a test mapping | 395 | 264 | 131 |
+| Out-of-catalogue scenario rows | 3 | — | — |
 
-The four canonical features without feature-linked scenarios are P3-11, P3-12, P3-13 and P3-14. P3-13 and P3-14 are marked Implemented and require scenario coverage. P3-11 and P3-12 are Deferred and require an explicit negative/scope-gate record rather than a false pass.
+The three out-of-catalogue cases are AND-P5-23-001 and AND-P5-24-001/101. The 13 generic Phase 3 IDs AND-P3-S01–S13 are not orphan scenarios: their `catalogue_group` fields link them to canonical P3 features. Four of those cases link to multiple features (AND-P3-S04, S10, S12 and S13). The four canonical features with no feature-linked scenarios are P3-11, P3-12, P3-13 and P3-14. P3-13/P3-14 are Implemented and need scenarios; P3-11/P3-12 are Deferred and need explicit negative/scope-gate records.
+
+**Recent traceability promotion:** Fourteen exact current-main test links have been added to the audit-branch copy of `trackers/test-traceability.csv`, covering nine features: P0-07, P0-08, P0-15, P0-19, P1-09, P1-24, P1-25, P1-29 and P1-32. These mappings include the current API CI run [48032904192](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/48032904192) and Android CI run [47831224120](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/47831224120). Several are deliberately marked partial: for example, local-only sync-queue exclusion is not proof of zero network traffic, and API retention unit tests do not prove live Storage deletion. The feature verification statuses and percentages remain unchanged.
 
 **Interpretation guardrails:**
 - “Current-main mapped” means a traceability row points to a file path found in a current main repository tree. It does not mean the test covers the complete acceptance behavior or passed in the latest run.
@@ -721,9 +726,9 @@ The four canonical features without feature-linked scenarios are P3-11, P3-12, P
 
 ## 6.9 Existing-test candidate review — P0/P1 tranche
 
-`trackers/beta-verification-candidate-mappings-p0-p1.csv` reviews all 29 P0/P1 features that had no current-main test path linked in the original traceability inventory. It distinguishes existing candidate test assets from complete feature acceptance.
+`trackers/beta-verification-candidate-mappings-p0-p1.csv` reviews all 29 P0/P1 features that initially had no current-main test path linked in the traceability inventory. Fourteen exact test links for nine features have now been promoted into the audit-branch traceability CSV. The remaining 20 features in this tranche still need exact mapping or test work.
 
-Current-main candidates were found for worker heartbeat, job progress, scheduler/VRAM, feature-flag enforcement, live-chunk retention, Whisper.cpp processing, notes-generation contracts, speaker-unavailable presentation and transcript serialization. Many are partial matches; they are not promoted to Verified automatically.
+Current-main candidates include worker heartbeat, job progress, scheduler/VRAM, feature-flag enforcement, live-chunk retention, Whisper.cpp processing, notes-generation contracts, speaker-unavailable presentation and transcript serialization. Candidate tests are not automatically full feature acceptance.
 
 Key gaps:
 - Android import-picker/decoder and on-device Whisper inference still need device-level acceptance.
@@ -735,7 +740,7 @@ Key gaps:
 
 ## 6.10 Existing-test candidate review — P2/P3 tranche
 
-`trackers/beta-verification-candidate-mappings-p2-p3.csv` reviews 43 P2/P3 features with no current-main path linked in the original inventory. The phase tranche includes both core and optional/extended scope categories.
+`trackers/beta-verification-candidate-mappings-p2-p3.csv` reviews 43 P2/P3 features that initially had no current-main path linked in the original inventory. The phase tranche includes both core and optional/extended scope categories. No exact traceability promotions have yet been made from this tranche.
 
 Candidate assets cover playback/trim, filters, folders/tags, audio clips, templates, summary jobs, notes preferences, search indexing, notifications, local-only behavior, Q&A evidence, evaluation harnesses and scheduler priority.
 
@@ -743,7 +748,7 @@ Key gaps include transcript translation, photo attachments, native share-sheet h
 
 ## 6.11 Existing-test candidate review — P4/P6 tranche
 
-`trackers/beta-verification-candidate-mappings-p4-p6.csv` reviews 24 P4–P6 features with no current-main path linked in the original inventory. This phase tranche includes both core action/governance capabilities and extended/optional features.
+`trackers/beta-verification-candidate-mappings-p4-p6.csv` reviews 24 P4–P6 features that initially had no current-main path linked in the original inventory. This phase tranche includes both core action/governance capabilities and extended/optional features. No exact traceability promotions have yet been made from this tranche.
 
 Candidate assets cover Executive Memory and Decision/Commitment workflows, Google Calendar/Workspace contracts, webhook/approval/rollback logic and location-consent/deletion behavior. Candidate evidence remains distinct from end-to-end acceptance.
 
@@ -758,11 +763,8 @@ Explicitly gated or unverified:
 
 ## 6.12 Verification method and platform matrix
 
-The verification method audit is recorded in `trackers/beta-verification-method-audit.md`; the repaired `trackers/beta-verification-method-matrix.csv` contains exactly 173 valid, uniquely identified feature rows. It records scope disposition, required verification layers, automation readiness, human/environment prerequisites, platforms to verify and scenario mapping counts.
+The verification method audit is recorded in `trackers/beta-verification-method-audit.md`; the repaired `trackers/beta-verification-method-matrix.csv` contains exactly 173 valid, uniquely identified feature rows. It records scope disposition, required verification layers, automation readiness, human/environment prerequisites, platforms to verify and current scenario mapping counts.
 
-The matrix is a verification plan, not a claim that tests have passed. All 96 features without a traceability-linked current-main test path have candidate-test/artifact reviews in the three companion crosswalks. The next step is to promote only exact test-to-feature matches into the canonical scenario inventory, then reconcile them to current CI run IDs and SHAs.
+The matrix is a verification plan, not a claim that tests have passed. The original crosswalks cover all 96 features that lacked traceability links before the 14 exact mappings were promoted; 87 features currently remain without a linked current-main test path. The next step is to promote only exact remaining test-to-feature matches into the canonical scenario inventory, then reconcile them to current CI run IDs and SHAs.
 
 **Audit completion boundary:** All 173 canonical features have a feature-level audit row, scope classification and required verification method. All five runtime platforms are included in the applicability audit. No product feature, production implementation code, production configuration or deployment was changed. Feature verification percentages remain unchanged pending evidence execution and review.
-
-
-The 19 stale QA mappings have been individually reviewed in [`trackers/beta-traceability-remediation.md`](beta-traceability-remediation.md). No mapping was promoted solely because a similar current test exists; partial coverage is explicitly distinguished from exact scenario coverage.
