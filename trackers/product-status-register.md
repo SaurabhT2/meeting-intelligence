@@ -717,3 +717,22 @@ The four canonical features without feature-linked scenarios are P3-11, P3-12, P
 - Do not change feature code status or verification percentage from this ledger alone. Update the canonical feature row only after evidence has been reviewed and linked.
 
 **Next audit tranche:** P0–P3 features without current-main mapped tests, beginning with P0/P1 capture, recovery, transcription, notes and client/API integration paths. First reuse and remap existing tests; create tests only where the audit confirms a real coverage gap. No product feature work is authorized by this audit.
+
+
+## 6.9 Existing-test candidate review — P0/P1 core tranche
+
+The companion file `trackers/beta-verification-candidate-mappings-p0-p1.csv` reviews all 29 P0/P1 features that had no current-main test path linked in the existing 590-row traceability inventory. It searches the actual current-main test trees and separates candidate test assets from complete feature acceptance.
+
+**Important correction to interpretation:** “No current-main mapping” in the original traceability CSV is not equivalent to “no test exists.” The candidate review found current-main tests for several of these features, including worker heartbeat, job progress, scheduler/VRAM, feature-flag enforcement, live-chunk retention, Whisper.cpp processing, notes generation contracts, speaker-unavailable presentation and transcript serialization. These candidates are not silently promoted to feature-level Verified status because many cover only part of the expected behavior.
+
+**Material gaps confirmed in this tranche:**
+- Android import-picker/decoder acceptance is not established by API upload-session tests.
+- Android local on-device Whisper inference and physical-device audio quality are not established by Local Agent/API tests.
+- Notes schema/worker tests do not establish semantic extraction quality for summaries, decisions, actions, open questions or risks.
+- Transcript serialization tests cover Markdown/plain text/JSON but do not prove PDF generation or share-sheet handoff.
+- Local-store owner isolation does not prove local-only mode never sends data to shared processing.
+- iOS security scripts enforce source invariants but do not replace signed-device lifecycle acceptance.
+- Shared GPU and retention logic have meaningful API/worker tests, but real Windows GPU and non-production Storage acceptance remain outstanding.
+- The text-only golden meeting fixtures and evaluation harness do not establish audio WER/CER, diarization or model-quality acceptance; human approval of the reference annotations is still required.
+
+**Traceability policy:** Add a candidate path only when its test method matches the scenario's actual behavior. Keep partial matches labelled partial; do not map adjacent tests (for example, export as sharing, owner isolation as local-only, or source parsing as physical-device recording). Keep feature verification percentages unchanged until the required acceptance gates pass.
