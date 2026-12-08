@@ -17,11 +17,11 @@
 
 | Platform | Current-main evidence | What it proves | Remaining gap |
 |---|---|---|---|
-| Android | Unit/instrumentation tests and passing CI run previously reconciled in the traceability register | Mapped test methods execute in CI | Device-level microphone, background capture, upload recovery and full scenario acceptance |
-| API/Supabase | Pytest, repository/worker tests and database acceptance; passing CI evidence already linked | Backend contracts and selected data/worker paths | Unmapped scenarios, RLS/security and end-to-end workflow coverage |
+| Android | Unit/instrumentation tests; [main CI run](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/47831224120) passed | Mapped test methods execute in CI | Device-level microphone, background capture, upload recovery and full scenario acceptance |
+| API/Supabase | Pytest, repository/worker tests and database acceptance; [main CI run #621](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/48032904192) passed | Backend contracts and selected data/worker paths | Unmapped scenarios, RLS/security and end-to-end workflow coverage |
 | Web | 5 Playwright spec files; latest main CI run #205 passed | Authenticated browser flows cover memory, priorities, decision dashboard, commitments, Google OAuth and location surfaces | Some cases are environment-gated/skipped; feature-level scenario links need to be recorded before verification promotion |
 | iOS | Latest main CI run #188 passed: Swift parse, plist/security/Phase 6 checks, DST formatter test and simulator build | Static/security checks, a focused formatter test and build | No XCTest suite; no broad UI, recording, audio, permissions or lifecycle acceptance |
-| Windows Local Agent | 12 Python test files; latest main CI run #111 passed | Worker, live-chunk, queue, transcription, diarization, config and resource logic | No real Windows host/audio/GPU acceptance; tests are not yet linked feature-by-feature |
+| Windows Local Agent | 12 Python test files; 114 tests passed in the latest main CI run #111 | Worker, live-chunk, queue, transcription, diarization, config and resource logic | No real Windows host/audio/GPU acceptance; tests are not yet linked feature-by-feature |
 
 CI references:
 - [Web run #205](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/47978536276)
