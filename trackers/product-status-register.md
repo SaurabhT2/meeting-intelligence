@@ -557,6 +557,18 @@ The 36-row Partial cohort was reconciled against feature-specific implementation
 
 **Status update:** the original 22 features with 100% implementation gates were promoted to Implemented. Five additional features were promoted after the consolidated API/Web implementation batch and P0-21 tooling/evidence work: P0-21, P1-07, P5-17, P5-18 and P5-22. The current roll-up is 152 Implemented / 9 Partial / 9 Pending / 2 Deferred / 1 Not implemented (173 total). The remaining nine Partial features are P0-11, P0-20, P1-27, P1-28, P2-32, P5-13, P5-14, P5-15 and P5-16. Verification statuses remain separate and were not upgraded merely because code merged.
 
+
+## 6.2 Cohort and open-PR follow-up — 8 December 2026
+
+The original 36-feature cohort currently stands at **27/36 with 100% implementation gates (75%)** and **9/36 still Partial**. This is the same reconciled state recorded above: 22 features promoted from the original gate audit, followed by five additional promotions (P0-21, P1-07, P5-17, P5-18 and P5-22). Verification remains a separate measure; implementation completion does not imply product acceptance.
+
+The following API pull requests were checked on 8 December and are **not merged**, so they do not change the 36-feature cohort counts or feature percentages:
+
+- API PR [#58](https://github.com/SaurabhT2/meeting-intelligence-api/pull/58), Supabase Storage wrapped missing-object response: open. Keep the relevant feature status unchanged until merge and current-main regression evidence are available.
+- API PR [#59](https://github.com/SaurabhT2/meeting-intelligence-api/pull/59), cloud-inference privacy/configuration gate: draft/open. Cloud inference remains parked and disabled; this PR is not part of the active MI quality backlog and does not authorize a provider, deployment or cloud processing.
+
+The retired `partial-feature-acceptance-matrix.md` remains retired. Do not create a parallel feature-status tracker. The 590-row `test-traceability.csv` remains supporting scenario evidence only; update it only when individual scenario-to-test mappings and current execution evidence have been revalidated.
+
 ## 7. Known system-level acceptance gates
 
 These cross-cutting dependencies must remain visible even when individual code rows are marked Implemented:
