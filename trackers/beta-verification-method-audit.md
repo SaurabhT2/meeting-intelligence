@@ -7,6 +7,8 @@
 ## 1. Audit artefacts
 
 - `beta-verification-method-matrix.csv` — one row for each of the 173 canonical features, including scope disposition, code/verification status, platform applicability, required verification methods, automation readiness, human/environment prerequisites, and existing scenario/mapping counts.
+- `beta-verification-audit-173.csv` — feature-level audit ledger with evidence/next actions, candidate mapping disposition and platform applicability review.
+- `beta-verification-candidate-mappings-p0-p1.csv`, `beta-verification-candidate-mappings-p2-p3.csv`, and `beta-verification-candidate-mappings-p4-p6.csv` — crosswalks of existing current-main test assets and the remaining acceptance gaps for features not linked in the original traceability inventory.
 - `test-traceability.csv` — existing 590-scenario inventory; remains the source for scenario-level execution/mapping status.
 - `product-status-register.md` — remains the sole source of feature-level Code status, Verified? and Verification %.
 
@@ -107,3 +109,10 @@ A feature is not verified merely because:
 - a synthetic test passes where the requirement is real-device, real-audio, cross-owner or provider behavior.
 
 A passing feature-level gate must identify the test, current-main commit, run/result, applicable platform, fixture/environment and any manual sign-off. The canonical feature status register is updated only after those gates are satisfied.
+
+
+## 9. Candidate test crosswalk completion — 8 December 2026
+
+The three companion candidate-mapping files review all 96 features that had no current-main test path linked in the original traceability CSV: 29 P0/P1 features, 43 P2/P3 features and 24 P4–P6 features. This is a review of existing test assets and evidence gaps; it does not imply 96 missing tests and does not promote any feature verification status.
+
+The complete scope classification contains **95 core features** (22 foundation, 35 meeting workflow, 30 workspace, 5 privacy/control, 2 action management and 1 workflow governance) and **78 optional/extended features** (4 optional extensions, 19 extended intelligence, 26 extended memory/execution, 10 agentic workflows, 2 extended workflow execution, 7 external integrations and 10 optional location-intelligence features). All 173 feature IDs are present exactly once in the repaired method matrix.
