@@ -48,6 +48,7 @@ Additional inventory integrity findings:
 - 169 canonical feature IDs have at least one linked scenario; four do not.
 - Missing canonical scenario coverage: P3-11 and P3-12 (deferred), P3-13 and P3-14 (implemented).
 - Thirteen Phase 3 scenario records (AND-P3-S01–S13) have generic IDs and no canonical feature linkage.
+- Feature-linked scenario counts in the 173-row feature matrix total 574: 159 mapped to current-main paths, 19 require remapping and 396 have no test mapping. The remaining 16 rows in the 590-row catalogue are the 13 generic Phase 3 records and three out-of-catalogue P5-23/P5-24 records; they are not assigned to any canonical feature.
 - Three scenario records refer to out-of-catalogue IDs P5-23 and P5-24.
 - Existing traceability assignments name Android (86 scenarios) and API (92 scenarios) only. Web, iOS and Windows Local Agent have test assets, but need explicit feature-level traceability and current-main execution evidence.
 - Of the 19 remap rows, 17 have no referenced test file present on current main; two have at least one path present but still need mapping review.
