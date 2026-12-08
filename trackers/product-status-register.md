@@ -7,14 +7,14 @@
 
 > This file replaces the separate live feature, phase, parity and security status views. Feature-level status must be maintained here. Supporting historical evidence may remain archived, but it must not become a competing status source.
 
-## 0. Canonical status snapshot — 7 December 2026
+## 0. Canonical status snapshot — 8 December 2026
 
 This is the **only authoritative product/feature status record**. All 173 feature rows below were counted from this file on the audited `main` branch. These counts are a snapshot, not a separate tracker.
 
 | Code status | Features |
 |---|---:|
-| Implemented | 152 |
-| Partial | 9 |
+| Implemented | 153 |
+| Partial | 8 |
 | Pending | 9 |
 | Deferred | 2 |
 | Not implemented | 1 |
@@ -23,8 +23,8 @@ This is the **only authoritative product/feature status record**. All 173 featur
 | Verification status | Features |
 |---|---:|
 | Verified | 3 |
-| Partially verified | 107 |
-| Not verified | 63 |
+| Partially verified | 109 |
+| Not verified | 61 |
 | **Total** | **173** |
 
 **Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
@@ -71,10 +71,10 @@ The following are the exact `main` HEADs used for this feature reconciliation. T
 
 | Repository | Branch | Audited HEAD |
 |---|---|---|
-| meeting-intelligence | main | `aa80a6438a650b1127155620b5342942c3612f7c` |
+| meeting-intelligence | main | `798bc367a14f1b4db93650c2e0065c299629b34a` |
 | meeting-intelligence-android | main | `7dc483f851f1c194a06ab90657286fefdbaeb49e` |
 | meeting-intelligence-ios | main | `4b731e23f96a57d329f0dfec061a73362d46c74c` |
-| meeting-intelligence-web | main | `f65d43919af3ea39c113e77313a2eae8d019832e` |
+| meeting-intelligence-web | main | `2684a9075da2099a5177347b73690e1b2546b38f` |
 | meeting-intelligence-api | main | `06735bedc5314ad1726a07c34bc0a441b16a4cf0` |
 | meeting-intelligence-local-agent | main | `b33ca74339ca3ccfb8ebe5d42a65d0ae038ea9f6` |
 
@@ -83,14 +83,14 @@ The following are the exact `main` HEADs used for this feature reconciliation. T
 | Repository | Run | Result | What it proves / does not prove |
 |---|---:|---|---|
 | Android | [47831224120](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/47831224120) | Build, unit tests, lint, APK, 16 KB alignment and emulator acceptance passed; 9/9 API 36 instrumentation tests passed | Self-hosted Windows emulator acceptance passed on Android `main` commit `7dc483f`; coverage includes auth callback and fresh-entry/auth-gate flows, not full authenticated multi-client acceptance |
-| iOS | [47729811756](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/47729811756) | Passed | Swift parse, security and Phase 6 contract scripts, DST formatter test and simulator build; no full UI/XCTest suite |
-| Web | [47897921311](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/47897921311) | Passed | Lint, typecheck, production build and Playwright browser acceptance passed on Web main `f65d439` |
+| iOS | [47831252969](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/47831252969) | Passed | Swift parse, security and Phase 6 contract scripts, DST formatter test and simulator build; no full UI/XCTest suite |
+| Web | [47978536276](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/47978536276) | Passed | Lint, typecheck, production build and Playwright browser acceptance passed on Web main `f65d439` |
 | API | [48032904192](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/48032904192) | Passed | Ruff lint/format, pytest, Deno type-check for the scheduled Supabase Edge worker, Phase 0 security and P6 acceptance; Web browser functional acceptance passed on API main `06735bed`. Live Google OAuth/Calendar and Gmail send/bounce acceptance remain open. |
 
-| Local Agent | [47724772932](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/47724772932) | Passed | Current-main Python unit tests and Ruff passed |
+| Local Agent | [47796251272](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/47796251272) | Passed | Current-main Python unit tests and Ruff passed |
 | Central governance | No CI workflow run found | No CI evidence | Documentation repository; feature-status review is manual |
 
-On current Web main, the browser CI command still runs only the Phase 6 location suite. Web PR #44 changes its branch workflow to run the full authenticated E2E suite; its CI is green: lint/typecheck/build passed and Playwright reported 17 passed, 3 skipped, including Phase 4/5 and two-owner commitment isolation. PR #44 remains open/unmerged, so current main has not yet gained this CI evidence. PR #45 was closed as superseded by #44. The API browser job has no E2E identity credentials, so it does not substitute for authenticated Phase 4 UI acceptance.
+On current Web main includes the authenticated Phase 4/5 browser acceptance workflow merged through PR #44. Current-main Web CI run [47978536276](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/47978536276) passed lint, typecheck, production build and Playwright browser acceptance (17 passed, 3 skipped), including authenticated owner-isolation, commitment carry-forward, notes-template and Google Workspace connection UI checks. This improves browser evidence but does not provide iOS signed-device acceptance, physical-device capture acceptance or live Google provider send/Calendar acceptance. The run also emitted duplicate React-key warnings and Phase 6 browser-console HTTP 500 messages despite the passing assertions; these are audit follow-ups, not silently treated as passing behavior. PR #45 remains closed as superseded by #44. The API browser job has no E2E identity credentials, so it does not substitute for authenticated Phase 4 UI acceptance.
 
 ## 3. Product capability coverage
 
@@ -511,14 +511,15 @@ Verification corrections:
 ### Test-traceability audit (supporting evidence, not a status source)
 
 The current `trackers/test-traceability.csv` contains 590 scenario rows. Reconciliation against current main trees found:
-- 156 scenario rows point to test file paths present on current main.
-- 22 rows are marked `REMAP_REQUIRED`.
-- 412 rows have `NO_TEST_MAPPING`.
-- 413 rows carry `NOT_RUN` in the execution-status field; the other execution labels refer to older run IDs and are not accepted as current-main CI evidence without rechecking.
-- Four current feature IDs are absent from the scenario inventory: P3-11, P3-12, P3-13 and P3-14.
+- 159 scenario rows point to test file paths present on current main; all 159 paths were checked against the current Android/API repository trees.
+- 19 rows are marked `REMAP_REQUIRED`; 17 contain at least one path that no longer exists on current main, while two have at least one extant path and need mapping review.
+- 412 rows have `NO_TEST_MAPPING` and are marked `NOT_RUN`.
+- The remaining 178 rows carry historical execution labels from older CI runs. These are not treated as current-main evidence until re-executed or explicitly reconciled to the latest main CI runs.
+- Four canonical feature IDs are absent from the scenario inventory: P3-11, P3-12, P3-13 and P3-14 (including implemented P3-13 and P3-14, which need scenario records).
 - Two IDs appear in the scenario inventory but not in the canonical 173-feature register: P5-23 and P5-24.
+- Scenario records currently map only to Android (86 cases) and API (92 cases); there are no current-repository traceability assignments for Web, iOS or Windows Local Agent, despite test assets existing in those repositories.
 
-This means the 590-scenario file is not yet a complete, reliable 173-feature coverage map. It has not been used to infer that an unmapped feature is unimplemented; it is treated as a test-mapping debt register. The next QA task is to remap the 412 unmapped and 22 stale-path scenarios, add the four missing feature IDs, and resolve the two extra IDs.
+This means the 590-scenario file is not yet a complete, reliable 173-feature coverage map. The 590 cases cover 169 of the 173 canonical feature IDs; two out-of-catalogue IDs (P5-23 and P5-24) also appear. It has not been used to infer that an unmapped feature is unimplemented; it is treated as a test-mapping debt register. The next QA task is to remap the 412 unmapped and 22 stale-path scenarios, add the four missing feature IDs, and resolve the two extra IDs.
 
 ## 6.1 Partial-feature cohort reconciliation — 7 December 2026
 
@@ -646,3 +647,39 @@ PR [#65](https://github.com/SaurabhT2/meeting-intelligence-api/pull/65) merged a
 The remaining activation dependency is configuration and consent, not code: the scheduled Edge Function response reports `calendar_sync.skipped=true`, confirming `GOOGLE_OAUTH_CLIENT_ID` and/or `GOOGLE_OAUTH_CLIENT_SECRET` are absent from its Edge Function environment. At the last aggregate check, the shared project had zero connected Gmail accounts and zero connections with `gmail.metadata`. Add those two secrets in Supabase Edge Function secrets (use the existing OAuth client values; do not paste them into chat), then reconnect a non-production Google Workspace account and grant `gmail.metadata`. After that, run a real test send and correlated bounce-notice test. Metadata-only access does not expose DSN bodies or establish positive delivery.
 
 The current implementation roll-up is **153 Implemented / 8 Partial / 9 Pending / 2 Deferred / 1 Not implemented (173 total)**. The 36-feature implementation cohort returns to **28/36 at 100% (77.8%)**, with **8/36 Partial**. This implementation roll-up does not imply the outstanding live verification gate has passed.
+
+
+## 6.7 Beta verification audit baseline — 8 December 2026
+
+**Scope decision:** The beta is scoped to the core Meeting Intelligence experience across Android, iOS, Web and the Windows Local Agent. Calendar/Gmail and other external integrations remain separately gated; this audit still inventories all 173 canonical features. No product feature or production implementation code is changed by this audit.
+
+**Canonical inventory:** 173 feature rows: 153 Implemented, 8 Partial, 9 Pending, 2 Deferred and 1 Not implemented. Verification remains independent: 3 Verified, 109 Partially verified and 61 Not verified. Of the 153 Implemented features, 63 have no assessed verification percentage; 45 are Not verified, 105 Partially verified and 3 Verified.
+
+**Current-main repository and CI evidence:**
+
+| Repository | Current main HEAD | Latest audited main CI | Result and boundary |
+|---|---|---|---|
+| Android | `7dc483f851f1c194a06ab90657286fefdbaeb49e` | [47831224120](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/47831224120) | Unit tests and build passed; emulator instrumentation passed 9/9. The nine instrumentation tests cover auth callback and fresh-entry/auth-gate behavior, not full real recording/transcription journeys. |
+| iOS | `4b731e23f96a57d329f0dfec061a73362d46c74c` | [47831252969](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/47831252969) | Swift parse, plist/security/Phase 6 checks, DST formatter check and simulator build passed. No XCTest suite or signed physical-device acceptance is present in current CI. |
+| Web | `2684a9075da2099a5177347b73690e1b2546b38f` | [47978536276](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/47978536276) | Lint/typecheck/build passed; Playwright: 17 passed, 3 skipped. The run emitted duplicate React-key warnings and Phase 6 browser-console HTTP 500 messages; investigate before treating those paths as clean. |
+| API | `06735bedc5314ad1726a07c34bc0a441b16a4cf0` | [48032904192](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/48032904192) | 687 pytest tests passed; local Supabase security and P6 acceptance passed; Web browser acceptance passed. The separate P0-03 two-hour signed-upload expiry soak was skipped. |
+| Windows Local Agent | `b33ca74339ca3ccfb8ebe5d42a65d0ae038ea9f6` | [47796251272](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/47796251272) | 114 pytest tests and Ruff passed. Actual target-GPU workload/performance and real-audio acceptance remain separate. |
+
+**Current test asset inventory (file counts, not test-case counts):** Android 44 Kotlin unit/instrumentation test files; iOS one Swift validation script and no XCTest target/suite in the current tree; Web five Playwright spec files; API 90 Python/SQL test and acceptance files; Local Agent 12 Python test files (including its conftest). The central governance repository has no CI workflow.
+
+**Feature-to-test mapping findings:**
+- 590 scenario rows exist; 159 have current-main test paths, 19 require remapping and 412 have no current test mapping and are marked NOT_RUN.
+- 169 canonical feature IDs have scenario records; P3-13 and P3-14 are implemented but missing scenario records, while P3-11 and P3-12 are deferred and also missing records.
+- The 19 remap rows are primarily stale Android paths (recording lifecycle, media import and reminders). Remapping must preserve the scenario's intended test layer; a JVM unit test must not be represented as physical-device acceptance.
+- Existing scenario-to-test assignments cover Android and API only. Web, iOS and Local Agent need their own mapped cases and current-run evidence; absence from this CSV is not evidence that their repositories contain no tests.
+- Historical execution labels in the CSV must not be counted as current-main pass evidence. Reconcile them to the current main runs above or re-run the scenarios.
+
+**Beta verification priorities (no feature development):**
+1. Repair the traceability inventory: add P3-13/P3-14 scenarios, remove or reconcile P5-23/P5-24, remap the 19 stale rows, and assign platform-specific scenarios to Web, iOS and Local Agent.
+2. Execute current-main tests and attach run IDs, commit SHAs, test names and results to feature-level evidence.
+3. Close critical core journey gaps: authenticated sign-in, capture, offline recovery, upload, transcription, notes, cross-client meeting visibility, search/Q&A, decisions and commitments.
+4. Add/execute iOS behavioral tests and signed-device acceptance; extend Android instrumentation beyond auth/entry; validate real Local Agent GPU/audio processing.
+5. Add AI-quality evaluation with reviewed reference audio/transcripts and expected notes/decisions. Passing infrastructure tests alone cannot verify model output quality.
+6. Keep provider integrations and optional/cloud processing gated until their separate OAuth, consent and live-provider acceptance conditions are met.
+
+**Audit rule:** This section records a dated audit baseline and supporting evidence. The feature-level Code status, Verified? and Verification % fields in this register remain the sole operational status source. Do not promote a feature based only on the existence of a test file or a repository-wide green CI run.
