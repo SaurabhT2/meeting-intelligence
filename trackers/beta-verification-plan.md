@@ -43,3 +43,40 @@ CI references:
 - Keep stale mappings visible until the exact test path and method are repaired.
 - Do not add a new tracker for each platform. Update the existing Product Status Register and Test Traceability CSV only.
 - PR remains draft; do not merge without approval.
+
+## Test asset mapping review
+
+These are reviewed test assets on each repository's current `main`. The feature labels below describe what the assertions exercise; they are not a claim that every related feature scenario is covered.
+
+### Web — Playwright
+
+| Test file | Feature areas directly exercised |
+|---|---|
+| `e2e/access-control.spec.ts` | Unauthenticated access boundaries for Executive Memory and Commitment Ledger |
+| `e2e/phase4-authenticated.spec.ts` | Executive Memory/retention, strategic priorities, pending-decision dashboard, decision-conflict review, cross-meeting risks, escalation suggestions, promise-to-delivery analytics, meeting search, notes templates, Commitment Ledger and owner isolation |
+| `e2e/phase5-commitment-carry-forward.spec.ts` | Commitment carry-forward discovery and explicit approval |
+| `e2e/phase5-google-workspace.spec.ts` | Google OAuth initiation and connected-account display without exposing credentials |
+| `e2e/phase6-location.spec.ts` | Explicit saved-venue application, map handoff disclosure, conference/offsite briefing and event-time-zone grouping |
+
+CI run #205 includes the Web quality and browser-acceptance jobs. Some tests are intentionally conditional on the local isolated Supabase fixture; the workflow's green result must not be read as proof that every optional or skipped branch ran.
+
+### Windows Local Agent — pytest
+
+| Test file | Feature areas directly exercised |
+|---|---|
+| `tests/test_api_adapter.py` | API queue claim/heartbeat/completion and signed-URL storage download |
+| `tests/test_live_chunks.py` | Live-chunk inference, time offsets, silence/blank handling, prompt context, retryability and queue-worker cycle |
+| `tests/test_queue_worker.py`, `tests/test_loop.py` | Lease renewal/loss, retry resilience, queue fairness and GPU admission |
+| `tests/test_processors.py`, `tests/test_transcription_utils.py` | Audio validation, transcription context/timestamps, formatting and diarization labeling |
+| `tests/test_diarization.py` | Audio loading, diarization and preflight requirements |
+| `tests/test_config.py`, `tests/test_preflight.py`, `tests/test_resources.py`, `tests/test_end_to_end.py` | Configuration, model/runtime readiness, GPU telemetry and worker composition |
+
+CI run #111 executes pytest and Ruff. It does not validate a real Windows installation, microphone capture, GPU driver compatibility or end-to-end audio hardware.
+
+### iOS — no XCTest mapping
+
+The repository has no XCTest target or test files. The current CI run executes Swift parsing, plist/security/Phase 6 validation, a standalone event-time/DST formatter test and a simulator build. Keep these as build/static/contract evidence only; do not map them as full iOS feature acceptance.
+
+### Traceability promotion rule
+
+Only promote a test into `test-traceability.csv` when a specific existing scenario is genuinely asserted by the test method. Similar feature names, shared screens or broad integration tests are not sufficient. The reviewed asset inventory above is a mapping aid; feature verification percentages remain unchanged.
