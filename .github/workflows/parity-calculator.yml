@@ -5,6 +5,9 @@ on:
     paths:
       - ".github/workflows/parity-calculator.yml"
       - "tools/tracker-validation/**"
+      - "trackers/product-status-register.md"
+      - "trackers/archive/master-feature-inventory.csv"
+      - "trackers/test-traceability.csv"
   push:
     branches:
       - main
