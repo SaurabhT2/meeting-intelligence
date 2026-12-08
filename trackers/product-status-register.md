@@ -775,3 +775,8 @@ The extended review identifies reusable current-main evidence for Executive Memo
 - P6-10 location metadata export/delete needs integrated client acceptance proving unrelated meeting artifacts remain untouched.
 
 **Audit completion boundary:** All 173 canonical features now have a feature-level ledger row; all 96 features without a traceability-linked current-main test path have a candidate test/artifact review in the P0–P1, P2–P3 and P4–P6 companion files. The remaining work is exact traceability promotion, execution-evidence reconciliation and feature-specific acceptance—not feature development. No code status or verification percentage has been promoted by these candidate reviews.
+
+
+## 6.8 Feature-by-feature beta verification method audit — 8 December 2026
+
+The first-pass method classification for all 173 canonical features is recorded in [`trackers/beta-verification-method-audit.md`](beta-verification-method-audit.md), with the full feature-level matrix in [`trackers/beta-verification-method-matrix.csv`](beta-verification-method-matrix.csv). It classifies core beta versus extended/optional scope, platform applicability, required verification layers, automation readiness, human/environment prerequisites and current scenario mapping counts. This is a verification plan, not a claim that tests have passed. All feature-level Code status, Verified? and Verification % fields remain unchanged until feature-specific current-main evidence satisfies the acceptance rule.
