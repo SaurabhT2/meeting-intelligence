@@ -511,9 +511,9 @@ Verification corrections:
 ### Test-traceability audit (supporting evidence, not a status source)
 
 The current `trackers/test-traceability.csv` contains 590 scenario rows. Reconciliation against current main trees found:
-- 159 scenario rows point to test file paths present on current main; all 159 paths were checked against the current Android/API repository trees.
+- 173 scenario rows point to test file paths present on current main; all 173 mappings were checked against current Android/API repository trees. Fourteen previously unmapped scenarios were linked to eight current-main test files across nine feature IDs; the corresponding Android/API main CI runs passed.
 - 19 rows are marked `REMAP_REQUIRED`; 17 rows have no referenced test file present on current main; two have at least one referenced path present but still need mapping review.
-- 412 rows have `NO_TEST_MAPPING` and are marked `NOT_RUN`.
+- 398 rows have `NO_TEST_MAPPING` and are marked `NOT_RUN`.
 - The remaining 178 rows carry historical execution labels from older CI runs. These are not treated as current-main evidence until re-executed or explicitly reconciled to the latest main CI runs.
 - Four canonical feature IDs are absent from the scenario inventory: P3-11, P3-12, P3-13 and P3-14 (including implemented P3-13 and P3-14, which need scenario records).
 - Two IDs appear in the scenario inventory but not in the canonical 173-feature register: P5-23 and P5-24.
