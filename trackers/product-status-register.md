@@ -700,10 +700,10 @@ The detailed audit ledger is `trackers/beta-verification-audit-173.csv`. It cont
 |---|---:|---:|
 | Features in audit ledger | 173 | 115 |
 | Features with at least one scenario record | 169 | 111 |
-| Features with at least one current-main mapped test path | 77 | 43 |
-| Features with no current-main mapped test path | 96 | 72 |
+| Features with at least one current-main test path linked in the existing traceability CSV | 77 | 43 |
+| Features with no current-main test path linked in the existing traceability CSV | 96 | 72 |
 | Scenario rows | 590 | 436 |
-| Scenario rows mapped to current-main test files | 159 | 101 |
+| Scenario rows linked to current-main test files in the existing traceability CSV | 159 | 101 |
 | Scenario rows requiring remap | 19 | 19 |
 | Scenario rows without a test mapping | 412 | 316 |
 
@@ -736,3 +736,24 @@ The companion file `trackers/beta-verification-candidate-mappings-p0-p1.csv` rev
 - The text-only golden meeting fixtures and evaluation harness do not establish audio WER/CER, diarization or model-quality acceptance; human approval of the reference annotations is still required.
 
 **Traceability policy:** Add a candidate path only when its test method matches the scenario's actual behavior. Keep partial matches labelled partial; do not map adjacent tests (for example, export as sharing, owner isolation as local-only, or source parsing as physical-device recording). Keep feature verification percentages unchanged until the required acceptance gates pass.
+
+
+## 6.10 Core P2/P3 candidate-test review completed — 8 December 2026
+
+The companion file `trackers/beta-verification-candidate-mappings-p2-p3.csv` reviews the remaining 43 P2/P3 core features that had no current-main test path linked in the original traceability inventory. Together with the P0/P1 crosswalk in section 6.9, **all 72 core P0–P3 features without an existing traceability link now have a candidate-test/artifact review**.
+
+The 72-feature crosswalk does not mean 72 tests are missing. Current-main assets were identified for many features, including:
+- Playback, audio clips, search filters, folders/tags and export serialization on Android/API.
+- Template lifecycle, summary job/worker contracts and tone/language preferences on API/Web/Android.
+- Speaker/word timing, local-only sync exclusion, diarization and multilingual evaluation primitives.
+- Hybrid search/index jobs, Q&A evidence validation, assistant evaluation, scheduler priority and terminal notifications.
+
+**Important remaining gaps found in the P2/P3 review:**
+- No dedicated current-main test was identified for transcript translation, photo attachments or native share-sheet handoff.
+- Noise reduction, custom vocabulary, language-specific model routing and multilingual semantic retrieval have adjacent tests, but not full feature acceptance.
+- Playback speed, PDF export, and generated notes/template quality need explicit acceptance beyond existing logic tests.
+- Privacy centre, participant consent kit and independent multi-data-class retention require direct end-to-end evidence.
+- Real-time Q&A and ask-while-recording have backend Q&A/live-chunk components but no complete concurrent in-meeting client journey.
+- P3-11 through P3-14 still lack feature-linked scenarios even where related backend tests exist.
+
+The audit ledger's disposition column has been updated for these 72 features to reference the companion crosswalk. **No feature status, verification percentage, production behavior or feature implementation was changed.** The next step is to promote only exact test-to-feature matches into the canonical traceability CSV, then reconcile those tests to current CI run IDs and SHAs.
