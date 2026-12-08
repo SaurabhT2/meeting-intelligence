@@ -757,3 +757,21 @@ The 72-feature crosswalk does not mean 72 tests are missing. Current-main assets
 - P3-11 through P3-14 still lack feature-linked scenarios even where related backend tests exist.
 
 The audit ledger's disposition column has been updated for these 72 features to reference the companion crosswalk. **No feature status, verification percentage, production behavior or feature implementation was changed.** The next step is to promote only exact test-to-feature matches into the canonical traceability CSV, then reconcile those tests to current CI run IDs and SHAs.
+
+
+## 6.11 Extended P4–P6 verification candidate review completed — 8 December 2026
+
+The companion file `trackers/beta-verification-candidate-mappings-p4-p6.csv` reviews the remaining 24 P4–P6 features with no current-main path linked in the original traceability inventory. Together with sections 6.9 and 6.10, this completes the candidate-test/artifact review for **all 96 features (out of 173) that had no current-main path linked in the original traceability CSV**.
+
+The extended review identifies reusable current-main evidence for Executive Memory and Decision/Commitment workflows (API repositories and Web authenticated acceptance), Google Calendar/Workspace contract and worker tests, webhook/approval/rollback logic, and location-consent/deletion tests. These are candidate mappings and partial acceptance evidence, not automatic feature verification.
+
+**Explicitly gated or unverified extended capabilities:**
+- P4-26 Persistent speaker voiceprints remains Not implemented and must remain out of beta.
+- P5-16 CRM integration has no provider adapter and remains out of scope.
+- P5-21 MCP server has no dedicated MCP interoperability/security acceptance evidence.
+- P5-13 Calendar and P5-14 Email still require configured Google OAuth credentials and a consenting non-production Workspace account for live provider acceptance.
+- P5-02/P5-05/P5-10 specialist-agent claims need agent-specific behavior and policy evaluation; generic workflow infrastructure tests are not enough.
+- P4 briefing/preparation, risk/contradiction detection and escalation suggestions need content-quality evaluation in addition to route/UI contract tests.
+- P6-10 location metadata export/delete needs integrated client acceptance proving unrelated meeting artifacts remain untouched.
+
+**Audit completion boundary:** All 173 canonical features now have a feature-level ledger row; all 96 features without a traceability-linked current-main test path have a candidate test/artifact review in the P0–P1, P2–P3 and P4–P6 companion files. The remaining work is exact traceability promotion, execution-evidence reconciliation and feature-specific acceptance—not feature development. No code status or verification percentage has been promoted by these candidate reviews.
