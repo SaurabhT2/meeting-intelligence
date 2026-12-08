@@ -35,7 +35,7 @@
 
 ## 3. Existing test traceability baseline
 
-The 590 scenario records reconcile as follows:
+The 590 scenario records currently reconcile as follows:
 
 | Mapping status | Scenarios |
 |---|---:|
@@ -45,23 +45,28 @@ The 590 scenario records reconcile as follows:
 | **Total** | **590** |
 
 Additional inventory integrity findings:
-- 169 canonical feature IDs have at least one linked scenario; four do not. 86 features now have at least one current-main mapped path; 87 still have none.
-- Missing canonical scenario coverage: P3-11 and P3-12 (deferred), P3-13 and P3-14 (implemented).
-- Thirteen Phase 3 scenario records (AND-P3-S01–S13) have generic IDs and no canonical feature linkage.
-- Feature-linked scenario counts in the 173-row feature matrix total 574: 159 mapped to current-main paths, 19 require remapping and 396 have no test mapping. The remaining 16 rows in the 590-row catalogue are the 13 generic Phase 3 records and three out-of-catalogue P5-23/P5-24 records; they are not assigned to any canonical feature.
-- Three scenario records refer to out-of-catalogue IDs P5-23 and P5-24.
-- Existing traceability assignments name Android (86 scenarios) and API (92 scenarios) only. Web, iOS and Windows Local Agent have test assets, but need explicit feature-level traceability and current-main execution evidence.
+- 587 unique scenario rows link to canonical feature IDs; three rows are out-of-catalogue: AND-P5-23-001 and AND-P5-24-001/101.
+- 169 canonical feature IDs have at least one linked scenario; four do not: P3-11 and P3-12 (deferred), P3-13 and P3-14 (implemented).
+- The 13 generic Phase 3 scenario IDs AND-P3-S01–S13 are linked to canonical features through their `catalogue_group` fields. Four cases (AND-P3-S04, S10, S12 and S13) each link to two canonical features. The feature matrix therefore contains 591 feature-to-scenario assignments for 587 unique canonical-linked scenario rows.
+- Across the 587 unique canonical-linked rows, 173 have current-main paths, 19 require remapping and 395 have no test mapping. The three out-of-catalogue rows are also unmapped, producing 398 unmapped rows in the full 590-row inventory.
+- Current traceability assignments identify Android (91 rows) and API (101 rows); 398 rows have no current test repository/path. Web, iOS and Windows Local Agent have test assets but still need explicit feature-level traceability and current-main execution evidence.
 - Of the 19 remap rows, 17 have no referenced test file present on current main; two have at least one path present but still need mapping review.
+- Fourteen exact current-main test links have now been promoted in the audit-branch copy of the traceability CSV, covering P0-07, P0-08, P0-15, P0-19, P1-09, P1-24, P1-25, P1-29 and P1-32. They reference Android CI run 47831224120 and API CI run 48032904192. Partial behavior gaps remain documented in the candidate crosswalk.
 
 ## 3.1 Core beta verification snapshot
 
-The 95 core features currently have 386 feature-to-scenario links (a scenario may link to more than one feature):
+The 95 core features have 386 unique feature-to-scenario links:
 - 87 Implemented, 5 Partial and 3 Pending.
 - 2 Verified, 80 Partially verified and 13 Not verified.
 - 103 scenario links point to current-main test files; 19 require remapping; 264 have no test mapping.
-- 44 of the 95 features have at least one current-main mapped test path; 51 have none.
+- 44 of the 95 core features have at least one current-main mapped test path; 51 have none.
 
-The feature matrix contains 591 feature-to-scenario links across all 173 features because three generic Phase 3 scenarios map to two canonical features each. This is not a count of unique scenario records: the unique traceability catalogue remains 590 rows. Of those, 173 have current-main test paths, 19 require remapping and 398 remain unmapped/not run.
+The 78 optional/extended features have 201 unique feature-linked scenario rows and 205 feature-to-scenario assignments (four scenarios are linked to multiple features):
+- 70 unique scenario rows map to current-main test files.
+- 131 unique scenario rows have no test mapping.
+- None of the 19 stale remap rows fall in this optional/extended cohort.
+
+The 96 features that originally lacked a traceability-linked current-main path have candidate-test/artifact reviews in the three phase-based crosswalks. Fourteen exact scenario links have since been promoted for nine features, leaving 87 features without a current-main path linked in the audit-branch traceability CSV. A linked test path is not equivalent to full feature acceptance.
 
 ## 4. Verification method taxonomy
 
@@ -102,7 +107,7 @@ The beta-wide platform acceptance set is:
 
 ## 7. Execution order
 
-1. Repair traceability first: map P3-13/P3-14, link the 13 generic Phase 3 scenarios, resolve P5-23/P5-24 and remap the 19 stale records.
+1. Repair traceability first: add feature-linked scenarios for P3-13/P3-14, preserve/validate the 13 generic Phase 3 scenarios' canonical catalogue_group links (including the four multi-feature cases), remove or explicitly classify P5-23/P5-24 and remap the 19 stale records.
 2. Run current-main deterministic suites autonomously across all five runtime repositories and attach commit SHA + run URL + test result.
 3. Complete the core end-to-end journeys: sign-in/session, recording/import, offline recovery, upload, transcription, notes, playback, search, actions, export/delete and owner isolation.
 4. Run Android/iOS device acceptance for capture, interruptions, permissions, playback and recovery; use physical devices for hardware-dependent checks.
@@ -124,7 +129,7 @@ A passing feature-level gate must identify the test, current-main commit, run/re
 
 ## 9. Candidate test crosswalk completion — 8 December 2026
 
-The detailed 173-feature inventory is in [`beta-verification-audit-173.csv`](beta-verification-audit-173.csv). Candidate evidence for the 96 features without a current-main test path in the original traceability catalogue is split into:
+The detailed 173-feature inventory is in [`beta-verification-audit-173.csv`](beta-verification-audit-173.csv). Candidate evidence for the 96 features that originally lacked a current-main test path in the traceability catalogue is split into:
 - [P0/P1 candidate crosswalk — 29 features](beta-verification-candidate-mappings-p0-p1.csv)
 - [P2/P3 candidate crosswalk — 43 features](beta-verification-candidate-mappings-p2-p3.csv)
 - [P4/P5/P6 candidate crosswalk — 24 features](beta-verification-candidate-mappings-p4-p6.csv)
