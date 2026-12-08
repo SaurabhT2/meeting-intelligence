@@ -13,8 +13,8 @@ This is the **only authoritative product/feature status record**. All 173 featur
 
 | Code status | Features |
 |---|---:|
-| Implemented | 153 |
-| Partial | 8 |
+| Implemented | 152 |
+| Partial | 9 |
 | Pending | 9 |
 | Deferred | 2 |
 | Not implemented | 1 |
@@ -467,8 +467,8 @@ Consent-based location, venue, meeting context, travel timeline and location dat
 
 | Code status | Feature count |
 |---|---:|
-| Implemented | 152 |
-| Partial | 9 |
+| Implemented | 153 |
+| Partial | 8 |
 | Pending | 9 |
 | Deferred | 2 |
 | Not implemented | 1 |
