@@ -23,6 +23,7 @@ Implemented on the feature branch:
 - A Vercel-hosted attendee event ingress and processor are now implemented on the API feature branch, behind a disabled-by-default flag. The route verifies Google OIDC push identity, audience and service-account email; validates the Pub/Sub project and event allowlist; resolves an active owner-scoped subscription; deduplicates CloudEvents; leases the delivery; fetches transcript entries; and reuses the existing MI transcript ingestion and semantic-index queue. No provider subscription or Pub/Sub infrastructure has been provisioned.
 - A tested adapter helper now resolves a Calendar Meet meeting-code alias with `spaces.get` and validates the returned canonical `spaces/{spaceId}` resource. Meeting codes are aliases and must not be persisted as durable identifiers.
 - Google Workspace Events documentation allows invited participants to receive conference-started and transcript-file-generated events for a meeting space. Participant-level join/leave events are not available to invitees.
+- Added a Google Workspace Events adapter for create/get/renew/delete of per-space subscriptions. The authenticated API routes that call it, persist the returned subscription lifecycle and reconcile expiry are still outstanding.
 - The attendee route still needs a separately disclosed read-only Calendar consent flow and bounded Calendar event discovery. The existing Google Workspace OAuth grant includes `calendar.events` (read/write), while the current Integrations UI says MI does not list the calendar. Do not silently reuse that grant.
 - Workspace Events requires Pub/Sub and Google's setup guide requires a billing-enabled Cloud project. The implementation targets zero usage charges by staying within the free allowance, but that allowance is usage-based, not a hard spend cap. Vercel owns event ingress, event processing and orchestration; Pub/Sub is only the provider notification transport. The route remains disabled until the subscription lifecycle and project billing controls are verified.
 - Google Meet transcript entries and conference records are available for 30 days after the conference ends.
@@ -83,9 +84,10 @@ The audit confirms the Local Agent remains an inference runtime. Its approved ro
 
 ## Next steps
 
-1. Complete Calendar read-only consent disclosure and bounded attendee event discovery.
-2. Implement owner-scoped Workspace Events subscription create/renew/delete lifecycle, keeping it disabled until Vercel endpoint configuration and Cloud project budget/usage controls are verified.
-3. Complete CI for the event ingress, lease/claim lifecycle, transcript retrieval, MI ingestion and semantic-index tests.
+1. Add authenticated API routes and repository persistence around the Workspace Events create/get/renew/delete adapter.
+2. Complete Calendar read-only consent disclosure and bounded attendee event discovery.
+3. Provision per-owner Pub/Sub topic/push endpoint configuration only after the Cloud project billing controls are verified; keep ingress disabled until then.
+4. Complete CI for the event ingress, lease/claim lifecycle, transcript retrieval, MI ingestion and semantic-index tests.
 4. Obtain the Google OAuth client configuration and consent, then validate organiser-side sync and attendee-side event delivery with an authorised Workspace account.
 5. Verify a captured transcript appears in MI history and is answerable through Ask Your Meetings.
 6. Only after explicit approval: merge the API and Web PRs in a coordinated order, apply the migration to hosted Supabase, configure production OAuth and deploy.
