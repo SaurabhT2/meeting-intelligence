@@ -46,7 +46,7 @@ tools/tracker-validation/   Standard-library validator for the tracker data
 | API | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) |
 | Windows Local Agent | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) |
 
-All six repositories (these five plus this hub) currently have only `main`.
+For the unified meeting-capture initiative, `feature/unified-meeting-capture` is open in this hub, API, Web and Windows Local Agent repositories. Android and iOS remain on `main` and are outside the first implementation slice.
 
 ---
 
