@@ -1,9 +1,9 @@
 # Unified Meeting Capture Platform — Architecture V1
 
-**Status:** Proposed implementation baseline  
+**Status:** Implementation in progress; Google Meet post-meeting transcript path is on draft API/Web PRs  
 **Working branch:** `feature/unified-meeting-capture`  
 **Cost policy:** Hard zero-cost constraint  
-**Scope:** Microsoft Teams, Google Meet and Zoom capture integration
+**Scope:** Provider-neutral Teams, Google Meet and Zoom capture integration; Google Meet is the first implemented provider slice
 
 ## 1. Objective
 
@@ -215,4 +215,4 @@ Preserve source provenance, original timestamps, participant identifiers, transc
 | Mobile capture integration | Deferred to separate design |
 
 ---
-**Architecture baseline only.** This document does not claim that any provider integration is implemented, verified, or deployed.
+**Implementation status:** Google Meet conference/transcript discovery and bounded manual ingestion are implemented on feature branches and CI-validated. The integration is not merged or deployed; no provider is enabled in production. Teams, Zoom, live capture and Local Agent audio acquisition remain unimplemented. See [implementation progress](../implementation/unified-meeting-capture-progress-2026-12-15.md).
