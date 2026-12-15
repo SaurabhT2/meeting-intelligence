@@ -28,11 +28,11 @@ Implemented on the feature branch:
 API verification on the latest branch revision:
 
 - Ruff lint and format passed.
-- 819 pytest tests passed.
+- 821 pytest tests passed on API CI run `49534600902`.
 - Both Meeting Capture migrations applied successfully to local Supabase.
 - Phase 0 security acceptance passed, including the new SQL-level Meeting Capture transcript-ingestion acceptance: first ingestion, idempotent replay, owner isolation and persisted artifact linkage.
 - P6 location, venue and event acceptance passed.
-- A follow-up API CI run is in progress for OAuth callback redirect, sync-range validation and automatic semantic-index queueing; do not treat the earlier green run as validating these latest edits.
+- The follow-up API CI run `49534600902` passed after the OAuth callback redirect, sync-range validation and automatic semantic-index queueing changes. The callback route explicitly disables response-model inference for its JSON/redirect response union.
 - Optional P0-03 signed-upload-expiry acceptance was skipped by the workflow; it is not claimed as passed.
 
 ### Web — first connection and sync controls
@@ -49,8 +49,8 @@ Implemented on the feature branch:
 
 Verification:
 
-- The previous revision passed ESLint, TypeScript, production build and Playwright browser acceptance.
-- The OAuth-return notice initially tripped the React lint rule against synchronous state updates inside effects. That was corrected; the follow-up Web CI is running now.
+- Latest Web CI run `49534450173` passed ESLint, TypeScript, production build and authenticated Playwright browser acceptance.
+- The Integrations sync result now reports how many meetings were queued for Ask semantic indexing.
 
 ## Current limitations
 
@@ -64,11 +64,10 @@ Verification:
 
 ## Next steps
 
-1. Complete the latest API and Web CI runs, fix any regressions, and update both draft PRs.
-2. After the user provides Google OAuth consent/client configuration, validate the real callback, token refresh, conference discovery and transcript ingestion with an authorized Workspace account.
-3. Verify a captured transcript appears in MI history, is indexed by the existing semantic workflow and is answerable through Ask Your Meetings.
-4. Only after explicit approval: merge the API and Web PRs in a coordinated order, apply the migration to hosted Supabase, configure production OAuth and deploy.
-5. Audit the Windows Local Agent capture boundary, then evaluate Teams and Zoom independently against zero-cost and tenant-permission gates.
+1. Obtain the user's Google OAuth consent/client configuration, then validate the real callback, token refresh, conference discovery and transcript ingestion with an authorized Workspace account.
+2. Verify a captured transcript appears in MI history, is indexed by the existing Local Agent/Ollama embedding queue via the API-owned semantic-index workflow, and is answerable through Ask Your Meetings.
+3. Only after explicit approval: merge the API and Web PRs in a coordinated order, apply the migration to hosted Supabase, configure production OAuth and deploy.
+4. Audit the Windows Local Agent capture boundary, then evaluate Teams and Zoom independently against zero-cost and tenant-permission gates.
 
 ## Change-control boundary
 
