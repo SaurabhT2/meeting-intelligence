@@ -20,6 +20,10 @@ Implemented on the feature branch:
 - Google Meet REST adapter for conference discovery, transcript resource discovery and structured transcript-entry retrieval.
 - Bounded manual sync endpoint: maximum 100 meetings per request and maximum 30-day date range, matching the documented transcript-entry retention window.
 - Google Meet discovery is organiser-only: `conferenceRecords.list` returns conferences where the authenticated user was the meeting organiser, not every conference they attended. This is an explicit first-slice coverage limitation.
+- A separate attendee-side design note now documents the provider-native route: bounded Calendar event discovery, resolving the Meet space, per-space Workspace Events subscription, Pub/Sub delivery, then transcript retrieval through the existing Meet read-only adapter and MI ingestion pipeline. This path is designed but not implemented or activated.
+- Google Workspace Events documentation allows invited participants to receive conference-started and transcript-file-generated events for a meeting space. This is the key attendee-side signal; participant-level join/leave events are not available to invitees.
+- The attendee route needs explicit read-only Calendar consent. The existing Google Workspace OAuth grant includes `calendar.events` (read/write), while the current Integrations UI says MI does not list the calendar. Do not silently reuse that grant for attendee discovery; align consent and UI before implementation.
+- Workspace Events requires Pub/Sub. The first 10 GB/month is free, but usage beyond that is billable and the free tier is not a hard spending cap. Under the strict zero-incremental-cost policy, Pub/Sub provisioning and subscriptions remain blocked pending explicit cost approval.
 - Google Meet transcript entries are available for 30 days after the conference ends; older meetings may remain undiscoverable as transcript content even if meeting metadata exists.
 - Transactional ingestion into existing `public.meetings` and `public.transcripts` tables with owner checks, row locks and replay protection.
 - Successful ingestion queues the existing MI semantic-index workflow for the affected meeting IDs, so captured transcripts can enter the Ask retrieval index without a separate manual indexing step.
@@ -58,6 +62,7 @@ Verification before the scope clarification:
 ## Current limitations
 
 - Google Meet first slice covers conferences organised by the connected account, not all meetings the user merely attended. This is a provider API limitation, not a permission toggle in MI.
+- Attendee-side Workspace Events/Pub/Sub path is documented in `docs/architecture/google-meet-attendee-transcript-capture.md` but not implemented. It requires separate Calendar read-only consent, Pub/Sub infrastructure and explicit acceptance of the billing exposure.
 - Google Meet transcript entries have a 30-day availability window after the conference ends.
 - Google Meet only; Teams and Zoom adapters are not implemented.
 - No live media, meeting bot, recording download, Drive restricted scope or automated background polling.
@@ -69,8 +74,8 @@ Verification before the scope clarification:
 
 ## Next steps
 
-1. Add an alternate capture route for meetings where the connected user is an attendee rather than organiser; do not assume Google Meet REST conference listing can provide this.
-2. Obtain the user's Google OAuth consent/client configuration, then validate the real callback, token refresh, conference discovery and transcript ingestion with an authorised Workspace account.
+1. Resolve the attendee-side cost and consent gates: decide whether Pub/Sub's free-tier-with-billable-overage model is acceptable, and approve a separate Calendar read-only consent/UI disclosure. If not, prioritize a visible, explicit Windows Local Agent capture mode instead.
+2. Obtain the user's Google OAuth client configuration and consent, then validate the organiser-side callback, token refresh, conference discovery and transcript ingestion with an authorised Workspace account.
 3. Verify a captured transcript appears in MI history, is indexed by the existing Local Agent/Ollama embedding queue via the API-owned semantic-index workflow, and is answerable through Ask Your Meetings.
 4. Only after explicit approval: merge the API and Web PRs in a coordinated order, apply the migration to hosted Supabase, configure production OAuth and deploy.
 5. Audit the Windows Local Agent capture boundary, then evaluate Teams and Zoom independently against zero-cost and tenant-permission gates.
