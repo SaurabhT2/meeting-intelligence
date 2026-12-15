@@ -50,9 +50,9 @@ Windows Local Agent (fallback capture)
 
 ### Separation of responsibilities
 
-- **API:** Owns provider OAuth lifecycle, encrypted token handling, capability registry, provider adapters, webhook validation, discovery, canonical meeting identity, artifact ingestion, idempotency, retries, authorization, audit and persistence.
+- **Vercel service/orchestration layer:** Owns event ingress, provider/workflow orchestration, service-side integrations, scheduled work and coordination across providers. Keep orchestration in Vercel rather than the Windows Local Agent.
 - **Web:** Owns account connection UX, provider status, permissions explanation, meeting discovery status, capture controls and user-visible failure/degradation states. It must not hold provider client secrets or refresh tokens.
-- **Windows Local Agent:** Remains an owner-controlled execution runtime. It may provide local system-audio/microphone capture as an explicitly enabled fallback where OS permissions and meeting consent allow. It does not own provider OAuth, meeting state, workflow orchestration or Supabase access.
+- **Windows Local Agent:** Inference-only runtime. It may run local Ollama inference and Whisper transcription for work dispatched through MI. It must not acquire microphone/system audio, host provider integrations, coordinate workflows, own meeting state or act as a general-purpose service runtime.
 - **Central repository:** Owns cross-platform architecture, decisions, roadmap, status and acceptance governance.
 - **Android/iOS:** Consume canonical MI meetings and intelligence. Native platform capture is not part of the first implementation slice; any later mobile capture must respect OS restrictions and be separately designed.
 
@@ -182,13 +182,13 @@ Preserve source provenance, original timestamps, participant identifiers, transc
 - Avoid provider-specific branches in the intelligence engine.
 - Add provider-specific capability reporting and graceful degradation.
 
-### Workstream 4 — Local live capture fallback
+### Workstream 4 — Provider event orchestration on Vercel
 
-- Audit current Local Agent capture support before adding anything.
-- Implement only the missing capture capability.
-- Use API-brokered session ownership and ingestion.
-- Provide explicit start/stop, capture indicator, device selection, consent and error states.
-- Do not implement hidden or background call interception.
+- Implement provider event ingress and workflow coordination in Vercel.
+- Validate webhook/Pub/Sub authentication, audience, subscription identity, owner binding and replay protection.
+- Keep provider credentials and persistence behind the existing MI API/Supabase security boundary.
+- Dispatch only inference work to the Windows Local Agent; Ollama and Whisper remain its only service roles.
+- Do not add microphone/system-audio acquisition to the Local Agent.
 
 ## 8. Acceptance criteria
 
@@ -220,7 +220,7 @@ Preserve source provenance, original timestamps, participant identifiers, transc
 | Decision | State |
 |---|---|
 | Zero incremental vendor/service spend | Approved |
-| API-first, local capture fallback | Approved |
+| Vercel service/orchestration plane; Local Agent inference-only (Ollama/Whisper) | Approved |
 | One provider-neutral ingestion and intelligence pipeline | Approved |
 | No mandatory meeting bot | Approved |
 | No paid cloud inference/media fallback | Approved |
