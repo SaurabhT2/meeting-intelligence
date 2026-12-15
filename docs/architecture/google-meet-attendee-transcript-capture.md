@@ -36,7 +36,7 @@ Google's documented Meet and Workspace Events behavior provides a provider-nativ
 
 ## Cost gate — not yet zero-cost certified
 
-Google Cloud Pub/Sub currently includes the first 10 GB of monthly message volume at no charge; usage beyond that is billed. A billing-enabled Cloud project and a Pub/Sub topic are required. The free allowance is not a hard spending cap.
+Google's Workspace Events setup guide requires a billing-enabled Cloud project before creating subscriptions. Google Cloud Pub/Sub includes a free monthly usage allowance, but usage beyond that is billable; the allowance is not a hard spending cap. Thus the design can target zero usage charges, but it cannot truthfully promise that no billing account or billing exposure exists.
 
 Therefore:
 - The event-ingress code and database migration are feature-branch only and disabled by default. The schema separates per-owner Pub/Sub endpoints from per-space Workspace subscriptions, so one owner's push subscription cannot be confused with another owner's event. No Pub/Sub topic or Workspace Events subscription has been provisioned.
@@ -81,6 +81,7 @@ Remaining:
 - https://developers.google.com/workspace/events/guides/create-subscription
 - https://developers.google.com/workspace/events/guides/auth
 - https://cloud.google.com/pubsub/pricing
+- https://developers.google.com/workspace/events/guides/create-subscription
 
 ## Decision
 
