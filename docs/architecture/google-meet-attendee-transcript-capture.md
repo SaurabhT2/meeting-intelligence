@@ -16,7 +16,7 @@ That makes organiser-side discovery a valid first slice, not complete personal m
 Google's documented Meet and Workspace Events behavior provides a provider-native attendee route:
 
 1. **Discover candidate events from Calendar.** Read a bounded date window of the user's primary calendar and identify events with a Google Meet video entry point. Do not ingest arbitrary event data. The existing Google Workspace connection currently requests `calendar.events` (read/write); the current UI copy says it does not list the calendar. Do not silently reuse that grant for attendee discovery. The attendee feature must have an explicit, separate disclosure and preferably a separate read-only Calendar consent grant.
-2. **Resolve the meeting space.** Extract the Meet meeting code from the Calendar `conferenceData`/video entry point and call Meet `spaces.get` using the `spaces/{meetingCode}` alias. Store the returned server-generated space resource name, not the meeting code; Google warns that meeting codes can be reassigned/reused.
+2. **Resolve the meeting space.** Extract the Meet meeting code from the Calendar `conferenceData`/video entry point and call Meet `spaces.get` using the `spaces/{meetingCode}` alias. Store the returned server-generated space resource name, not the meeting code; Google warns that meeting codes can be reassigned/reused. A validated adapter helper for this lookup and unit tests are now present on the API feature branch; they are not yet CI-verified.
 3. **Subscribe to the individual space.** Create a Google Workspace Events subscription for the space and only the required event types:
    - `google.workspace.meet.conference.v2.started`
    - `google.workspace.meet.transcript.v2.fileGenerated`
@@ -41,7 +41,7 @@ Google Cloud Pub/Sub currently includes the first 10 GB of monthly message volum
 Therefore:
 - Do not enable Pub/Sub subscriptions in production under the current strict zero-incremental-cost policy until the owner explicitly accepts the billing exposure or a genuinely hard spend cap is available.
 - No paid billing account, Pub/Sub topic, push subscription, or Workspace Events subscription is to be created by this implementation without explicit approval.
-- If the cost gate is not accepted, the no-new-cloud-infrastructure alternative remains an explicitly user-started, visible Windows Local Agent capture mode, subject to OS-level audio permissions and meeting consent. It is not implemented yet.
+- If the cost gate is not accepted, the no-new-cloud-infrastructure alternative remains an explicitly user-started, visible Windows Local Agent capture mode, subject to OS-level audio permissions and meeting consent. The current Local Agent does not acquire audio; a new capture-device subsystem and API-owned session/upload contract are required. See [Local Agent audio-capture feasibility audit](../reviews/local-agent-audio-capture-feasibility-2026-12-15.md).
 
 ## Security and lifecycle requirements
 
