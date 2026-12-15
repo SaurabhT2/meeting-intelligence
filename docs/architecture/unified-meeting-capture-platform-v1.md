@@ -15,7 +15,7 @@ The platform adapters are input channels, not separate intelligence products. A 
 
 1. No paid API plans, paid meeting-bot subscriptions, paid cloud transcription, paid GPU, or paid media-processing infrastructure.
 2. Use provider APIs only where available within free access and applicable quotas.
-3. Use existing MI API, Supabase free allocation, Windows Local Agent and locally installed inference models.
+3. Use existing MI API, Supabase free allocation, Vercel service/orchestration capabilities and locally installed inference models.
 4. Never silently switch to paid services or cloud inference.
 5. If a capability is unavailable without payment, degrade gracefully and report the limitation.
 6. No production deployment, Vercel configuration change, Supabase plan change, or production migration is part of this work without separate approval.
@@ -33,19 +33,21 @@ Teams API / Google Meet REST API / Zoom APIs
                     |
       OAuth + subscriptions + discovery
                     |
-       Unified Capture Orchestrator (API)
+       Vercel-hosted MI API
+       (event ingress + orchestration)
                     |
-        Canonical meeting identity
+        Owner-bound event ledger
                     |
-       Artifact/event normalization
+       Provider artifact retrieval
+                    |
+       Canonical meeting identity
                     |
        Existing MI ingestion pipeline
                     |
    Transcript -> intelligence -> memory -> Ask
 
-Windows Local Agent (fallback capture)
-       | authenticated API broker
-       +---------------------------> Capture ingestion
+Windows Local Agent
+  Ollama inference + Whisper transcription only
 ```
 
 ### Separation of responsibilities
@@ -62,9 +64,9 @@ Windows Local Agent (fallback capture)
 
 Preferred first delivery. Discover meeting records and retrieve available transcripts, recordings or attendance artifacts through provider-supported APIs. Normalize them and submit them to the existing MI pipeline.
 
-### Mode B — Local live capture fallback
+### Mode B — Provider event-driven artifact capture
 
-Use the existing Windows Local Agent for local system audio and microphone capture when the provider does not expose a usable free live-media path. Require explicit user enablement, visible capture state, consent controls, bounded local buffering and clear retention behavior.
+Use provider events delivered to authenticated Vercel-hosted MI endpoints. Persist an owner-bound delivery, claim it with a short lease, fetch the referenced transcript through the provider API, and reuse the existing MI ingestion and semantic-index pipeline. Pub/Sub is a notification transport, not an orchestration runtime.
 
 ### Mode C — Provider live media
 
@@ -104,7 +106,7 @@ Important constraints:
 - Current Google Workspace OAuth asks for `calendar.events` (read/write), while the Integrations UI says MI does not list the calendar. Do not silently use that grant for discovery. Add a separately disclosed, read-only Calendar consent before enabling attendee discovery.
 - Workspace Events requires a Pub/Sub topic. Pub/Sub's first 10 GB/month is free, but usage beyond that is billable; the free tier is not a hard spend cap. This route is not certified zero-cost until billing exposure is explicitly accepted.
 - Do not provision Pub/Sub, create subscriptions, broaden OAuth consent, or activate this path without the appropriate explicit approval.
-- If the Pub/Sub cost gate is not accepted, evaluate visible, explicitly user-started Windows Local Agent capture as a separate fallback. It is not implemented.
+- Vercel owns event ingress and orchestration. The Windows Local Agent is not a capture or integration fallback; it is restricted to local Ollama inference and Whisper transcription.
 
 See [Google Meet attendee transcript capture design](google-meet-attendee-transcript-capture.md).
 
@@ -156,7 +158,7 @@ Preserve source provenance, original timestamps, participant identifiers, transc
 
 - Inspect API provider registry, integration routes, OAuth/token storage, webhook framework, meeting schema, ingestion services and existing provider capability endpoint.
 - Inspect Web integrations UI and current account connection flows.
-- Inspect Windows Local Agent audio capture primitives, device permissions, packaging and authenticated broker contract.
+- Audit the Windows Local Agent inference contract only; do not expand it into an audio capture or orchestration runtime.
 - Identify existing reusable code before adding abstractions.
 - Record gaps and exact files to change. No speculative refactor.
 
@@ -184,11 +186,12 @@ Preserve source provenance, original timestamps, participant identifiers, transc
 
 ### Workstream 4 — Provider event orchestration on Vercel
 
-- Implement provider event ingress and workflow coordination in Vercel.
-- Validate webhook/Pub/Sub authentication, audience, subscription identity, owner binding and replay protection.
+- Implement provider event ingress, authenticated delivery, leased processing and retries in the Vercel-hosted MI API.
+- Validate webhook/Pub/Sub OIDC identity, audience, subscription project, active owner-scoped subscription, resource binding and CloudEvent deduplication.
+- Retrieve provider artifacts with the connected user's least-privilege OAuth token and reuse the existing MI ingestion/indexing pipeline.
 - Keep provider credentials and persistence behind the existing MI API/Supabase security boundary.
-- Dispatch only inference work to the Windows Local Agent; Ollama and Whisper remain its only service roles.
-- Do not add microphone/system-audio acquisition to the Local Agent.
+- Dispatch only local inference work to the Windows Local Agent; Ollama and Whisper remain its only service roles.
+- Do not add microphone/system-audio acquisition, provider OAuth or orchestration to the Local Agent.
 
 ## 8. Acceptance criteria
 
@@ -230,4 +233,4 @@ Preserve source provenance, original timestamps, participant identifiers, transc
 | Mobile capture integration | Deferred to separate design |
 
 ---
-**Implementation status:** Google Meet organiser-side conference/transcript discovery and bounded manual ingestion are implemented on feature branches. The latest API quality/security CI jobs passed; the P6 acceptance job was still running at the last check. The integration is not merged or deployed; no provider is enabled in production. The attendee-side Workspace Events/Pub/Sub path is designed but gated on separate Calendar read consent and explicit acceptance of Pub/Sub billing exposure. Teams, Zoom, live capture and Local Agent audio acquisition remain unimplemented. See [implementation progress](../implementation/unified-meeting-capture-progress-2026-12-15.md).
+**Implementation status:** Google Meet organiser-side discovery/manual ingestion and a feature-flagged Workspace Events Pub/Sub ingress/processor are implemented on the API feature branch. The ingress validates Google OIDC push identity, project/audience, allowed event types and envelope size; the database ledger binds each event to an active owner-scoped subscription, deduplicates CloudEvents, leases processing and supports retry. Transcript events fetch structured entries and enqueue the existing MI semantic index. Subscription creation/renewal and the separate read-only Calendar consent/discovery flow are not yet implemented. The ingress remains disabled; no Pub/Sub resources, hosted migration, merge or deployment have been performed. Teams and Zoom remain unimplemented. See [implementation progress](../implementation/unified-meeting-capture-progress-2026-12-15.md).
