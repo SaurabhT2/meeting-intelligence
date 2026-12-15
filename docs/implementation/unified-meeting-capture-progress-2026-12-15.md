@@ -36,7 +36,7 @@ Implemented on the feature branch:
 ### API verification
 
 - Previous full API CI run `49538247576` passed quality/tests, local Supabase Phase 0 security acceptance and P6 acceptance, including transcript-ingestion replay/owner-isolation and Local Agent inference-queue acceptance.
-- Newer CI is running for the Vercel event ingress, owner-scoped event ledger, lease/claim RPCs and transcript event processor. Its final result is pending; do not treat the new code as verified until this run completes.
+- The latest event-ingress/processor/Workspace Events adapter revision is on CI run `49544126488` (pending). The prior run `49543998521` passed Ruff lint but failed the formatting check; the formatter-only correction is committed in the latest head. The new code is not yet CI-verified.
 - Web browser functional acceptance and optional P0-03 two-hour signed-upload-expiry acceptance are skipped by workflow design; the Web PR has its own authenticated Playwright acceptance.
 
 ### Web — first connection and sync controls
