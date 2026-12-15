@@ -93,6 +93,21 @@ Official references:
 
 **Gate:** Before enabling server-side transcript/recording retrieval for general users, complete the OAuth verification and restricted-scope/security-assessment feasibility review. Build the adapter behind a capability flag until this gate is cleared.
 
+#### Attendee-side Google Meet capture — proposed, gated
+
+The first Google Meet adapter uses `conferenceRecords.list`, which is organiser-only. Do not claim that it captures every meeting the connected user attended.
+
+A provider-native attendee route is feasible: bounded Calendar discovery of Meet video entry points; resolve the meeting space with `spaces.get` using its meeting-code alias; create a per-space Google Workspace Events subscription for conference-started and transcript-file-generated events; receive the event through Pub/Sub; fetch the identified transcript entries with the existing Meet read-only scope; and reuse the existing MI ingestion and semantic-index queue. Google explicitly limits invited participants to those two event types.
+
+Important constraints:
+- Meeting codes are aliases and must not be stored as durable identifiers; persist the returned server-generated space name.
+- Current Google Workspace OAuth asks for `calendar.events` (read/write), while the Integrations UI says MI does not list the calendar. Do not silently use that grant for discovery. Add a separately disclosed, read-only Calendar consent before enabling attendee discovery.
+- Workspace Events requires a Pub/Sub topic. Pub/Sub's first 10 GB/month is free, but usage beyond that is billable; the free tier is not a hard spend cap. This route is not certified zero-cost until billing exposure is explicitly accepted.
+- Do not provision Pub/Sub, create subscriptions, broaden OAuth consent, or activate this path without the appropriate explicit approval.
+- If the Pub/Sub cost gate is not accepted, evaluate visible, explicitly user-started Windows Local Agent capture as a separate fallback. It is not implemented.
+
+See [Google Meet attendee transcript capture design](google-meet-attendee-transcript-capture.md).
+
 ### Microsoft Teams
 
 - Start with Microsoft Graph for meeting metadata, attendance and available transcript/recording artifacts.
@@ -215,4 +230,4 @@ Preserve source provenance, original timestamps, participant identifiers, transc
 | Mobile capture integration | Deferred to separate design |
 
 ---
-**Implementation status:** Google Meet conference/transcript discovery and bounded manual ingestion are implemented on feature branches and CI-validated. The integration is not merged or deployed; no provider is enabled in production. Teams, Zoom, live capture and Local Agent audio acquisition remain unimplemented. See [implementation progress](../implementation/unified-meeting-capture-progress-2026-12-15.md).
+**Implementation status:** Google Meet organiser-side conference/transcript discovery and bounded manual ingestion are implemented on feature branches. The latest API quality/security CI jobs passed; the P6 acceptance job was still running at the last check. The integration is not merged or deployed; no provider is enabled in production. The attendee-side Workspace Events/Pub/Sub path is designed but gated on separate Calendar read consent and explicit acceptance of Pub/Sub billing exposure. Teams, Zoom, live capture and Local Agent audio acquisition remain unimplemented. See [implementation progress](../implementation/unified-meeting-capture-progress-2026-12-15.md).
