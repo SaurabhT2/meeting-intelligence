@@ -21,9 +21,9 @@ Google's documented Meet and Workspace Events behavior provides a provider-nativ
    - `google.workspace.meet.conference.v2.started`
    - `google.workspace.meet.transcript.v2.fileGenerated`
    Google documents that calendar invitees and other invited participants can receive these two event types. They do not receive all participant/recording events.
-4. **Receive the event through Pub/Sub.** Workspace Events delivers events to a Google Cloud Pub/Sub topic. The transcript-generated event identifies the transcript resource, which includes the conference record identifier.
-5. **Fetch the transcript.** Use the existing Meet read-only scope and adapter to fetch the structured transcript entries while they remain available. Google documents a 30-day availability window after the conference ends.
-6. **Reuse existing MI ingestion.** Normalize the artifact, apply the existing owner/account mapping and idempotency rules, write through the existing transcript-ingestion RPC, and enqueue the existing semantic-index job. Ask Your Meetings remains unchanged.
+4. **Receive the event through Pub/Sub and Vercel.** Workspace Events delivers the CloudEvent in a Pub/Sub push envelope to the Vercel-hosted MI API. The endpoint verifies Google's OIDC push token, expected audience and service-account email; checks the project and event allowlist; then resolves the exact subscription to an active owner-scoped record. It never trusts an owner ID from the event body.
+5. **Persist and claim delivery.** The event ledger deduplicates by subscription and CloudEvent ID. A short processing lease makes a timed-out Vercel invocation recoverable through Pub/Sub redelivery.
+6. **Fetch and ingest the transcript.** For transcript-file-generated events, Vercel retrieves the referenced structured transcript entries using the connected user's existing Meet read-only scope, writes through the existing transcript-ingestion RPC and enqueues the semantic-index job. Ask Your Meetings remains unchanged.
 
 ## Important API facts
 
@@ -39,9 +39,9 @@ Google's documented Meet and Workspace Events behavior provides a provider-nativ
 Google Cloud Pub/Sub currently includes the first 10 GB of monthly message volume at no charge; usage beyond that is billed. A billing-enabled Cloud project and a Pub/Sub topic are required. The free allowance is not a hard spending cap.
 
 Therefore:
-- Do not enable Pub/Sub subscriptions in production under the current strict zero-incremental-cost policy until the owner explicitly accepts the billing exposure or a genuinely hard spend cap is available.
-- No paid billing account, Pub/Sub topic, push subscription, or Workspace Events subscription is to be created by this implementation without explicit approval.
-- The Windows Local Agent is not an audio-capture or orchestration fallback. Its approved role is limited to local Ollama inference and Whisper transcription. Provider event ingress and orchestration belong in Vercel. The Pub/Sub free allowance is not a contractual billing cap, so deployment must be checked against the project's actual billing controls before provisioning.
+- The event-ingress code and database migration are feature-branch only and disabled by default. No Pub/Sub topic or Workspace Events subscription has been provisioned.
+- The implementation targets zero incremental spend and assumes the intended Pub/Sub workload stays within the available free allowance; the free allowance itself is usage-based rather than a hard spend cap. Verify the Cloud project’s actual budget/usage controls before enabling the transport.
+- Vercel owns event ingress, delivery processing and orchestration. The Windows Local Agent is not an audio-capture or orchestration fallback; its approved role is local Ollama inference and Whisper transcription only.
 
 ## Security and lifecycle requirements
 
@@ -56,15 +56,21 @@ Therefore:
 - Expire/delete subscriptions and local mappings when Calendar events are cancelled, consent is revoked, or subscription renewal fails. Workspace subscriptions require renewal and are not permanent.
 - Record source, consent, artifact provenance, timestamps and the exact capture path for audit.
 
-## Implementation sequence after cost/consent gate
+## Implementation status and remaining sequence
 
-1. Add a separate Calendar read-only consent flow and a bounded calendar discovery endpoint.
-2. Add tested extraction of Meet space aliases from Calendar event conferenceData and resolve them with `spaces.get`.
-3. Add owner-scoped subscription records and Pub/Sub push verification/ingress.
-4. Add subscription create/renew/delete lifecycle and bounded retry/reconciliation.
-5. On transcript-file-generated events, fetch entries, ingest idempotently and enqueue existing Ask indexing.
-6. Test with an account that is an attendee (not organiser) of a meeting and verify MI history and Ask retrieval end to end.
-7. Keep organiser sync as a separate fallback and expose coverage mode accurately in the UI.
+Implemented on the API feature branch:
+- Google OIDC push-token verification with exact configured audience and service-account identity.
+- Pub/Sub envelope/project validation and strict allowlist for the two invitee-supported Meet event types.
+- Owner-scoped subscription and delivery tables, RLS/service-role-only access, resource binding and CloudEvent deduplication.
+- Leased delivery claim/completion; transcript-file-generated events fetch structured entries, reuse transactional MI ingestion and enqueue the existing semantic index.
+- The ingress is disabled by default. No hosted migration, Pub/Sub topic, subscription or production deployment exists.
+
+Remaining:
+1. Add a separately disclosed Calendar read-only consent flow and bounded calendar discovery.
+2. Create/renew/delete per-space Workspace Events subscriptions only after consent and deployment gates are satisfied.
+3. Verify Vercel push endpoint audience/service-account configuration and Cloud project budget/usage controls.
+4. Test with an account that is an attendee (not organiser) of a meeting and verify MI history and Ask retrieval end to end.
+5. Keep organiser sync as a separate fallback and expose coverage mode accurately in the UI.
 
 ## Official references
 
@@ -78,4 +84,4 @@ Therefore:
 
 ## Decision
 
-**Proceed with the attendee route as the preferred provider-native design, but do not implement or activate its Pub/Sub infrastructure until the cost and Calendar-consent gates are explicitly accepted.** Do not describe the current organiser-only slice as complete cross-meeting capture.
+**Proceed with the Vercel-hosted attendee event-processing path as the preferred provider-native design.** The ingress and transcript-processing code are implemented behind a disabled feature flag; do not activate it until the Calendar-consent, subscription-lifecycle and Cloud billing-control checks are complete. Do not describe the organiser-only manual-sync slice as complete cross-meeting capture.
