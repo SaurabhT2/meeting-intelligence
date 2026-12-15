@@ -24,7 +24,7 @@ Implemented on the feature branch:
 - A tested adapter helper resolves a Calendar Meet meeting-code alias with `spaces.get`, validates the returned `spaces/{spaceId}` resource and returns the full Workspace Events target `//meet.googleapis.com/spaces/{spaceId}`. Meeting codes are aliases and are not persisted as durable identifiers.
 - Added a separate PKCE Calendar consent flow using only `calendar.events.readonly` plus `meetings.space.readonly` and basic identity scopes. The callback validates both grants and updates the existing Google Meet connection only after explicit consent; it does not reuse the separate Gmail/Calendar read-write integration grant.
 - Added bounded primary Calendar discovery (maximum 30 days, maximum 100 results per page) with `conferenceDataVersion=1`, strict `meet.google.com` link filtering, `spaces.get` canonical resolution and minimal returned event fields.
-- Added authenticated owner-scoped Workspace Events subscription routes: create, list, poll pending create operations, renew and delete. Creation is idempotent per owner and canonical space; completed operations are checked against the expected resource, per-owner topic, exact event types and expiry. Pending long-running operations are persisted.
+- Added authenticated owner-scoped Workspace Events subscription routes: create, list, poll pending create operations, renew and delete. Creation is idempotent per owner and canonical space; completed operations are checked against the expected resource, per-owner topic, exact event types and expiry. Pending long-running operations are persisted. Renewal is currently user-triggered; scheduled renewal automation is not implemented.
 - Subscription create/renew and event ingress are gated behind `google_workspace_events_enabled` (false by default) and push identity/audience configuration. An active per-owner Pub/Sub endpoint must already exist; the API does not provision Pub/Sub resources.
 - Google Workspace Events documentation allows invited participants to receive conference-started and transcript-file-generated events for a meeting space. Participant-level join/leave events are not available to invitees.
 - Added a Google Workspace Events adapter for create/get/renew/delete of per-space subscriptions. The authenticated API routes that call it, persist the returned subscription lifecycle and reconcile expiry are still outstanding.
@@ -88,8 +88,8 @@ The audit confirms the Local Agent remains an inference runtime. Its approved ro
 
 ## Next steps
 
-1. Wire the Calendar read-only consent and attendee discovery APIs into the Integrations UI.
-2. Provision per-owner Pub/Sub topic/push endpoint configuration only after Cloud billing controls and the required Meet publisher IAM permission are verified; keep ingress disabled until then.
+1. Provision per-owner Pub/Sub topic/push endpoint configuration only after Cloud billing controls and the required Meet publisher IAM permission are verified; keep ingress disabled until then.
+2. Add a scheduled, cost-bounded renewal worker; the current renewal action is manual.
 3. Complete CI for the Calendar, subscription lifecycle, event ingress, lease/claim, transcript retrieval, MI ingestion and semantic-index paths.
 4. Configure the Google OAuth callback URIs and validate organiser-side sync plus attendee-side event delivery with an authorised Workspace account.
 5. Verify a captured transcript appears in MI history and is answerable through Ask Your Meetings.
