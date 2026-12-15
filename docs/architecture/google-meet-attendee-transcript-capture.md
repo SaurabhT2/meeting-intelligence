@@ -17,7 +17,7 @@ Google's documented Meet and Workspace Events behavior provides a provider-nativ
 
 1. **Discover candidate events from Calendar.** A distinct OAuth start/callback now requests `calendar.events.readonly` alongside `meetings.space.readonly`, with `include_granted_scopes=false`. The disclosure states that MI reads primary-calendar event details only to identify Meet links and cannot create, edit or delete events. The bounded discovery endpoint requests Calendar `conferenceDataVersion=1`, filters video entry points to `meet.google.com`, and returns only minimal event fields plus the canonical Meet space resource. It does not silently reuse the existing read/write Workspace grant.
 2. **Resolve the meeting space.** Extract the Meet meeting code from the Calendar `conferenceData`/video entry point and call Meet `spaces.get` using the `spaces/{meetingCode}` alias. The API validates the returned `spaces/{spaceId}` resource and returns the Workspace Events target `//meet.googleapis.com/spaces/{spaceId}`; the meeting code is never persisted as a durable identity.
-3. **Subscribe to the individual space.** Authenticated owner-scoped API routes now create, list, inspect/poll, renew and delete per-space subscriptions. Create is idempotent by owner and canonical resource, persists the Google long-running operation while pending, and validates the completed subscription's resource, per-owner topic and exact event-type set. Creation and renewal are disabled unless the event feature flag and push identity/audience configuration are explicitly enabled. A pre-provisioned active owner-specific Pub/Sub endpoint is required. The routes create subscriptions for the space and only the required event types:
+3. **Subscribe to the individual space.** Authenticated owner-scoped API routes now create, list, inspect/poll, renew and delete per-space subscriptions. Create is idempotent by owner and canonical resource, persists the Google long-running operation while pending, and validates the completed subscription's resource, per-owner topic and exact event-type set. Creation and renewal are disabled unless the event feature flag and push identity/audience configuration are explicitly enabled. A pre-provisioned active owner-specific Pub/Sub endpoint is required. Renewal is currently user-triggered; an automated renewal scheduler remains outstanding. The routes create subscriptions for the space and only the required event types:
    - `google.workspace.meet.conference.v2.started`
    - `google.workspace.meet.transcript.v2.fileGenerated`
    Google documents that calendar invitees and other invited participants can receive these two event types. They do not receive all participant/recording events.
@@ -71,8 +71,8 @@ Implemented on the API feature branch:
 - The ingress is disabled by default. No hosted migration, Pub/Sub topic, subscription or production deployment exists.
 
 Remaining:
-1. Wire the Calendar consent and discovery routes into the Integrations UI, including clear coverage and consent state.
-2. Provision a per-owner Pub/Sub topic and push subscription only after the Cloud billing controls and required Meet publisher IAM grant are reviewed; keep the feature flag disabled until verified.
+1. Provision a per-owner Pub/Sub topic and push subscription only after the Cloud billing controls and required Meet publisher IAM grant are reviewed; keep the feature flag disabled until verified.
+2. Add a scheduled, cost-bounded renewal worker for subscriptions approaching expiry; the current renewal route is user-triggered.
 3. Configure the Calendar callback URI and complete consent with a real Google account.
 4. Test with an account that is an attendee (not organiser) of a meeting and verify MI history and Ask retrieval end to end.
 5. Keep organiser sync as a separate fallback and expose coverage mode accurately in the UI.
