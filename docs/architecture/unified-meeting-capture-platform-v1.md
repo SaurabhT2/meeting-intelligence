@@ -128,7 +128,7 @@ Official references to validate during implementation:
 - Start with OAuth, webhooks, meeting metadata and available cloud recording/transcript artifacts.
 - Validate account plan, host permissions, app scopes, retention settings and recording availability.
 - Treat Zoom RTMS as a separate capability gate. Do not assume unlimited or zero-cost media streaming; do not enable any paid credits or services.
-- If no free live-media route is available, use local capture fallback where supported.
+- If no free, supported live-media route is available, degrade to provider-supported post-meeting artifacts; do not route audio acquisition through the Windows Local Agent.
 
 Official references to validate during implementation:
 - https://developers.zoom.us/docs/api/
