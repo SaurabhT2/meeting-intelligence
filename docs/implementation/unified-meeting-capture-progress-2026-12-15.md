@@ -28,7 +28,7 @@ Implemented on the feature branch:
 - Subscription create/renew and event ingress are gated behind `google_workspace_events_enabled` (false by default) and push identity/audience configuration. An active per-owner Pub/Sub endpoint must already exist; the API does not provision Pub/Sub resources.
 - Google Workspace Events documentation allows invited participants to receive conference-started and transcript-file-generated events for a meeting space. Participant-level join/leave events are not available to invitees.
 - Added a Google Workspace Events adapter for create/get/renew/delete of per-space subscriptions. The authenticated API routes that call it, persist the returned subscription lifecycle and reconcile expiry are still outstanding.
-- The Integrations UI still needs to expose the separate Calendar read-only consent and discovery workflow, including consent state and attendee capture coverage. The API does not silently reuse the existing read/write Calendar grant.
+- The Integrations UI now exposes separate read-only Calendar consent, upcoming Meet discovery, per-meeting attendee subscription create/status/remove controls and manual subscription renewal. It displays the backend provisioning boundary; no automatic subscription renewal worker exists yet.
 - Workspace Events requires Pub/Sub and Google's setup guide requires a billing-enabled Cloud project. The implementation targets zero usage charges by staying within the free allowance, but that allowance is usage-based, not a hard spend cap. Vercel owns event ingress, event processing and orchestration; Pub/Sub is only the provider notification transport. The route remains disabled until the subscription lifecycle and project billing controls are verified.
 - Google Meet transcript entries and conference records are available for 30 days after the conference ends.
 - Transactional ingestion into existing `public.meetings` and `public.transcripts` tables with owner checks, row locks and replay protection.
@@ -57,7 +57,8 @@ Implemented on the feature branch:
 - Provider capability notes are rendered in the Meeting Capture card, so organiser-only and 30-day limitations are visible in the UI.
 
 Verification:
-- Web CI run `49534450173` passed ESLint, TypeScript, production build and authenticated Playwright browser acceptance.
+- Previous Web CI run `49534450173` passed ESLint, TypeScript, production build and authenticated Playwright browser acceptance.
+- Latest Web CI run `49550155102` passed ESLint, TypeScript and production build; authenticated Playwright acceptance is still running against isolated local Supabase/API.
 - Integrations sync result reports how many meetings were queued for Ask semantic indexing.
 
 ## Windows Local Agent audio-capture audit
@@ -75,7 +76,7 @@ The audit confirms the Local Agent remains an inference runtime. Its approved ro
 ## Current limitations
 
 - Google Meet first slice covers conferences organised by the connected account, not all meetings the user merely attended. This is a provider API limitation, not a permission toggle in MI.
-- Vercel-hosted Workspace Events ingress, transcript processing, Calendar read-only consent/discovery APIs and subscription create/list/sync/renew/delete APIs are implemented on the feature branch but remain disabled. The Integrations UI and actual per-owner Pub/Sub provisioning remain outstanding.
+- Vercel-hosted Workspace Events ingress, transcript processing, Calendar read-only consent/discovery APIs and subscription create/list/sync/renew/delete APIs are implemented on the feature branch but remain disabled. The Integrations UI is wired; actual per-owner Pub/Sub provisioning and scheduled subscription renewal remain outstanding.
 - No Pub/Sub topic or Workspace Events subscription has been provisioned; no hosted migration or Vercel deployment has occurred.
 - Local Agent is inference-only (Ollama/Whisper); no audio acquisition or general-purpose orchestration is planned.
 - Google Meet transcript entries have a 30-day availability window after the conference ends.
@@ -90,7 +91,7 @@ The audit confirms the Local Agent remains an inference runtime. Its approved ro
 
 1. Provision per-owner Pub/Sub topic/push endpoint configuration only after Cloud billing controls and the required Meet publisher IAM permission are verified; keep ingress disabled until then.
 2. Add a scheduled, cost-bounded renewal worker; the current renewal action is manual.
-3. Complete CI for the Calendar, subscription lifecycle, event ingress, lease/claim, transcript retrieval, MI ingestion and semantic-index paths.
+3. Complete local Supabase Phase 0/P6 migration and security acceptance plus Web Playwright acceptance for the latest revisions.
 4. Configure the Google OAuth callback URIs and validate organiser-side sync plus attendee-side event delivery with an authorised Workspace account.
 5. Verify a captured transcript appears in MI history and is answerable through Ask Your Meetings.
 6. Only after explicit approval: merge the API and Web PRs in a coordinated order, apply the migration to hosted Supabase, configure production OAuth and deploy.
