@@ -20,6 +20,9 @@ Implemented on the feature branch:
 - Google Meet REST adapter for conference discovery, transcript resource discovery and structured transcript-entry retrieval.
 - Bounded manual sync endpoint: maximum 100 meetings per request and maximum 90-day date range.
 - Transactional ingestion into existing `public.meetings` and `public.transcripts` tables with owner checks, row locks and replay protection.
+- Successful ingestion queues the existing MI semantic-index workflow for the affected meeting IDs, so captured transcripts can enter the Ask retrieval index without a separate manual indexing step.
+- OAuth callback can optionally redirect to the Web Integrations page through a fixed operator-configured URL; the default remains a safe JSON response. The Web page displays a connection confirmation and removes the callback query parameter.
+- Sync rejects timezone-naive ranges and ranges longer than 90 days before credential access. Google Meet meeting codes are not misrepresented as human-readable titles.
 - Existing MI meeting/transcript schema is extended only by a feature-branch migration; no hosted Supabase migration has been applied.
 
 API verification on the latest branch revision:
@@ -27,8 +30,9 @@ API verification on the latest branch revision:
 - Ruff lint and format passed.
 - 819 pytest tests passed.
 - Both Meeting Capture migrations applied successfully to local Supabase.
-- Phase 0 security acceptance passed.
+- Phase 0 security acceptance passed, including the new SQL-level Meeting Capture transcript-ingestion acceptance: first ingestion, idempotent replay, owner isolation and persisted artifact linkage.
 - P6 location, venue and event acceptance passed.
+- A follow-up API CI run is in progress for OAuth callback redirect, sync-range validation and automatic semantic-index queueing; do not treat the earlier green run as validating these latest edits.
 - Optional P0-03 signed-upload-expiry acceptance was skipped by the workflow; it is not claimed as passed.
 
 ### Web — first connection and sync controls
@@ -45,10 +49,8 @@ Implemented on the feature branch:
 
 Verification:
 
-- ESLint passed.
-- TypeScript passed.
-- Production build passed.
-- Playwright browser acceptance is running; do not mark it complete until the workflow finishes successfully.
+- The previous revision passed ESLint, TypeScript, production build and Playwright browser acceptance.
+- The OAuth-return notice initially tripped the React lint rule against synchronous state updates inside effects. That was corrected; the follow-up Web CI is running now.
 
 ## Current limitations
 
@@ -62,12 +64,11 @@ Verification:
 
 ## Next steps
 
-1. Finish Web Playwright acceptance.
-2. Add a database-level acceptance for the transcript-ingestion RPC if needed before production enablement.
-3. Complete the real Google Cloud OAuth configuration/verification and test with an authorized Workspace account.
-4. Verify one transcript end-to-end appears in MI meeting history and is answerable through Ask Your Meetings.
-5. Only after explicit approval: merge the API and Web PRs in a coordinated order, apply the migration to hosted Supabase, configure OAuth redirect/scopes and deploy.
-6. Audit the Windows Local Agent capture boundary, then evaluate Teams and Zoom independently against the zero-cost and tenant-permission gates.
+1. Complete the latest API and Web CI runs, fix any regressions, and update both draft PRs.
+2. After the user provides Google OAuth consent/client configuration, validate the real callback, token refresh, conference discovery and transcript ingestion with an authorized Workspace account.
+3. Verify a captured transcript appears in MI history, is indexed by the existing semantic workflow and is answerable through Ask Your Meetings.
+4. Only after explicit approval: merge the API and Web PRs in a coordinated order, apply the migration to hosted Supabase, configure production OAuth and deploy.
+5. Audit the Windows Local Agent capture boundary, then evaluate Teams and Zoom independently against zero-cost and tenant-permission gates.
 
 ## Change-control boundary
 
