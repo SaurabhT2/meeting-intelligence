@@ -42,7 +42,7 @@ Latest full API CI run before the small `spaces.get` alias helper/test was added
 - Phase 0 local Supabase security acceptance passed, including Meeting Capture transcript-ingestion replay/owner-isolation and Local Agent inference-queue acceptance.
 - P6 local Supabase location, venue and event acceptance passed.
 - Web browser functional acceptance and optional P0-03 two-hour signed-upload-expiry acceptance were skipped by workflow design; the Web PR has its own authenticated Playwright acceptance.
-- The subsequent `get_space_by_meeting_code` helper and its two tests are committed after this green run and are **not yet CI-verified**. No newer workflow run was triggered for those commits.
+- A newer API CI run `49538247576` now includes the `get_space_by_meeting_code` helper and its two tests. Ruff lint, Ruff format and pytest have passed; local Supabase Phase 0 security acceptance is still starting, and P6 is pending. The full workflow is not yet green.
 
 ### Web — first connection and sync controls
 
