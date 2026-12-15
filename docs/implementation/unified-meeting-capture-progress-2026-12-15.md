@@ -58,7 +58,7 @@ Implemented on the feature branch:
 
 Verification:
 - Previous Web CI run `49534450173` passed ESLint, TypeScript, production build and authenticated Playwright browser acceptance.
-- Web CI run `49550155102` passed ESLint, TypeScript, production build and authenticated Playwright browser acceptance. Its workflow clones the API default branch, so it validates the Web UI against the existing API baseline, not the feature-branch migration in API PR #103.
+- Latest Web CI run `49551203750` passed ESLint, TypeScript, production build and authenticated Playwright browser acceptance, including the expired/revoked subscription re-enable UI. Its workflow clones the API default branch, so it validates the Web UI against the existing API baseline, not the feature-branch migration in API PR #103.
 - Integrations sync result reports how many meetings were queued for Ask semantic indexing.
 
 ## Windows Local Agent audio-capture audit
