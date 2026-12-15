@@ -20,11 +20,11 @@ Implemented on the feature branch:
 - Google Meet REST adapter for conference discovery, transcript resource discovery and structured transcript-entry retrieval.
 - Bounded manual sync endpoint: maximum 100 meetings per request and maximum 30-day date range, matching the documented transcript-entry retention window.
 - Google Meet discovery is organiser-only: `conferenceRecords.list` returns conferences where the authenticated user was the meeting organiser, not every conference they attended. This is an explicit first-slice coverage limitation.
-- A separate attendee-side design note documents the provider-native route: bounded Calendar event discovery, resolving the Meet space, per-space Workspace Events subscription, Pub/Sub delivery, then transcript retrieval through the existing Meet read-only adapter and MI ingestion pipeline. This path is designed but not implemented or activated.
+- A Vercel-hosted attendee event ingress and processor are now implemented on the API feature branch, behind a disabled-by-default flag. The route verifies Google OIDC push identity, audience and service-account email; validates the Pub/Sub project and event allowlist; resolves an active owner-scoped subscription; deduplicates CloudEvents; leases the delivery; fetches transcript entries; and reuses the existing MI transcript ingestion and semantic-index queue. No provider subscription or Pub/Sub infrastructure has been provisioned.
 - A tested adapter helper now resolves a Calendar Meet meeting-code alias with `spaces.get` and validates the returned canonical `spaces/{spaceId}` resource. Meeting codes are aliases and must not be persisted as durable identifiers.
 - Google Workspace Events documentation allows invited participants to receive conference-started and transcript-file-generated events for a meeting space. Participant-level join/leave events are not available to invitees.
-- The attendee route needs explicit read-only Calendar consent. The existing Google Workspace OAuth grant includes `calendar.events` (read/write), while the current Integrations UI says MI does not list the calendar. Do not silently reuse that grant for attendee discovery; align consent and UI before implementation.
-- Workspace Events requires Pub/Sub. The first 10 GB/month is free, but usage beyond that is billable and the free tier is not a hard spending cap. The implementation target is zero incremental spend; do not describe the free tier as a guaranteed no-billing cap. Vercel owns event ingress and orchestration; Pub/Sub is only the provider notification transport.
+- The attendee route still needs a separately disclosed read-only Calendar consent flow and bounded Calendar event discovery. The existing Google Workspace OAuth grant includes `calendar.events` (read/write), while the current Integrations UI says MI does not list the calendar. Do not silently reuse that grant.
+- Workspace Events requires Pub/Sub. The implementation targets zero incremental spend and the intended workload is expected to remain within the free allowance; the allowance is usage-based, not a hard spend cap. Vercel owns event ingress, event processing and orchestration; Pub/Sub is only the provider notification transport. The route remains disabled until the subscription lifecycle and project billing controls are verified.
 - Google Meet transcript entries and conference records are available for 30 days after the conference ends.
 - Transactional ingestion into existing `public.meetings` and `public.transcripts` tables with owner checks, row locks and replay protection.
 - Successful ingestion queues the existing MI semantic-index workflow for the affected meeting IDs, so captured transcripts can enter the Ask retrieval index without a separate manual indexing step.
@@ -34,15 +34,9 @@ Implemented on the feature branch:
 
 ### API verification
 
-Latest full API CI run before the small `spaces.get` alias helper/test was added: `49537130949`.
-
-- Ruff lint passed.
-- Ruff format passed.
-- Pytest passed.
-- Phase 0 local Supabase security acceptance passed, including Meeting Capture transcript-ingestion replay/owner-isolation and Local Agent inference-queue acceptance.
-- P6 local Supabase location, venue and event acceptance passed.
-- Web browser functional acceptance and optional P0-03 two-hour signed-upload-expiry acceptance were skipped by workflow design; the Web PR has its own authenticated Playwright acceptance.
-- A newer API CI run `49538247576` now includes the `get_space_by_meeting_code` helper and its two tests. Ruff lint, Ruff format and pytest have passed; local Supabase Phase 0 security acceptance is still starting, and P6 is pending. The full workflow is not yet green.
+- Previous full API CI run `49538247576` passed quality/tests, local Supabase Phase 0 security acceptance and P6 acceptance, including transcript-ingestion replay/owner-isolation and Local Agent inference-queue acceptance.
+- Newer CI is running for the Vercel event ingress, owner-scoped event ledger, lease/claim RPCs and transcript event processor. Its final result is pending; do not treat the new code as verified until this run completes.
+- Web browser functional acceptance and optional P0-03 two-hour signed-upload-expiry acceptance are skipped by workflow design; the Web PR has its own authenticated Playwright acceptance.
 
 ### Web — first connection and sync controls
 
@@ -71,13 +65,14 @@ Reviewed the current `SaurabhT2/meeting-intelligence-local-agent` main branch. I
 - `integrations/api/client.py` claims/heartbeats/completes API-owned jobs; it has no capture-session or audio-acquisition contract.
 - No WASAPI loopback, microphone capture or device-acquisition source was found in the inspected repository modules.
 
-A local attendee-capture fallback therefore requires a new explicit acquisition subsystem plus API-owned capture-session/upload contracts; it is not a configuration switch. See `docs/reviews/local-agent-audio-capture-feasibility-2026-12-15.md`.
+The audit confirms the Local Agent remains an inference runtime. Its approved role is restricted to local Ollama inference and Whisper transcription; audio acquisition, provider integration and orchestration are explicitly out of scope. See `docs/reviews/local-agent-audio-capture-feasibility-2026-12-15.md`.
 
 ## Current limitations
 
 - Google Meet first slice covers conferences organised by the connected account, not all meetings the user merely attended. This is a provider API limitation, not a permission toggle in MI.
-- Attendee-side Workspace Events/Pub/Sub path is documented in `docs/architecture/google-meet-attendee-transcript-capture.md` but not implemented. It requires separate Calendar read-only consent, Pub/Sub infrastructure and explicit acceptance of the billing exposure.
-- Local Agent currently does not acquire microphone/system audio; explicit Windows capture is a new workstream.
+- Vercel-hosted Workspace Events ingress and transcript processing are implemented but disabled. Calendar read-only consent/discovery and subscription create/renew/delete lifecycle remain outstanding.
+- No Pub/Sub topic or Workspace Events subscription has been provisioned; no hosted migration or Vercel deployment has occurred.
+- Local Agent is inference-only (Ollama/Whisper); no audio acquisition or general-purpose orchestration is planned.
 - Google Meet transcript entries have a 30-day availability window after the conference ends.
 - Google Meet only; Teams and Zoom adapters are not implemented.
 - No live media, meeting bot, recording download, Drive restricted scope or automated background polling.
@@ -88,12 +83,13 @@ A local attendee-capture fallback therefore requires a new explicit acquisition 
 
 ## Next steps
 
-1. Resolve the attendee-side cost and consent gates: decide whether Pub/Sub's free-tier-with-billable-overage model is acceptable, and approve a separate Calendar read-only consent/UI disclosure. If not, scope the Windows Local Agent capture subsystem as a new explicit feature.
-2. Run CI on the latest adapter alias-resolution helper and tests; do not claim those commits verified until a run is available.
-3. Obtain the Google OAuth client configuration and consent, then validate the organiser-side callback, token refresh, conference discovery and transcript ingestion with an authorised Workspace account.
-4. Verify a captured transcript appears in MI history, is indexed by the existing Local Agent/Ollama embedding queue via the API-owned semantic-index workflow, and is answerable through Ask Your Meetings.
-5. Only after explicit approval: merge the API and Web PRs in a coordinated order, apply the migration to hosted Supabase, configure production OAuth and deploy.
-6. Evaluate Teams and Zoom independently against zero-cost and tenant-permission gates.
+1. Complete Calendar read-only consent disclosure and bounded attendee event discovery.
+2. Implement owner-scoped Workspace Events subscription create/renew/delete lifecycle, keeping it disabled until Vercel endpoint configuration and Cloud project budget/usage controls are verified.
+3. Complete CI for the event ingress, lease/claim lifecycle, transcript retrieval, MI ingestion and semantic-index tests.
+4. Obtain the Google OAuth client configuration and consent, then validate organiser-side sync and attendee-side event delivery with an authorised Workspace account.
+5. Verify a captured transcript appears in MI history and is answerable through Ask Your Meetings.
+6. Only after explicit approval: merge the API and Web PRs in a coordinated order, apply the migration to hosted Supabase, configure production OAuth and deploy.
+7. Evaluate Teams and Zoom independently against zero-cost and tenant-permission gates.
 
 ## Change-control boundary
 
