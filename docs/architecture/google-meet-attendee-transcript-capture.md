@@ -22,7 +22,7 @@ Google's documented Meet and Workspace Events behavior provides a provider-nativ
    - `google.workspace.meet.transcript.v2.fileGenerated`
    Google documents that calendar invitees and other invited participants can receive these two event types. They do not receive all participant/recording events.
 4. **Receive the event through Pub/Sub and Vercel.** Workspace Events delivers the CloudEvent in a Pub/Sub push envelope to the Vercel-hosted MI API. The endpoint verifies Google's OIDC push token, expected audience and service-account email; checks the project and event allowlist; then resolves the exact subscription to an active owner-scoped record. It never trusts an owner ID from the event body.
-5. **Persist and claim delivery.** The event ledger deduplicates by subscription and CloudEvent ID. A short processing lease makes a timed-out Vercel invocation recoverable through Pub/Sub redelivery.
+5. **Persist and claim delivery.** The event ledger deduplicates by owner-scoped Workspace subscription and CloudEvent ID. A short processing lease makes a timed-out Vercel invocation recoverable through Pub/Sub redelivery. Each MI owner must have a distinct Pub/Sub topic and push subscription; each Workspace per-space subscription publishes to that owner's topic. This prevents an event from being ambiguously attributed when multiple MI users attend the same meeting.
 6. **Fetch and ingest the transcript.** For transcript-file-generated events, Vercel retrieves the referenced structured transcript entries using the connected user's existing Meet read-only scope, writes through the existing transcript-ingestion RPC and enqueues the semantic-index job. Ask Your Meetings remains unchanged.
 
 ## Important API facts
@@ -39,7 +39,7 @@ Google's documented Meet and Workspace Events behavior provides a provider-nativ
 Google Cloud Pub/Sub currently includes the first 10 GB of monthly message volume at no charge; usage beyond that is billed. A billing-enabled Cloud project and a Pub/Sub topic are required. The free allowance is not a hard spending cap.
 
 Therefore:
-- The event-ingress code and database migration are feature-branch only and disabled by default. No Pub/Sub topic or Workspace Events subscription has been provisioned.
+- The event-ingress code and database migration are feature-branch only and disabled by default. The schema separates per-owner Pub/Sub endpoints from per-space Workspace subscriptions, so one owner's push subscription cannot be confused with another owner's event. No Pub/Sub topic or Workspace Events subscription has been provisioned.
 - The implementation targets zero incremental spend and assumes the intended Pub/Sub workload stays within the available free allowance; the free allowance itself is usage-based rather than a hard spend cap. Verify the Cloud project’s actual budget/usage controls before enabling the transport.
 - Vercel owns event ingress, delivery processing and orchestration. The Windows Local Agent is not an audio-capture or orchestration fallback; its approved role is local Ollama inference and Whisper transcription only.
 
