@@ -58,7 +58,7 @@ Implemented on the feature branch:
 
 Verification:
 - Previous Web CI run `49534450173` passed ESLint, TypeScript, production build and authenticated Playwright browser acceptance.
-- Latest Web CI run `49550155102` passed ESLint, TypeScript and production build; authenticated Playwright acceptance is still running against isolated local Supabase/API.
+- Latest Web CI run `49550155102` passed ESLint, TypeScript, production build and authenticated Playwright browser acceptance against isolated local Supabase/API. The browser job also applied the latest API migrations successfully.
 - Integrations sync result reports how many meetings were queued for Ask semantic indexing.
 
 ## Windows Local Agent audio-capture audit
