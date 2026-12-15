@@ -41,7 +41,7 @@ Google Cloud Pub/Sub currently includes the first 10 GB of monthly message volum
 Therefore:
 - Do not enable Pub/Sub subscriptions in production under the current strict zero-incremental-cost policy until the owner explicitly accepts the billing exposure or a genuinely hard spend cap is available.
 - No paid billing account, Pub/Sub topic, push subscription, or Workspace Events subscription is to be created by this implementation without explicit approval.
-- If the cost gate is not accepted, the no-new-cloud-infrastructure alternative remains an explicitly user-started, visible Windows Local Agent capture mode, subject to OS-level audio permissions and meeting consent. The current Local Agent does not acquire audio; a new capture-device subsystem and API-owned session/upload contract are required. See [Local Agent audio-capture feasibility audit](../reviews/local-agent-audio-capture-feasibility-2026-12-15.md).
+- The Windows Local Agent is not an audio-capture or orchestration fallback. Its approved role is limited to local Ollama inference and Whisper transcription. Provider event ingress and orchestration belong in Vercel. The Pub/Sub free allowance is not a contractual billing cap, so deployment must be checked against the project's actual billing controls before provisioning.
 
 ## Security and lifecycle requirements
 
