@@ -15,8 +15,8 @@ This is the **only authoritative product/feature status record**. The canonical 
 | Code status | Features |
 |---|---:|
 | Implemented | 153 |
-| Partial | 8 |
-| Pending | 9 |
+| Partial | 10 |
+| Pending | 7 |
 | Deferred | 2 |
 | Not implemented | 1 |
 | **Total** | **173** |
@@ -24,8 +24,8 @@ This is the **only authoritative product/feature status record**. The canonical 
 | Verification status | Features |
 |---|---:|
 | Verified | 2 |
-| Partially verified | 111 |
-| Not verified | 60 |
+| Partially verified | 112 |
+| Not verified | 59 |
 | **Total** | **173** |
 
 **Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
@@ -555,11 +555,14 @@ Consent-based location, venue, meeting context, travel timeline and location dat
 
 ## 5. Current implementation roll-up
 
+**Canonical count basis:** all totals below count the 173 distinct feature IDs once. The detailed capability sections contain no duplicate feature IDs after the nine compact duplicate summaries were removed.
+
+
 | Code status | Feature count |
 |---|---:|
 | Implemented | 153 |
-| Partial | 8 |
-| Pending | 9 |
+| Partial | 10 |
+| Pending | 7 |
 | Deferred | 2 |
 | Not implemented | 1 |
 | **Total** | **173** |
@@ -571,8 +574,8 @@ These are code/inventory states, not a release-readiness score. The verification
 | Verification status | Feature count |
 |---|---:|
 | Verified | 2 |
-| Partially verified | 111 |
-| Not verified | 60 |
+| Partially verified | 112 |
+| Not verified | 59 |
 | **Total** | **173** |
 
 The verification bar is deliberately stricter than “PR merged” or “repository CI green.” Verified means current-main, feature-specific evidence exists at the layer the feature claims. A passing API unit test can support partial verification when client integration or acceptance remains open.
