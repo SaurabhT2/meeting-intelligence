@@ -1,7 +1,7 @@
 # Meeting Intelligence — Tracker
 
 **Single operational source of truth:** [Product Status Register](product-status-register.md)  
-**Branch policy:** `main` only  
+**Branch policy:** `main` only, except the explicitly retained API Pub/Sub safety branch documented in the register  
 **Last operational reconciliation:** 24 December 2026  
 **Last full feature-level baseline:** 7–8 December 2026 (173-row verification refresh still outstanding)
 
