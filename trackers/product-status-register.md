@@ -23,9 +23,9 @@ This is the **only authoritative product/feature status record**. All 173 featur
 
 | Verification status | Features |
 |---|---:|
-| Verified | 3 |
-| Partially verified | 109 |
-| Not verified | 61 |
+| Verified | 2 |
+| Partially verified | 111 |
+| Not verified | 60 |
 | **Total** | **173** |
 
 **Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
@@ -33,7 +33,7 @@ This is the **only authoritative product/feature status record**. All 173 featur
 
 ## 0A. Operational reconciliation — 24 December 2026
 
-This section refreshes repository and cross-cutting workstream state. It does **not** claim that all 173 feature rows have been individually re-audited. The detailed feature-level inventory and verification percentages below still require a row-by-row evidence reconciliation.
+This section refreshes repository and cross-cutting workstream state. It does **not** claim that all 173 feature rows have been individually re-audited. The detailed feature-level inventory remains canonical; verification evidence has been refreshed for the rows explicitly cited in this section, while other features still need execution-level revalidation.
 
 ### Current repository heads and branch state
 
@@ -84,8 +84,8 @@ The RuntimeOS repository is a related platform dependency, not one of the six MI
 ### Register freshness and counting rules
 
 - The latest implementation roll-up recorded in the existing audit notes is **153 Implemented / 8 Partial / 9 Pending / 2 Deferred / 1 Not implemented (173 total)**. This corrects the older 152/9 summary shown in the 7 December snapshot; it is not represented as a fresh independent recount of all feature rows in this reconciliation.
-- The detailed-row verification roll-up is **3 Verified / 109 Partially verified / 61 Not verified** (173 total). This is a recount of the current labels in the feature rows, not a claim that every feature was re-tested on 24 December. Verification evidence has been refreshed only for the specific rows called out in this operational reconciliation; the remaining row-level evidence still requires feature-by-feature execution review.
-- The detailed 173 feature rows, their per-feature evidence and the scenario-level `test-traceability.csv` have not been fully re-executed/reconciled in this pass. No new test execution is inferred from a merge, branch inventory or PR metadata.
+- The detailed-row verification roll-up is **2 Verified / 111 Partially verified / 60 Not verified** (173 total). This is a recount of the current labels in the feature rows, not a claim that every feature was re-tested on 24 December. Verification evidence has been refreshed only for the specific rows called out in this operational reconciliation; the remaining row-level evidence still requires feature-by-feature execution review.
+- The detailed 173 feature rows have been recounted and selected evidence rows refreshed. The scenario-level `test-traceability.csv` has not been fully re-executed/reconciled in this pass. No new test execution is inferred from a merge, branch inventory or PR metadata.
 - Next tracker-maintenance pass: reconcile all 173 rows against the six current `main` heads, update feature-specific implementation and verification evidence separately, and update `test-traceability.csv` only when new scenario execution evidence exists.
 
 ## 1. Product definition
@@ -538,9 +538,9 @@ These are code/inventory states, not a release-readiness score. The verification
 
 | Verification status | Feature count |
 |---|---:|
-| Verified | 3 |
-| Partially verified | 107 |
-| Not verified | 63 |
+| Verified | 2 |
+| Partially verified | 111 |
+| Not verified | 60 |
 | **Total** | **173** |
 
 The verification bar is deliberately stricter than “PR merged” or “repository CI green.” Verified means current-main, feature-specific evidence exists at the layer the feature claims. A passing API unit test can support partial verification when client integration or acceptance remains open.
@@ -638,7 +638,7 @@ The original 36-feature cohort still has **27/36 at 100% implementation and 9/36
 
 | Feature | Main implementation | Main verification | Reconciliation |
 |---|---:|---:|---|
-| P0-11 | 50% | 0% | Web PR [#44](https://github.com/SaurabhT2/meeting-intelligence-web/pull/44) merged on 8 December and its authenticated Phase 4/5 browser suite is now selected in current Web main CI. Current Web main run [51583145836](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/51583145836) passed authenticated browser acceptance. iOS still lacks signed-device integration acceptance, so P0-11 remains Partial at 50% implementation and 50% verification. |
+| P0-11 | 50% | 50% | Web PR [#44](https://github.com/SaurabhT2/meeting-intelligence-web/pull/44) merged on 8 December and its authenticated Phase 4/5 browser suite is now selected in current Web main CI. Current Web main run [51583145836](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/51583145836) passed authenticated browser acceptance. iOS still lacks signed-device integration acceptance, so P0-11 remains Partial at 50% implementation and 50% verification. |
 | P0-20 | 25% | 0% | Ten synthetic text fixtures exist. The merged multilingual ASR manifest/evaluation work in API PR [#57](https://github.com/SaurabhT2/meeting-intelligence-api/pull/57) is scoped to P1-07 and does not provide the missing consent-cleared golden audio corpus or human-approved reference annotations for P0-20. |
 | P1-27 | 40% | 33.3% | API PR [#59](https://github.com/SaurabhT2/meeting-intelligence-api/pull/59) is merged and adds release configuration gates only. No provider, consent persistence, withdrawal, retention/deletion enforcement or fallback is implemented; cloud processing remains disabled. |
 | P1-28 | 80% | 50% | Current main has JWT/RLS, signed URLs and client secure-session storage. Production provider-level encryption/key-management, rotation/recovery evidence and production data-access acceptance remain open. |
