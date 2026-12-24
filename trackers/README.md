@@ -4,7 +4,7 @@
 **Branch policy:** `main` only, except the explicitly retained API Pub/Sub safety branch documented in the register  
 **Last operational reconciliation:** 24 December 2026  
 **Feature inventory:** 173 rows recounted; selected rows reconciled against current `main` code and CI on 24 December 2026  
-**Verification evidence:** selectively refreshed; 173-row execution-level verification and 590-scenario traceability reconciliation remain outstanding
+**Verification evidence:** 55 feature rows refreshed; 118 still need individual source/test re-audit; 590-scenario traceability reconciliation remains outstanding
 
 The Product Status Register is the only live product-status file. It covers the full hierarchy:
 
