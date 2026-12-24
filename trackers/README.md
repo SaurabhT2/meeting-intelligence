@@ -2,7 +2,8 @@
 
 **Single operational source of truth:** [Product Status Register](product-status-register.md)  
 **Branch policy:** `main` only  
-**Last baseline reconciliation:** 7 December 2026
+**Last operational reconciliation:** 24 December 2026  
+**Last full feature-level baseline:** 7–8 December 2026 (173-row verification refresh still outstanding)
 
 The Product Status Register is the only live product-status file. It covers the full hierarchy:
 
