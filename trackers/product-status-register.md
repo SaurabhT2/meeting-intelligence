@@ -59,6 +59,12 @@ All six Meeting Intelligence repositories were checked against GitHub on 24 Dece
 
 The RuntimeOS repository is a related platform dependency, not one of the six MI repositories. Its current `main` HEAD is `7983c94fe4f78b687671b28be25bbd880d278aa4`. RuntimeOS currently has multiple non-main branches and three open draft PRs; its branch cleanup is not included in the completed six-repository MI cleanup.
 
+### Feature-level reconciliation coverage — 24 December 2026
+
+All 173 feature IDs were recounted and their qualitative status labels were checked for internal consistency. **55 feature rows received evidence updates** based on current-main source changes, merged PRs and the latest available CI. These are P0-02, P0-10, P0-11, P0-12, P0-13, P0-17, P0-19; P1-16; P2-26; P3-01, P3-02, P3-08, P3-15; P4-01 through P4-25; and P5-01 through P5-13, P5-17 through P5-19 and P5-22.
+
+The remaining **118 feature rows have not been individually re-audited against every current source file and acceptance test** in this pass; their prior feature-specific evidence remains in place. The implementation and verification roll-ups below are exact counts of the 173 current row labels, but they are not a claim that all 173 features have fresh execution evidence. The full row-by-row source/test audit remains open.
+
 ### Latest CI and deployment evidence — 24 December 2026
 
 | Repository | Current `main` HEAD | Latest relevant main CI | Current interpretation |
