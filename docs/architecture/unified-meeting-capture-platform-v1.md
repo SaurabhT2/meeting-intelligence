@@ -1,8 +1,7 @@
 # Unified Meeting Capture Platform — Architecture V1
 
-**Status:** Implementation in progress; Google Meet post-meeting transcript path is on draft API/Web PRs  
-**Working branch:** `feature/unified-meeting-capture`  
-**Cost policy:** Hard zero-cost constraint  
+**Status (reconciled 24 December 2026):** Provider-neutral capture foundation and Google Meet organiser-side discovery/manual transcript ingestion are merged into API `main` (PR #103) and Web `main` (PR #61). The attendee-side Calendar/Workspace Events path is implemented in the API behind a disabled-by-default feature flag; it is not activated or production-ready. Teams and Zoom adapters remain unimplemented.  
+**Cost policy:** Hard zero-incremental-spend requirement; the attendee event path is not yet certified against billing exposure.  
 **Scope:** Provider-neutral Teams, Google Meet and Zoom capture integration; Google Meet is the first implemented provider slice
 
 ## 1. Objective
@@ -95,7 +94,7 @@ Official references:
 
 **Gate:** Before enabling server-side transcript/recording retrieval for general users, complete the OAuth verification and restricted-scope/security-assessment feasibility review. Build the adapter behind a capability flag until this gate is cleared.
 
-#### Attendee-side Google Meet capture — proposed, gated
+#### Attendee-side Google Meet capture — implemented, gated
 
 The first Google Meet adapter uses `conferenceRecords.list`, which is organiser-only. Do not claim that it captures every meeting the connected user attended.
 
@@ -103,9 +102,9 @@ A provider-native attendee route is feasible: bounded Calendar discovery of Meet
 
 Important constraints:
 - Meeting codes are aliases and must not be stored as durable identifiers; persist the returned server-generated space name.
-- Current Google Workspace OAuth asks for `calendar.events` (read/write), while the Integrations UI says MI does not list the calendar. Do not silently use that grant for discovery. Add a separately disclosed, read-only Calendar consent before enabling attendee discovery.
+- Attendee discovery uses a separate, explicitly disclosed `calendar.events.readonly` consent flow alongside Meet read-only scope; it does not reuse the existing broad `calendar.events` read/write grant. Real-account consent and end-to-end validation remain outstanding.
 - Workspace Events requires a Pub/Sub topic. Pub/Sub's first 10 GB/month is free, but usage beyond that is billable; the free tier is not a hard spend cap. This route is not certified zero-cost until billing exposure is explicitly accepted.
-- Do not provision Pub/Sub, create subscriptions, broaden OAuth consent, or activate this path without the appropriate explicit approval.
+- Do not provision per-owner Pub/Sub topics/push subscriptions, create live Workspace Events subscriptions, or activate this path until billing controls, IAM, renewal operations and real-account acceptance are verified and explicitly approved.
 - Vercel owns event ingress and orchestration. The Windows Local Agent is not a capture or integration fallback; it is restricted to local Ollama inference and Whisper transcription.
 
 See [Google Meet attendee transcript capture design](google-meet-attendee-transcript-capture.md).
@@ -233,4 +232,4 @@ Preserve source provenance, original timestamps, participant identifiers, transc
 | Mobile capture integration | Deferred to separate design |
 
 ---
-**Implementation status:** Google Meet organiser-side discovery/manual ingestion and a feature-flagged Workspace Events Pub/Sub ingress/processor are implemented on the API feature branch. The ingress validates Google OIDC push identity, project/audience, allowed event types and envelope size; the database ledger binds each event to an active owner-scoped subscription, deduplicates CloudEvents, leases processing and supports retry. Transcript events fetch structured entries and enqueue the existing MI semantic index. Subscription creation/renewal and the separate read-only Calendar consent/discovery flow are not yet implemented. The ingress remains disabled; no Pub/Sub resources, hosted migration, merge or deployment have been performed. Teams and Zoom remain unimplemented. See [implementation progress](../implementation/unified-meeting-capture-progress-2026-12-15.md).
+**Implementation status (reconciled 24 December 2026):** API PR #103 and Web PR #61 are merged. The API includes separate read-only Calendar consent and bounded Meet discovery, owner-scoped Workspace Events subscription lifecycle routes, authenticated Pub/Sub ingress, CloudEvent deduplication, leased delivery processing and transcript ingestion into the existing MI pipeline. The event path remains disabled by default; no per-owner Pub/Sub topics/push subscriptions or live Workspace Events subscriptions have been provisioned, and no hosted migration or production deployment is claimed here. Subscription renewal is currently user-triggered; a scheduled renewal worker and real-account attendee end-to-end acceptance remain outstanding. The Pub/Sub 85% application guardrail remains a separate draft workstream and is not a provider-enforced billing cap. Do not claim zero billing exposure or activate the attendee path until authoritative usage metering/reconciliation and billing controls are verified. Teams and Zoom remain unimplemented. See [implementation progress](../implementation/unified-meeting-capture-progress-2026-12-15.md).
