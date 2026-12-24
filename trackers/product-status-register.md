@@ -568,15 +568,16 @@ Verification corrections:
 
 ### Test-traceability audit (supporting evidence, not a status source)
 
-The current `trackers/test-traceability.csv` contains 590 scenario rows. Reconciliation against current main trees found:
-- 156 scenario rows point to test file paths present on current main.
-- 22 rows are marked `REMAP_REQUIRED`.
+The current `trackers/test-traceability.csv` contains 590 scenario rows. Reconciliation against the current six-repository main trees on 24 December found:
+- 159 scenario rows point to test file paths present on current main.
+- 19 rows are marked `REMAP_REQUIRED`.
 - 412 rows have `NO_TEST_MAPPING`.
-- 413 rows carry `NOT_RUN` in the execution-status field; the other execution labels refer to older run IDs and are not accepted as current-main CI evidence without rechecking.
+- 412 rows carry `NOT_RUN` in the execution-status field. The remaining 178 labels include historical CI/DB run IDs, pending-emulator labels and five `DB_ACCEPTANCE_SCRIPT_AUTHORED_NOT_EXECUTED` entries; these labels were not revalidated as current-main execution evidence in this pass.
 - Four current feature IDs are absent from the scenario inventory: P3-11, P3-12, P3-13 and P3-14.
 - Two IDs appear in the scenario inventory but not in the canonical 173-feature register: P5-23 and P5-24.
+- The CSV covers 171 distinct canonical feature IDs, so it is not a complete 173-feature coverage map.
 
-This means the 590-scenario file is not yet a complete, reliable 173-feature coverage map. It has not been used to infer that an unmapped feature is unimplemented; it is treated as a test-mapping debt register. The next QA task is to remap the 412 unmapped and 22 stale-path scenarios, add the four missing feature IDs, and resolve the two extra IDs.
+This means the 590-scenario file remains a test-mapping debt register, not a complete acceptance scorecard. An unmapped feature is not inferred to be unimplemented. The next QA task is to remap the 412 unmapped and 19 stale-path scenarios, add the four missing feature IDs, resolve the two extra IDs, and replace historical execution labels with current-main run evidence only after the corresponding scenarios are actually rerun.
 
 ## 6.1 Partial-feature cohort reconciliation — 7 December 2026
 
