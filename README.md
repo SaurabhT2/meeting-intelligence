@@ -15,6 +15,8 @@
 | See what is built and what is verified | [Product Status Register](trackers/product-status-register.md) (**the only live status file**) |
 | Understand the plan | [Combined Product Plan and Roadmap v3.0](docs/product/combined-product-plan-v3.md) |
 | Understand the system | [System architecture](docs/architecture/system-architecture.md) · [Repository map](docs/architecture/repository-map.md) |
+| Review unified Teams / Meet / Zoom capture design | [Unified Meeting Capture Platform V1](docs/architecture/unified-meeting-capture-platform-v1.md) |
+| Review current capture integration foundations | [Unified Meeting Capture current-state audit](docs/reviews/unified-meeting-capture-current-state-2026-12-15.md) |
 | Check the interfaces and privacy | [API contracts](docs/architecture/api-contracts.md) · [Data flows and privacy](docs/architecture/data-flows-and-privacy.md) |
 | See what the owner approved | [Phase 0 decisions](docs/decisions/phase0-owner-decisions.md) |
 | Read the latest code-repository review | [Code repository review, 6 Dec](docs/reviews/code-repositories-review-2026-12-06.md) |
@@ -28,7 +30,7 @@
 ## Repository layout
 
 ```
-docs/                       Plan, architecture, decisions, testing, releases, handbook
+docs/                       Plan, architecture, decisions, testing, handbook
 trackers/                   Product Status Register + live 590-scenario register; archive/ is audit evidence only
 source-workbook-snapshot/   Historical 30 Nov 2026 workbook exports, kept unchanged
 tools/tracker-validation/   Standard-library validator for the tracker data
@@ -44,7 +46,7 @@ tools/tracker-validation/   Standard-library validator for the tracker data
 | API | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) |
 | Windows Local Agent | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) |
 
-All six repositories (these five plus this hub) currently have only `main`.
+For unified meeting capture, the provider-neutral foundation and Google Meet organiser-side flow are merged into API `main` (PR #103) and Web `main` (PR #61). The attendee-side Workspace Events path is implemented in the API but remains disabled pending verified billing controls, per-owner Pub/Sub provisioning, scheduled renewal and real-account end-to-end acceptance. The central architecture and dated audits are maintained in this repository. The Windows Local Agent remains inference-only on `main`; Android and iOS are outside the first implementation slice.
 
 ---
 
@@ -55,7 +57,7 @@ These are **implementation** counts. They are not a claim that work has passed a
 ### Features (173 across Phases 0–6)
 
 | Code status | Count | | Verification | Count |
-|---|---:|---|---|---:|
+|---|---:|---|---:|---:|
 | Implemented | 113 | | Verified | 11 |
 | Partial | 48 | | Partially verified | 62 |
 | Pending | 9 | | Not verified | 100 |
