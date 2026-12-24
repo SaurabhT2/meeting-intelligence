@@ -2,19 +2,20 @@
 
 **Single operational source of truth**  
 **Branch:** `main`  
-**Baseline:** 8 December 2026  
+**Feature baseline:** 7–8 December 2026  
+**Operational reconciliation:** 24 December 2026  
 **Scope:** Product → platforms → capabilities → features → code / verification / dependencies
 
 > This file replaces the separate live feature, phase, parity and security status views. Feature-level status must be maintained here. Supporting historical evidence may remain archived, but it must not become a competing status source.
 
-## 0. Canonical status snapshot — 7 December 2026
+## 0. Canonical feature-status snapshot — 7 December 2026 (implementation roll-up reconciled 24 December)
 
-This is the **only authoritative product/feature status record**. All 173 feature rows below were counted from this file on the audited `main` branch. These counts are a snapshot, not a separate tracker.
+This is the **only authoritative product/feature status record**. All 173 feature rows below remain the canonical scope. The implementation roll-up was corrected from the 7 December summary using the later recorded reconciliation note; detailed row-by-row status and verification have not yet been fully refreshed against 24 December heads.
 
 | Code status | Features |
 |---|---:|
-| Implemented | 152 |
-| Partial | 9 |
+| Implemented | 153 |
+| Partial | 8 |
 | Pending | 9 |
 | Deferred | 2 |
 | Not implemented | 1 |
@@ -29,6 +30,52 @@ This is the **only authoritative product/feature status record**. All 173 featur
 
 **Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
 
+
+## 0A. Operational reconciliation — 24 December 2026
+
+This section refreshes repository and cross-cutting workstream state. It does **not** claim that all 173 feature rows have been individually re-audited. The detailed feature-level inventory and verification percentages below still require a row-by-row evidence reconciliation.
+
+### Current repository heads and branch state
+
+| Repository | Current `main` HEAD | Remote branch state |
+|---|---|---|
+| [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | `427f04101fa7f1c09bc9e6c1cead4914558739ec` | `main` only |
+| [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `451943bc96119e33a3369ce41018c9ec10de156` | `main` only |
+| [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `097884c0eb756c58ce3898d29035bcafb9943d72` | `main` + `feat/pubsub-85-percent-quota-guardrails` |
+| [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `e1ac497e8d3aad0c6fc58cefec3e8a147a367f5a` | `main` only |
+| [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `94b641bc8489ba4edbb921a49d9ebd356b18961f` | `main` only |
+| [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | `32d0a79598466a1d3624f28811a4ece9ea60a4ba` | `main` only |
+
+All six Meeting Intelligence repositories were checked against GitHub on 24 December 2026. The six-repository branch cleanup is complete. The API safety branch is intentionally retained for PR #116. This is a branch inventory, not a claim that every repository has passed a new CI run at these exact HEADs.
+
+### Current open pull requests
+
+| Repository / PR | Status | Scope and remaining gate |
+|---|---|---|
+| [API PR #116 — Pub/Sub 85% quota guardrail](https://github.com/SaurabhT2/meeting-intelligence-api/pull/116) | Open, draft | Policy foundation and unit-test coverage only. Authoritative billing-account-wide usage feed, reconciliation, route/repository enforcement and verified fail-closed production boundary remain outstanding. The 85% application circuit breaker is not a provider-enforced billing cap. Do not activate attendee subscriptions or claim zero-charge assurance. |
+| [RuntimeOS PR #7 — durable budget ledger enforcement](https://github.com/SaurabhT2/RuntimeOS/pull/7) | Open, draft | Adds a durable-ledger adapter contract and fail-closed bootstrap when enforcement is enabled without an injected ledger. No durable production adapter/database is provisioned; PR description says automated test execution is pending. |
+| [RuntimeOS PR #6 — inference gateway baseline](https://github.com/SaurabhT2/RuntimeOS/pull/6) | Open, draft | Tenant binding and credential-envelope/interface work is present. Phase 0 remains partial; production DB/KMS adapters, application/service-principal identity, complete authorization matrix and production-safe bootstrap are not complete. No production deployment. |
+| [RuntimeOS PR #5 — agent registry and dynamic orchestration](https://github.com/SaurabhT2/RuntimeOS/pull/5) | Open, draft | Registry and orchestration-plan contracts are proposed/implemented on the branch. No agent model execution or external tool dispatch; no merge or production deployment. |
+
+The RuntimeOS repository is a related platform dependency, not one of the six MI repositories. Its current `main` HEAD is `7983c94fe4f78b687671b28be25bbd880d278aa4`. RuntimeOS currently has multiple non-main branches and three open draft PRs; its branch cleanup is not included in the completed six-repository MI cleanup.
+
+### Meeting Intelligence delivery reconciliation
+
+| Workstream | Current status | Remaining work / acceptance evidence |
+|---|---|---|
+| Unified Meeting Capture | Core API PR #103 and Web PR #61 merged; Web diagnostics PR #62 merged. | Attendee Calendar/Workspace Events path is implemented behind a disabled feature flag. Per-owner Pub/Sub provisioning, live subscriptions, scheduled renewal and real-account attendee → transcript → MI history → Ask acceptance remain. Teams and Zoom adapters remain unimplemented. |
+| Transcript integrity | API PR #117 merged; SHA-256 transcript digest persistence is on API `main`. | Retain migration and persistence regression coverage; do not confuse digest persistence with full capture acceptance. |
+| Ask hardening and retrieval | PRs #101, #102 and #109 merged. | Feature-specific authenticated end-to-end retrieval/owner-isolation acceptance must be recorded where not already evidenced. |
+| Google OAuth / Calendar | API diagnostics, identity and subscription changes are merged. | A successful live non-production account connect, consent, calendar sync and attendee-event acceptance is not evidenced by this repository inventory; verify before marking accepted. |
+| Pub/Sub billing boundary | Not production-ready; PR #116 remains draft. | Authoritative billing usage and reconciliation, fail-closed enforcement, alerting and explicit no-charge safety validation. |
+| RuntimeOS MI integration | Not established as ready. | Close Phase 0 security/identity gaps, choose and implement durable DB/KMS adapters, pass coverage and CI, deploy only after explicit production readiness review, then run MI integration acceptance. |
+
+### Register freshness and counting rules
+
+- The latest implementation roll-up recorded in the existing audit notes is **153 Implemented / 8 Partial / 9 Pending / 2 Deferred / 1 Not implemented (173 total)**. This corrects the older 152/9 summary shown in the 7 December snapshot; it is not represented as a fresh independent recount of all feature rows in this reconciliation.
+- The verification roll-up of **3 Verified / 107 Partially verified / 63 Not verified** remains the 7 December baseline. It has **not** been refreshed against the 24 December repository heads and must not be presented as a current verification result.
+- The detailed 173 feature rows, their per-feature evidence and the scenario-level `test-traceability.csv` have not been fully re-executed/reconciled in this pass. No new test execution is inferred from a merge, branch inventory or PR metadata.
+- Next tracker-maintenance pass: reconcile all 173 rows against the six current `main` heads, update feature-specific implementation and verification evidence separately, and update `test-traceability.csv` only when new scenario execution evidence exists.
 
 ## 1. Product definition
 
@@ -65,9 +112,9 @@ The Local Agent is a runtime dependency, not a fourth end-user client. The centr
 | Windows Local Agent | Yes — conditional runtime component | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | Owner-controlled Windows GPU inference runtime; availability depends on host, API broker configuration and worker being online |
 | Central governance | Yes — non-runtime | [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | This product register, architecture and release governance; not a product platform |
 
-### Repository baseline — refreshed 8 December 2026
+### Historical repository baseline — 8 December 2026 (superseded by section 0A)
 
-The following are the exact `main` HEADs used for this feature reconciliation. They supersede the 5–6 December baseline above. A green repository CI run is not equivalent to full product acceptance.
+The following are historical `main` HEADs used for the 8 December feature reconciliation. Current repository HEADs are listed in section 0A. A green repository CI run is not equivalent to full product acceptance.
 
 | Repository | Branch | Audited HEAD |
 |---|---|---|
