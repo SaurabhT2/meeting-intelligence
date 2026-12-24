@@ -98,7 +98,7 @@ Official references:
 
 The first Google Meet adapter uses `conferenceRecords.list`, which is organiser-only. Do not claim that it captures every meeting the connected user attended.
 
-A provider-native attendee route is feasible: bounded Calendar discovery of Meet video entry points; resolve the meeting space with `spaces.get` using its meeting-code alias; create a per-space Google Workspace Events subscription for conference-started and transcript-file-generated events; receive the event through Pub/Sub; fetch the identified transcript entries with the existing Meet read-only scope; and reuse the existing MI ingestion and semantic-index queue. Google explicitly limits invited participants to those two event types.
+The provider-native attendee route is implemented in the API behind a disabled-by-default feature flag: bounded Calendar discovery of Meet video entry points; resolution of the meeting space with `spaces.get` using its meeting-code alias; owner-scoped per-space Workspace Events subscription lifecycle routes for conference-started and transcript-file-generated events; authenticated Pub/Sub event ingress; transcript retrieval with the existing Meet read-only scope; and reuse of the existing MI ingestion and semantic-index queue. Google explicitly limits invited participants to those two event types. Live subscriptions and Pub/Sub infrastructure have not been provisioned, and the route is not activated.
 
 Important constraints:
 - Meeting codes are aliases and must not be stored as durable identifiers; persist the returned server-generated space name.
