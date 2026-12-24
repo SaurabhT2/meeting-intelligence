@@ -39,7 +39,7 @@ This section refreshes repository and cross-cutting workstream state. It does **
 
 | Repository | Current `main` HEAD | Remote branch state |
 |---|---|---|
-| [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | `427f04101fa7f1c09bc9e6c1cead4914558739ec` | `main` only |
+| [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | Latest tracker reconciliation commit on `main` (see repository history) | `main` only |
 | [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `451943bc96119e33a3369ce41018c9ec10de156` | `main` only |
 | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `097884c0eb756c58ce3898d29035bcafb9943d72` | `main` + `feat/pubsub-85-percent-quota-guardrails` |
 | [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `e1ac497e8d3aad0c6fc58cefec3e8a147a367f5a` | `main` only |
@@ -125,7 +125,7 @@ The following are historical `main` HEADs used for the 8 December feature reconc
 | meeting-intelligence-api | main | `06735bedc5314ad1726a07c34bc0a441b16a4cf0` |
 | meeting-intelligence-local-agent | main | `b33ca74339ca3ccfb8ebe5d42a65d0ae038ea9f6` |
 
-### Current main CI evidence used in this audit
+### Historical CI evidence from the 8 December audit (not refreshed against current heads)
 
 | Repository | Run | Result | What it proves / does not prove |
 |---|---:|---|---|
@@ -137,7 +137,7 @@ The following are historical `main` HEADs used for the 8 December feature reconc
 | Local Agent | [47724772932](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/47724772932) | Passed | Current-main Python unit tests and Ruff passed |
 | Central governance | No CI workflow run found | No CI evidence | Documentation repository; feature-status review is manual |
 
-On current Web main, the browser CI command still runs only the Phase 6 location suite. Web PR #44 changes its branch workflow to run the full authenticated E2E suite; its CI is green: lint/typecheck/build passed and Playwright reported 17 passed, 3 skipped, including Phase 4/5 and two-owner commitment isolation. PR #44 remains open/unmerged, so current main has not yet gained this CI evidence. PR #45 was closed as superseded by #44. The API browser job has no E2E identity credentials, so it does not substitute for authenticated Phase 4 UI acceptance.
+Historical note from the 8 December audit: Web PR #44 was then open and PR #45 was then described as superseded. This status is not current and must not be used to infer today's PR inventory. Consult section 0A for the live open-PR snapshot. The historical API browser job did not have E2E identity credentials and therefore did not substitute for authenticated Phase 4 UI acceptance.
 
 ## 3. Product capability coverage
 
