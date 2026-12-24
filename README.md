@@ -46,7 +46,7 @@ tools/tracker-validation/   Standard-library validator for the tracker data
 | API | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) |
 | Windows Local Agent | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) |
 
-For the unified meeting-capture initiative, `feature/unified-meeting-capture` is open in this hub, API, Web and Windows Local Agent repositories. Android and iOS remain on `main` and are outside the first implementation slice.
+For unified meeting capture, the provider-neutral foundation and Google Meet organiser-side flow are merged into API `main` (PR #103) and Web `main` (PR #61). The attendee-side Workspace Events path is implemented in the API but remains disabled pending verified billing controls, per-owner Pub/Sub provisioning, scheduled renewal and real-account end-to-end acceptance. The central architecture and dated audits are maintained in this repository. The Windows Local Agent remains inference-only on `main`; Android and iOS are outside the first implementation slice.
 
 ---
 
