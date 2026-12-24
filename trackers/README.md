@@ -4,9 +4,9 @@
 **Branch policy:** `main` only, except the explicitly retained API Pub/Sub safety branch documented in the register  
 **Last operational reconciliation:** 24 December 2026  
 **Feature inventory:** 173 rows recounted; selected rows reconciled against current `main` code and CI on 24 December 2026  
-**Verification evidence:** 115 feature rows refreshed; 58 still need individual source/test re-audit; 590-scenario traceability reconciliation remains outstanding
+**Verification evidence:** 130 feature rows refreshed; 43 still need individual source/test re-audit; 590-scenario traceability reconciliation remains outstanding
 
-The Product Status Register is the only live product-status file. The 24 December audit refreshed 30 additional rows in two batches: Phase 0 foundation (P0-01, P0-03 through P0-09, P0-14 through P0-16, P0-18, P0-20 through P0-22) recording/transcription/notes (P1-01 through P1-15), and playback/export/privacy/retention (P1-17 through P1-31), and search/audio interaction (P1-32, P1-33, P1-35, P2-01 through P2-12). No verification upgrades were justified by the available evidence. P0-06 now records a governance conflict between the approved decision log (no production/Vercel endpoint approved) and current client configuration/deployment records. It covers the full hierarchy:
+The Product Status Register is the only live product-status file. The 24 December audit refreshed 30 additional rows in two batches: Phase 0 foundation (P0-01, P0-03 through P0-09, P0-14 through P0-16, P0-18, P0-20 through P0-22) recording/transcription/notes (P1-01 through P1-15), and playback/export/privacy/retention (P1-17 through P1-31), search/audio interaction (P1-32, P1-33, P1-35, P2-01 through P2-12), and ASR/templates/notifications/drafts (P2-13 through P2-25, P2-27 and P2-28). No verification upgrades were justified by the available evidence. P0-06 now records a governance conflict between the approved decision log (no production/Vercel endpoint approved) and current client configuration/deployment records. It covers the full hierarchy:
 
 1. Product definition and architecture
 2. All six Meeting Intelligence repositories and supported platforms
