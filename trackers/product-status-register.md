@@ -8,9 +8,9 @@
 
 > This file replaces the separate live feature, phase, parity and security status views. Feature-level status must be maintained here. Supporting historical evidence may remain archived, but it must not become a competing status source.
 
-## 0. Canonical feature-status snapshot — 7 December 2026 (implementation roll-up reconciled 24 December)
+## 0. Canonical feature-status snapshot — reconciled against current `main` evidence, 24 December 2026
 
-This is the **only authoritative product/feature status record**. All 173 feature rows below remain the canonical scope. The implementation roll-up was corrected from the 7 December summary using the later recorded reconciliation note; detailed row-by-row status and verification have not yet been fully refreshed against 24 December heads.
+This is the **only authoritative product/feature status record**. All 173 feature rows below remain the canonical scope. The code-status and verification totals below are recounted directly from those 173 rows. Evidence has been refreshed against the six current MI repository heads; this does not imply that every feature has passed its outstanding execution, device, provider, production or human-acceptance gates.
 
 | Code status | Features |
 |---|---:|
@@ -33,7 +33,7 @@ This is the **only authoritative product/feature status record**. All 173 featur
 
 ## 0A. Operational reconciliation — 24 December 2026
 
-This section refreshes repository and cross-cutting workstream state. It does **not** claim that all 173 feature rows have been individually re-audited. The detailed feature-level inventory remains canonical; verification evidence has been refreshed for the rows explicitly cited in this section, while other features still need execution-level revalidation.
+This section records the repository-head, CI and scenario-traceability reconciliation. All 173 feature rows have received a current-main evidence refresh; that is a source/test inventory exercise, not a claim that every acceptance scenario has been executed. Feature-level acceptance remains governed by each row's independent verification status and its stated outstanding gates.
 
 ### Current repository heads and branch state
 
@@ -41,12 +41,12 @@ This section refreshes repository and cross-cutting workstream state. It does **
 |---|---|---|
 | [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | Latest tracker reconciliation commit on `main` (see repository history) | `main` only |
 | [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `451943bc96119e33a3369ce410d18c9ec10de156` | `main` only |
-| [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `097884c0eb756c58ce3898d29035bcafb9943d72` | `main` + `feat/pubsub-85-percent-quota-guardrails` |
+| [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `3f0b7eb3fea6af7975455107c33b07feb76d1613` | `main` + `feat/pubsub-85-percent-quota-guardrails` |
 | [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `e1ac497e8d3aad0c6fc58cefec3e8a147a367f5a` | `main` only |
 | [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `94b641bc8489ba4edbb921a49d9ebd356b18961f` | `main` only |
 | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | `32d0a79598466a1d3624f28811a4ece9ea60a4ba` | `main` only |
 
-All six Meeting Intelligence repositories were checked against GitHub on 24 December 2026. The six-repository branch cleanup is complete. The API safety branch is intentionally retained for PR #116. This is a branch inventory, not a claim that every repository has passed a new CI run at these exact HEADs.
+All six Meeting Intelligence repositories were checked against GitHub on 24 December 2026. The six-repository branch cleanup is complete. The API safety branch is intentionally retained for PR #116. API PR #118 is merged; current API `main` is `3f0b7eb3fea6af7975455107c33b07feb76d1613`. This is a branch inventory, not a claim that every repository has passed a new CI run at these exact HEADs.
 
 ### Current open pull requests
 
@@ -63,13 +63,17 @@ The RuntimeOS repository is a related platform dependency, not one of the six MI
 
 All **173 feature rows have now received an evidence refresh** against current-main source, feature-specific tests/acceptance artifacts and the latest available CI. The refreshed cohorts are: original 55 (P0-02, P0-10, P0-11, P0-12, P0-13, P0-17, P0-19; P1-16; P2-26; P3-01, P3-02, P3-08, P3-15; P4-01 through P4-25; P5-01 through P5-13, P5-17 through P5-19 and P5-22); Phase 0 (P0-01, P0-03 through P0-09, P0-14 through P0-16, P0-18, P0-20 through P0-22); recording/transcription/notes (P1-01 through P1-15 and P1-17 through P1-31); parity/search/audio (P1-32, P1-33, P1-35 and P2-01 through P2-12); ASR/templates/notifications (P2-13 through P2-25, P2-27 and P2-28); privacy/retention/QA (P2-29 through P2-39 and P3-03 through P3-06); remaining P3/P4/P5 (P1-34, P3-07, P3-09 through P3-14, P3-16 through P3-19, P4-26 and P5-14); and final integration/location batch (P5-15, P5-16, P5-20, P5-21 and P6-01 through P6-10).
 
-**Evidence reconciliation is complete for all 173 rows; product acceptance is not.** Verification statuses were not upgraded solely because code or tests exist. Physical-device acceptance, reviewed model-quality datasets, production provider/account E2E, and other explicit gaps remain recorded per feature. No verification status was upgraded in the P1 batch; code presence, test presence and product acceptance remain distinct. No verification status was upgraded in the P1 batch; code presence, test presence and product acceptance remain distinct. Status labels were preserved unless the refreshed evidence supported a change; this batch did not justify a code-status or verification-status upgrade. The implementation and verification roll-ups below are exact counts of the 173 current row labels, but they are not a claim that all 173 features have fresh execution evidence. The full row-by-row source/test audit remains open.
+**Source/test evidence refresh is complete for all 173 feature rows; product acceptance is not.** The refresh checked each row against current-main source, relevant test files/acceptance artifacts and available CI. It did not execute all acceptance scenarios, and verification statuses were not upgraded solely because code or tests exist. Physical-device acceptance, reviewed model-quality datasets, production provider/account E2E, cross-client workflows and other explicit gaps remain recorded per feature. Code presence, test presence and product acceptance remain distinct. The 173-row implementation and verification totals below are exact counts of the current row labels.
+
+**Follow-on 118-row cohort (the 173-row inventory excluding the original 55-row cohort):** 100 Implemented, 6 Partial, 9 Pending, 2 Deferred and 1 Not implemented. Verification: 2 Verified, 87 Partially verified and 29 Not verified. These counts are derived from the 118 corresponding feature rows; they are not a claim that 100 items are accepted.
+
+**Scenario traceability remains open:** `test-traceability.csv` contains 590 scenarios: 159 mapped to test-file paths present on current `main`, 19 marked `REMAP_REQUIRED`, and 412 marked `NO_TEST_MAPPING`. Execution status is `NOT_RUN` for 412 scenarios. Automation status is 34 AUTOMATED, 144 BEING_AUTOMATED and 412 NOT_AUTOMATED. These scenario-level counts are independent of the feature-level code-status roll-up.
 
 ### Latest CI and deployment evidence — 24 December 2026
 
 | Repository | Current `main` HEAD | Latest relevant main CI | Current interpretation |
 |---|---|---|---|
-| API | `097884c0eb756c58ce3898d29035bcafb9943d72` | [51580809485](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51580809485) — **failed** at Pytest: **923 passed, 1 failed**. The failing test is `test_assignee_specific_ask_includes_suggested_and_confirmed_actions_with_timestamps` (`tests/test_assistant_api_owned_inference.py:1199`), which raises `KeyError: 'result'` because the request returned an asynchronous job envelope without the synchronous `result` field expected by the test. Web browser acceptance, Phase 0 security and P6 acceptance jobs passed; two-hour signed-upload expiry acceptance was skipped. | API main is not green. Reconcile the assignee-specific Ask test with the intended deterministic/asynchronous response contract, then rerun the complete workflow. Vercel deployment status reports completed; deployment status does not override failing CI. |
+| API | `3f0b7eb3fea6af7975455107c33b07feb76d1613` | [51598830465](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51598830465) — **passed** on the current `main` commit. The assignee-specific selected-meeting Ask response-contract fix from PR [#118](https://github.com/SaurabhT2/meeting-intelligence-api/pull/118) is included. The previous failing run [51580809485](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51580809485) is historical and no longer represents current-main CI. | API main CI is green. Production deployment was created and reached Vercel `READY`; the deployment/alias was verified, but a live authenticated Ask workflow and HTTP health check have not been independently confirmed. The two-hour signed-upload expiry acceptance remains a separate skipped gate. |
 | Web | `451943bc96119e33a3369ce410d18c9ec10de156` | [51583145836](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/51583145836) — **passed** lint, typecheck, production build and authenticated Playwright browser acceptance against isolated Supabase. | Current-main Web CI is green. |
 | Android | `e1ac497e8d3aad0c6fc58cefec3e8a147a367f5a` | [49271928836](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/49271928836) — build, unit tests, lint, APK and 16 KB alignment passed; emulator-acceptance job **cancelled**. | Build/unit gates are green, but current-main emulator acceptance is not complete. |
 | iOS | `94b641bc8489ba4edbb921a49d9ebd356b18961f` | [49135737160](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/49135737160) — **passed**. | Current-main iOS workflow is green; this is build/contract evidence, not full signed-device acceptance. |
@@ -89,10 +93,10 @@ All **173 feature rows have now received an evidence refresh** against current-m
 
 ### Register freshness and counting rules
 
-- The latest implementation roll-up recorded in the existing audit notes is **153 Implemented / 8 Partial / 9 Pending / 2 Deferred / 1 Not implemented (173 total)**. This corrects the older 152/9 summary shown in the 7 December snapshot; it is not represented as a fresh independent recount of all feature rows in this reconciliation.
-- The detailed-row verification roll-up is **2 Verified / 111 Partially verified / 60 Not verified** (173 total). This is a recount of the current labels in the feature rows, not a claim that every feature was re-tested on 24 December. Verification evidence has been refreshed only for the specific rows called out in this operational reconciliation; the remaining row-level evidence still requires feature-by-feature execution review.
-- The detailed 173 feature rows have been recounted and selected evidence rows refreshed. The scenario-level `test-traceability.csv` has not been fully re-executed/reconciled in this pass. No new test execution is inferred from a merge, branch inventory or PR metadata.
-- Next tracker-maintenance pass: reconcile all 173 rows against the six current `main` heads, update feature-specific implementation and verification evidence separately, and update `test-traceability.csv` only when new scenario execution evidence exists.
+- The current feature-row recount is **153 Implemented / 8 Partial / 9 Pending / 2 Deferred / 1 Not implemented (173 total)**. The 118-row follow-on cohort is **100 Implemented / 6 Partial / 9 Pending / 2 Deferred / 1 Not implemented**.
+- The detailed-row verification roll-up is **2 Verified / 111 Partially verified / 60 Not verified** (173 total); for the 118-row follow-on cohort it is **2 / 87 / 29**. These are row labels, not execution counts. Remaining verification work is driven by each row's unmet acceptance gates.
+- The 173 feature rows have received an evidence refresh. The 590-scenario `test-traceability.csv` has not been fully mapped or executed: 159 scenarios point to test-file paths present on current `main`, 19 require remapping, 412 have no test mapping, and 412 remain `NOT_RUN`. No new scenario execution is inferred from a merge, branch inventory or PR metadata.
+- Next delivery pass: implement the approved, non-deferred product gaps in dependency order; preserve explicit deferrals and approval gates; update each feature row and scenario mapping only when code or execution evidence changes.
 
 ## 1. Product definition
 
