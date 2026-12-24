@@ -1,9 +1,16 @@
 # Unified Meeting Capture — Implementation Progress
 
-**Date:** 15 December 2026  
-**Working branch:** `feature/unified-meeting-capture`  
-**Deployment state:** Not merged or deployed  
-**Cost policy:** No incremental paid capture, media or inference services
+**Historical implementation snapshot:** 15 December 2026  
+**Last reconciled:** 24 December 2026  
+**Historical working branch:** `feature/unified-meeting-capture`  
+**Current deployment state:** API PR #103 and Web PR #61 are merged to their respective `main` branches. The attendee event path remains disabled; no production activation is claimed.  
+**Cost policy:** No incremental paid capture, media or inference services; Pub/Sub billing exposure remains an activation gate.
+
+> **Status reconciliation (24 December 2026):** This document preserves the 15 December implementation snapshot below. Later changes supersede its draft/unmerged statements: API PR #103 and Web PR #61 were merged; the separate read-only Calendar consent and owner-scoped Workspace Events subscription lifecycle are implemented in API `main`; Web PR #62 (safe Google Meet sync diagnostics) has also merged. The attendee event ingress remains disabled by default, no per-owner Pub/Sub infrastructure or live Workspace Events subscriptions have been provisioned, and the real-account attendee-to-MI-history-to-Ask acceptance is still outstanding. Subscription renewal is user-triggered; scheduled renewal is not implemented. The 85% Pub/Sub guardrail is still a draft foundation, not a provider-enforced billing cap. Do not claim zero billing exposure or production readiness until authoritative usage metering/reconciliation and billing controls are verified.
+
+---
+
+## Historical snapshot — 15 December 2026
 
 ## Current delivery
 
