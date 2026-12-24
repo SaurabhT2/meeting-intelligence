@@ -40,7 +40,7 @@ This section refreshes repository and cross-cutting workstream state. It does **
 | Repository | Current `main` HEAD | Remote branch state |
 |---|---|---|
 | [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | Latest tracker reconciliation commit on `main` (see repository history) | `main` only |
-| [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `451943bc96119e33a3369ce41018c9ec10de156` | `main` only |
+| [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `451943bc96119e33a3369ce410d18c9ec10de156` | `main` only |
 | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `097884c0eb756c58ce3898d29035bcafb9943d72` | `main` + `feat/pubsub-85-percent-quota-guardrails` |
 | [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `e1ac497e8d3aad0c6fc58cefec3e8a147a367f5a` | `main` only |
 | [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `94b641bc8489ba4edbb921a49d9ebd356b18961f` | `main` only |
