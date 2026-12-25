@@ -94,7 +94,7 @@ All **173 feature rows have now received an evidence refresh** against current-m
 ### Register freshness and counting rules
 
 - The current feature-row recount is **157 Implemented / 8 Partial / 5 Pending / 2 Deferred / 1 Not implemented (173 total)**. The 118-row follow-on cohort is **103 Implemented / 7 Partial / 5 Pending / 2 Deferred / 1 Not implemented**.
-- The detailed-row verification roll-up is **2 Verified / 112 Partially verified / 59 Not verified** (173 total); for the 118-row follow-on cohort it is **2 / 90 / 26**. These are row labels, not execution counts. Remaining verification work is driven by each row's unmet acceptance gates.
+- The detailed-row verification roll-up is **2 Verified / 114 Partially verified / 57 Not verified** (173 total); for the 118-row follow-on cohort it is **2 / 90 / 26**. These are row labels, not execution counts. Remaining verification work is driven by each row's unmet acceptance gates.
 - The 173 unique feature IDs have received an evidence refresh. The 590-scenario `test-traceability.csv` remains open for reconciliation: descriptive fields contain unescaped commas, so do not derive mapping or execution totals using naive comma splitting. Validate/repair the CSV with a standards-compliant parser before publishing fresh scenario counts.
 - Next delivery pass: implement the approved, non-deferred product gaps in dependency order; preserve explicit deferrals and approval gates; update each feature row and scenario mapping only when code or execution evidence changes.
 
