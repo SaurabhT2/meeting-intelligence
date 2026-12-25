@@ -15,8 +15,8 @@ This is the **only authoritative product/feature status record**. The canonical 
 | Code status | Features |
 |---|---:|
 | Implemented | 157 |
-| Partial | 8 |
-| Pending | 5 |
+| Partial | 9 |
+| Pending | 4 |
 | Deferred | 2 |
 | Not implemented | 1 |
 | **Total** | **173** |
@@ -24,8 +24,8 @@ This is the **only authoritative product/feature status record**. The canonical 
 | Verification status | Features |
 |---|---:|
 | Verified | 2 |
-| Partially verified | 114 |
-| Not verified | 57 |
+| Partially verified | 115 |
+| Not verified | 56 |
 | **Total** | **173** |
 
 **Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
@@ -65,7 +65,7 @@ All **173 feature rows have now received an evidence refresh** against current-m
 
 **Source/test evidence refresh is complete for all 173 feature rows; product acceptance is not.** The refresh checked each row against current-main source, relevant test files/acceptance artifacts and available CI. It did not execute all acceptance scenarios, and verification statuses were not upgraded solely because code or tests exist. Physical-device acceptance, reviewed model-quality datasets, production provider/account E2E, cross-client workflows and other explicit gaps remain recorded per feature. Code presence, test presence and product acceptance remain distinct. The 173-row implementation and verification totals below are exact counts of the current row labels.
 
-**Follow-on 118-row cohort (the 173-row inventory excluding the original 55-row cohort):** 103 Implemented, 7 Partial, 5 Pending, 2 Deferred and 1 Not implemented. Verification: 2 Verified, 90 Partially verified and 26 Not verified. These counts are derived from the 118 corresponding feature rows; they are not a claim that 100 items are accepted.
+**Follow-on 118-row cohort (the 173-row inventory excluding the original 55-row cohort):** 103 Implemented, 8 Partial, 4 Pending, 2 Deferred and 1 Not implemented. Verification: 2 Verified, 91 Partially verified and 25 Not verified. These counts are derived from the 118 corresponding feature rows; they are not a claim that 100 items are accepted.
 
 **Scenario traceability was revalidated (25 Dec 2026) with an RFC 4180 CSV parser:** `test-traceability.csv` contains 590 records with exactly 18 columns each, zero blank or duplicate case IDs, and no malformed rows. Mapping: 159 `FILE_PATHS_PRESENT_ON_MAIN`, 19 `REMAP_REQUIRED`, 412 `NO_TEST_MAPPING`; automation status: 34 `AUTOMATED`, 144 `BEING_AUTOMATED`, 412 `NOT_AUTOMATED`; execution status: 163 rows with pass evidence, 10 pending, 5 acceptance scripts authored but not executed, and 412 `NOT_RUN`. The 163 pass-evidence rows may reference historical CI runs and are not equivalent to current-main CI or product acceptance. The earlier comma-counting warning was a parser limitation, not a defect in the CSV.
 
@@ -93,8 +93,8 @@ All **173 feature rows have now received an evidence refresh** against current-m
 
 ### Register freshness and counting rules
 
-- The current feature-row recount is **157 Implemented / 8 Partial / 5 Pending / 2 Deferred / 1 Not implemented (173 total)**. The 118-row follow-on cohort is **103 Implemented / 7 Partial / 5 Pending / 2 Deferred / 1 Not implemented**.
-- The detailed-row verification roll-up is **2 Verified / 114 Partially verified / 57 Not verified** (173 total); for the 118-row follow-on cohort it is **2 / 90 / 26**. These are row labels, not execution counts. Remaining verification work is driven by each row's unmet acceptance gates.
+- The current feature-row recount is **157 Implemented / 9 Partial / 4 Pending / 2 Deferred / 1 Not implemented (173 total)**. The 118-row follow-on cohort is **103 Implemented / 8 Partial / 4 Pending / 2 Deferred / 1 Not implemented**.
+- The detailed-row verification roll-up is **2 Verified / 114 Partially verified / 57 Not verified** (173 total); for the 118-row follow-on cohort it is **2 / 91 / 25**. These are row labels, not execution counts. Remaining verification work is driven by each row's unmet acceptance gates.
 - The 173 unique feature IDs have received an evidence refresh. The 590-scenario `test-traceability.csv` has been validated with an RFC 4180 parser: 18 columns per row, no blank/duplicate IDs, and no malformed rows. Current mapping and execution evidence is summarized above; do not treat historical pass-evidence labels as current-main CI or product acceptance.
 - Next delivery pass: implement the approved, non-deferred product gaps in dependency order; preserve explicit deferrals and approval gates; update each feature row and scenario mapping only when code or execution evidence changes.
 
@@ -447,7 +447,7 @@ Meeting Q&A, cross-meeting search, grounded answers, retrieval, abstention, eval
 | P3-07 | Reports from selected meetings | Implemented | Not assessed | Partially verified | Not assessed | meeting-intelligence-api | meeting-intelligence-web; meeting-intelligence-android; meeting-intelligence-ios | **Current-main implementation/test recheck (24 Dec 2026):** API `POST /api/v1/assistant/reports` builds owner-scoped evidence for selected meetings and returns cited results; Android `AssistantWorkspace.kt` and `AssistantReports.kt` support 1–20 meeting selection, report types, citation parsing, source playback and save/share; iOS `Views/WorkspaceView.swift` has selected-report meeting selection, generation and save state; Web `src/app/page.tsx` exposes report generation and saved answers. `AssistantReportsTest.kt` covers eligibility, selection limits, report prompts and citation parsing. Android CI [51606215413](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/51606215413), iOS CI [51606203054](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/51606203054) and Web CI [51606189547](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/51606189547) passed available gates; Android emulator acceptance cancelled. **Verification remains partially verified** pending authenticated 1/5/20-meeting local-model E2E, citation review and client/device acceptance. |
 | P3-08 | Semantic search | Implemented | 100% | Partially verified | 50% | meeting-intelligence-api | External dependency: Supabase; meeting-intelligence-local-agent | **Implementation gates: 4/4 present (100%).** API main now includes resumable semantic-index workflows (PR #95), capability-aware inference dispatch and Ask semantic planning; durable index jobs, worker embedding and retrieval are wired into Ask. Evidence: `app/services/ask_semantic_planner.py`, `app/jobs/semantic_indexing_workflow.py`, `app/jobs/local_inference_repository.py` and `tests/test_ask_semantic_planner.py`. **Verification remains 2/4 (50%).** API main's latest CI [51605804892](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51605804892) failed Pytest. A representative non-production Ollama library run, deletion/re-index validation and retrieval-quality benchmark remain. |
 | P3-09 | Hybrid lexical/vector retrieval | Implemented | Not assessed | Not verified | Not assessed | meeting-intelligence-api | External dependency: Supabase | **Current-main implementation/test recheck (24 Dec 2026):** API `app/api/assistant_jobs.py` fuses ranked lexical evidence with owner-scoped vector retrieval from `meeting_assistant_chunks`; `app/worker/meeting_assistant.py` embeds the question and applies selected meeting scope before QA. `tests/test_assistant_api_owned_inference.py` covers lexical fallback, semantic retrieval, evidence fusion and per-intent scoping; `tests/test_meeting_qa.py` covers evidence ranking. The evaluation harness measures citation/answer metrics, but no current reviewed retrieval corpus or precision/recall report was found. API Pytest overall failed one separate Ask response-contract test in [51605804892](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51605804892). **Keep verification Not verified** until a reviewed retrieval benchmark reports recall/precision by query class. |
-| P3-10 | Multilingual semantic retrieval | Pending | Not assessed | Not verified | Not assessed | meeting-intelligence-api | meeting-intelligence-local-agent | **Current-main gap recheck (24 Dec 2026):** API semantic retrieval uses the configured `nomic-embed-text` embedding model and stores owner-scoped vectors, but no multilingual embedding compatibility contract, language-stratified retrieval benchmark or approved Hindi/Marathi/Hinglish semantic-recall result was found. The multilingual ASR benchmark is a separate speech-recognition evaluation and does not validate embeddings. **Keep Pending / Not verified** until a multilingual retrieval dataset, model decision and per-language recall evaluation exist. |
+| P3-10 | Multilingual semantic retrieval | Partial | 75% | Partially verified | 33.3% | meeting-intelligence-api | meeting-intelligence-local-agent | **Code implementation merged (25 Dec 2026):** API PR [#130](https://github.com/SaurabhT2/meeting-intelligence-api/pull/130), merge commit `2bebd0994b1aeba5a507fb75c8611ed9c98d6bb`, adds opt-in `nomic-embed-text-v2-moe` selection, consistent `search_document:` / `search_query:` prefixes across Ask, direct worker indexing and durable indexing, and stable model identity across resumable indexing jobs. Existing 768-dimensional vector storage is reused; no migration or cloud embedding provider is introduced. `MEETING_MULTILINGUAL_EMBEDDINGS_ENABLED` defaults to false, so current production behavior is unchanged. API CI run [51786038343](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51786038343) passed Ruff lint, Ruff format and Pytest. **Implementation remains Partial (75%)** because the 958 MB Ollama model has not yet been installed on the Local Agent and production deployment for this merge commit has not been confirmed. **Verification remains Partially verified (1/3 gates):** code/contract tests pass; Local Agent model availability and per-language retrieval evaluation for English, Hindi, Marathi and Hinglish remain open. The model supports ~100 languages, 768-dimensional default embeddings, a 512-token input limit and task prefixes ([Ollama model card](https://registry.ollama.com/library/nomic-embed-text-v2-moe)). Do not enable the feature flag or mark P3-10 complete until model installation, recall/citation benchmark and deployment verification pass. |
 | P3-11 | Real-time meeting Q&A | Deferred | Not assessed | Not verified | Not assessed | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | **Current-main scope confirmation (24 Dec 2026):** The approved tracker baseline still classifies real-time meeting Q&A as Deferred. Current Ask APIs operate on persisted meeting/transcript evidence and no live audio-stream Q&A route, in-progress transcript evidence subscription or real-time answer UX was found in the current six-repository main trees. **Keep Deferred / Not verified**; do not infer real-time support from live transcription. |
 | P3-12 | Ask while recording | Deferred | Not assessed | Not verified | Not assessed | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | **Current-main scope confirmation (24 Dec 2026):** The approved tracker baseline still classifies Ask while recording as Deferred. Current Ask/report surfaces require persisted meeting evidence; no active-recording context handoff, live transcript-to-Ask bridge or in-recording question UX was found in the current main trees. **Keep Deferred / Not verified** until a separate product decision and explicit live-recording data/consent design are approved. |
 | P3-13 | Detect unanswered questions | Implemented | Not assessed | Partially verified | Not assessed | meeting-intelligence-api | meeting-intelligence-web; meeting-intelligence-android; meeting-intelligence-ios | **Current-main implementation/test recheck (24 Dec 2026):** API `app/services/meeting_qa.py` prompts for unanswered questions with evidence references and validates at least one known evidence ID per finding; `tests/test_meeting_qa.py` includes `test_structured_unanswered_questions_and_contradictions_require_valid_evidence_ids` and malformed-field rejection. Android `AssistantReports.kt` parses unanswered questions and `AssistantWorkspace.kt` displays them with a source-check warning; Web Ask UI surfaces the analysis. API evaluation harness scores unanswered-question category precision/recall, but no reviewed current evaluation run was found. **Verification remains partially verified** pending adjudicated dataset and false-positive/false-negative review. |
@@ -561,8 +561,8 @@ Consent-based location, venue, meeting context, travel timeline and location dat
 | Code status | Feature count |
 |---|---:|
 | Implemented | 157 |
-| Partial | 8 |
-| Pending | 5 |
+| Partial | 9 |
+| Pending | 4 |
 | Deferred | 2 |
 | Not implemented | 1 |
 | **Total** | **173** |
@@ -574,8 +574,8 @@ These are code/inventory states, not a release-readiness score. The verification
 | Verification status | Feature count |
 |---|---:|
 | Verified | 2 |
-| Partially verified | 114 |
-| Not verified | 57 |
+| Partially verified | 115 |
+| Not verified | 56 |
 | **Total** | **173** |
 
 The verification bar is deliberately stricter than “PR merged” or “repository CI green.” Verified means current-main, feature-specific evidence exists at the layer the feature claims. A passing API unit test can support partial verification when client integration or acceptance remains open.
