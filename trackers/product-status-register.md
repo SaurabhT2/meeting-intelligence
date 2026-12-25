@@ -67,7 +67,7 @@ All **173 feature rows have now received an evidence refresh** against current-m
 
 **Follow-on 118-row cohort (the 173-row inventory excluding the original 55-row cohort):** 103 Implemented, 7 Partial, 5 Pending, 2 Deferred and 1 Not implemented. Verification: 2 Verified, 90 Partially verified and 26 Not verified. These counts are derived from the 118 corresponding feature rows; they are not a claim that 100 items are accepted.
 
-**Scenario traceability remains open:** `test-traceability.csv` contains 590 scenario records, but several descriptive fields contain unescaped commas. The earlier mapping/execution subtotals cannot be safely recomputed by naive comma splitting. Repair and validate this file with a standards-compliant CSV parser before publishing fresh scenario mapping or execution totals.
+**Scenario traceability was revalidated (25 Dec 2026) with an RFC 4180 CSV parser:** `test-traceability.csv` contains 590 records with exactly 18 columns each, zero blank or duplicate case IDs, and no malformed rows. Mapping: 159 `FILE_PATHS_PRESENT_ON_MAIN`, 19 `REMAP_REQUIRED`, 412 `NO_TEST_MAPPING`; automation status: 34 `AUTOMATED`, 144 `BEING_AUTOMATED`, 412 `NOT_AUTOMATED`; execution status: 163 rows with pass evidence, 10 pending, 5 acceptance scripts authored but not executed, and 412 `NOT_RUN`. The 163 pass-evidence rows may reference historical CI runs and are not equivalent to current-main CI or product acceptance. The earlier comma-counting warning was a parser limitation, not a defect in the CSV.
 
 ### Latest CI and deployment evidence — 25 December 2026
 
@@ -95,7 +95,7 @@ All **173 feature rows have now received an evidence refresh** against current-m
 
 - The current feature-row recount is **157 Implemented / 8 Partial / 5 Pending / 2 Deferred / 1 Not implemented (173 total)**. The 118-row follow-on cohort is **103 Implemented / 7 Partial / 5 Pending / 2 Deferred / 1 Not implemented**.
 - The detailed-row verification roll-up is **2 Verified / 114 Partially verified / 57 Not verified** (173 total); for the 118-row follow-on cohort it is **2 / 90 / 26**. These are row labels, not execution counts. Remaining verification work is driven by each row's unmet acceptance gates.
-- The 173 unique feature IDs have received an evidence refresh. The 590-scenario `test-traceability.csv` remains open for reconciliation: descriptive fields contain unescaped commas, so do not derive mapping or execution totals using naive comma splitting. Validate/repair the CSV with a standards-compliant parser before publishing fresh scenario counts.
+- The 173 unique feature IDs have received an evidence refresh. The 590-scenario `test-traceability.csv` has been validated with an RFC 4180 parser: 18 columns per row, no blank/duplicate IDs, and no malformed rows. Current mapping and execution evidence is summarized above; do not treat historical pass-evidence labels as current-main CI or product acceptance.
 - Next delivery pass: implement the approved, non-deferred product gaps in dependency order; preserve explicit deferrals and approval gates; update each feature row and scenario mapping only when code or execution evidence changes.
 
 
