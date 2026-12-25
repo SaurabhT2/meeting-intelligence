@@ -15,8 +15,8 @@ This is the **only authoritative product/feature status record**. The canonical 
 | Code status | Features |
 |---|---:|
 | Implemented | 157 |
-| Partial | 9 |
-| Pending | 4 |
+| Partial | 10 |
+| Pending | 3 |
 | Deferred | 2 |
 | Not implemented | 1 |
 | **Total** | **173** |
@@ -24,8 +24,8 @@ This is the **only authoritative product/feature status record**. The canonical 
 | Verification status | Features |
 |---|---:|
 | Verified | 2 |
-| Partially verified | 115 |
-| Not verified | 56 |
+| Partially verified | 116 |
+| Not verified | 55 |
 | **Total** | **173** |
 
 **Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
@@ -300,7 +300,7 @@ On-device/shared-GPU ASR, language handling, diarisation, transcript quality and
 | P2-11 | Custom vocabulary and jargon | Implemented | 100% | Partially verified | 66.7% | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | **Current-main implementation/test recheck (24 Dec 2026):** API `TranscriptionCreate.initial_prompt` accepts a bounded custom vocabulary/jargon prompt; Android `TranscribeScreen.kt`, iOS `WorkspaceStore.swift` and Web workspace profile expose custom vocabulary; Local Agent `worker/transcription_processor.py` passes the prompt into Faster-Whisper inference. The 2,000-character contract is present, but this pass did not find a current-main end-to-end test proving custom terms improve recognition on reference audio. Android CI [51606215413](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/51606215413), iOS CI [51606203054](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/51606203054), Web CI [51606189547](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/51606189547) and Local Agent CI [49196562490](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/49196562490) passed their automated gates. **Verification remains partially verified** pending language-specific vocabulary quality/accuracy evaluation. |
 | P2-12 | Language-specific model selection | Implemented | 100% | Partially verified | 50% | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | **Current-main implementation recheck (24 Dec 2026):** API `TranscriptionCreate` accepts a bounded requested model; Local Agent `worker/transcription_processor.py` validates it against `WHISPER_MODELS` and `worker/config.py` defines the configured default model. The current code supports explicit model selection and passes requested language separately to inference; this pass did not find a verified automatic language→model recommendation/selection matrix or per-language quality comparison. The prior accepted 7 December PR #25 baseline remains in place; Android/Local Agent CI passed, but no model-language benchmark was executed. **Verification remains 50%** pending documented language/model compatibility and quality acceptance. |
 | P2-13 | Alternative ASR adapters | Implemented | 100% | Partially verified | 75% | meeting-intelligence-local-agent | meeting-intelligence-api | **Current-main implementation/test recheck (24 Dec 2026):** Local Agent `worker/config.py` supports explicit `faster-whisper` or `whisper.cpp` provider selection; `worker/transcription_processor.py` retains Faster-Whisper as the default and `worker/whisper_cpp.py` provides the batch adapter. API `app/providers/whisper_cpp.py` exposes a local provider; `tests/test_whisper_cpp_provider.py` covers local execution, JSON normalization, explicit language/prompt and missing-model rejection. Local Agent CI [49196562490](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/49196562490) passed; The historical API failure in [51605804892](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51605804892) was fixed by PR [#118](https://github.com/SaurabhT2/meeting-intelligence-api/pull/118); latest API main CI [51598830465](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51598830465) passed. `worker/config.py` explicitly disallows whisper.cpp for live transcription. **Verification remains partially verified** pending real audio comparison/quality acceptance for both adapters and confirmation of the live-path boundary. |
-| P2-14 | Transcript translation | Pending | 0% | Not verified | 0% | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web | **Current-main absence recheck (24 Dec 2026):** Current API, Android, iOS, Web and Local Agent main trees contain no translation job/API contract, translation persistence model or transcript-translation client workflow. Existing language detection and output-language selection for meeting notes are not transcript translation. No translation tests or acceptance artifact were found. **Keep Pending / Not verified**; do not count multilingual ASR or notes output-language support as translation implementation. |
+| P2-14 | Transcript translation | Partial | 50% | Partially verified | 33.3% | meeting-intelligence-api | meeting-intelligence-android; meeting-intelligence-ios; meeting-intelligence-web; meeting-intelligence-local-agent | **Backend implementation merged (25 Dec 2026):** API PR [#131](https://github.com/SaurabhT2/meeting-intelligence-api/pull/131), merge commit `485949437eb8686cd6a0f6092803e6703d398d98`, adds authenticated create/poll translation APIs, 21 target languages, bounded segment batching, strict output-index validation, source SHA-256 integrity checks and separate owner-scoped translation persistence. Uses the existing Ollama Local Agent queue and `MEETING_NOTES_MODEL` (default `qwen2.5:7b`); no cloud translation provider is used. Original transcript content is not modified; translated segments retain source text, timestamps and speaker metadata. The migration links inference jobs to their source transcript so source expiry/deletion cascades queued prompts and translation artifacts. API CI [51793253016](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51793253016): Ruff lint/format and 981 tests passed; local Supabase migration, owner-isolation and transcript-retention acceptance passed. **Implementation remains Partial (50%)**: production migration/API deployment and Web/Android/iOS translation UX are not yet delivered. **Verification remains Partially verified (33.3%, 1/3 gates):** API/unit and local database acceptance passed; production authenticated E2E and actual Local Agent English→Hindi/Marathi language-quality evaluation remain open. Do not mark complete until client workflows and real Local Agent acceptance pass. |
 | P2-15 | Word-level timestamps and confidence | Implemented | 100% | Partially verified | 66.7% | meeting-intelligence-api | meeting-intelligence-android | **Current-main implementation/test recheck (24 Dec 2026):** API transcript schemas persist word-level start/end timestamps and optional probability; Local Agent `transcription/transcription_engine.py` requests `word_timestamps=True`; Android `SpeakerTranscript.kt` preserves word timing/confidence through speaker-turn merging and renders word-level intervals. `SpeakerTranscriptTest.kt` covers timing/confidence preservation, malformed rows and confidence clamping. Android unit/build CI [51606215413](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/51606215413) and Local Agent CI [49196562490](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/49196562490) passed; API general Pytest remains failed on a separate Ask test in [51605804892](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51605804892). **Verification remains partially verified** pending reference-audio timestamp/confidence accuracy evaluation and cross-client display acceptance. |
 | P2-16 | Noise reduction and audio-quality checks | Pending | 0% | Not verified | 0% | meeting-intelligence-api | meeting-intelligence-android | **Current-main absence recheck (24 Dec 2026):** Android `AudioAnalysis.kt` implements waveform peaks and silence detection for playback, but no denoising/noise-suppression stage, microphone/input-quality classifier or recording-quality report was found in the current six-repository main trees. No noise-reduction benchmark or device acceptance test exists. **Keep Pending / Not verified**; waveform and silence detection are adjacent playback features, not noise reduction or recording-quality assessment. |
 | P2-38 | Default-on shared-GPU diarization | Pending | Not assessed | Not verified | Not assessed | meeting-intelligence-api | meeting-intelligence-local-agent | **Current-main default-state recheck (24 Dec 2026):** API `app/core/config.py` sets `diarization_enabled: bool = False`; `app/worker/diarization.py` describes pyannote as optional and requires configured model/token/device. API and Local Agent diarization code/tests exist, but there is no approved real-audio diarization accuracy benchmark or evidence supporting default activation. **Keep Pending / Not verified**; do not enable by default until quality, consent, resource cost and failure-mode acceptance are complete. |
@@ -561,8 +561,8 @@ Consent-based location, venue, meeting context, travel timeline and location dat
 | Code status | Feature count |
 |---|---:|
 | Implemented | 157 |
-| Partial | 9 |
-| Pending | 4 |
+| Partial | 10 |
+| Pending | 3 |
 | Deferred | 2 |
 | Not implemented | 1 |
 | **Total** | **173** |
@@ -574,8 +574,8 @@ These are code/inventory states, not a release-readiness score. The verification
 | Verification status | Feature count |
 |---|---:|
 | Verified | 2 |
-| Partially verified | 115 |
-| Not verified | 56 |
+| Partially verified | 116 |
+| Not verified | 55 |
 | **Total** | **173** |
 
 The verification bar is deliberately stricter than “PR merged” or “repository CI green.” Verified means current-main, feature-specific evidence exists at the layer the feature claims. A passing API unit test can support partial verification when client integration or acceptance remains open.
