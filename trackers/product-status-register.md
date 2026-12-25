@@ -39,7 +39,7 @@ This section records the repository-head, CI and scenario-traceability reconcili
 
 | Repository | Current `main` HEAD | Remote branch state |
 |---|---|---|
-| [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | Latest tracker reconciliation commit on `main` (see repository history) | `main` only |
+| [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | `98552053229e6ead695de45d0b0cb7e0bd1e85eb` | `main` + `docs/p2-31-completion-reconciliation` (this PR) |
 | [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `6d327ea178cf7ece7586ba3b2dd4167a5e4fc4f1` | `main` + merged P2-31 source branch (cleanup pending) |
 | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `a21785628d8c72c5687e6cfaa617f892dacaaad9` | `main` + `feat/pubsub-85-percent-quota-guardrails` + merged P2-31 source branches (cleanup pending) |
 | [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `b271cb0676ecc26e25644f328200c36e3ad32fcd` | `main` + merged P2-31 source branch (cleanup pending) |
