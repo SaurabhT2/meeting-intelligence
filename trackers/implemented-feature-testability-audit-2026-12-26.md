@@ -246,3 +246,13 @@ The API PR #136's **Supabase local Phase 0 security acceptance** job has now com
 Every listed step, migration setup and cleanup step reported `success`. This is fresh CI execution evidence from the audit PR head. It is still not permission to mark every related feature Verified: the catalogue-to-feature mapping defects identified above must be corrected first, and each acceptance script's scope must match the feature.
 
 The separate **P6 location acceptance** job is still in progress. The P0-03 two-hour signed-upload expiry soak remains skipped because it is a manual-dispatch-only workflow.
+
+
+### Current execution queue snapshot
+
+At the latest poll:
+- API P6 location job is still running at `Start local Supabase`; migration and transactional Phase 6/venue tests have not started yet.
+- Web Playwright browser acceptance has started. It successfully created the isolated Supabase database, applied migrations, provisioned synthetic owner identities and is installing API dependencies before launching the API and browser tests.
+- Android hosted build has completed SDK/NDK/CMake installation and is executing `./gradlew testDebugUnitTest`. Lint, APK assembly and alignment checks are queued behind it.
+
+No feature-level status was promoted to Verified as a result of these suite runs. The report records execution evidence only.
