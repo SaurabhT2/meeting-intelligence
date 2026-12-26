@@ -130,3 +130,28 @@ The latest Web run (#375) passed its isolated Supabase + API + authenticated Pla
 - A test method that verifies a client-side invariant is only partial evidence for an end-to-end scenario that includes network, backend persistence, OS lifecycle, real provider authorization or physical capture.
 - No tests were dispatched or rerun in this pass. The GitHub integration exposes rerun actions for failed jobs, but the inspected jobs were passing or queued; no failed job was eligible for a targeted rerun. A general workflow-dispatch action was not available in the discovered GitHub actions.
 - This section is a first batch of method-level verification, not yet a completed 106-feature method audit. The inventory and formal traceability remain unchanged until each scenario-to-method relationship is validated.
+
+
+## 10. Cohort-wide autonomy feasibility — scenario-level recount
+
+Recomputed directly from the 407 traceability rows whose feature IDs are in the 106-feature Implemented cohort:
+
+| Scenario feasibility classification | Cases | Interpretation |
+|---|---:|---|
+| `AUTOMATABLE` | 317 | No special device/provider/golden-data classification is recorded; can generally be exercised in a normal test harness. |
+| Environment/device/integration/evaluation gated | 73 | Automatable, but requires one of device/emulator/device farm, non-production DB, authenticated API, backend integration, golden data/evaluation harness or a similar controlled environment. |
+| `AUTOMATABLE_WITH_HUMAN_SIGNOFF` | 4 | Automation can prepare evidence, but a human decision/sign-off remains part of acceptance. |
+| Blocked by missing feature/consent/context contract | 13 | The implementation/contract dependency must be resolved before a meaningful test can be authored or executed. |
+| **Total** | **407** | |
+
+Thus **390 of 407 scenarios are classified as automatable in principle** (317 ordinary-harness + 73 controlled-environment cases). This is a feasibility count, not a count of tests already implemented, currently runnable, or passed. Only 28 scenarios carry the formal `AUTOMATED` label; 95 are `BEING_AUTOMATED`; 284 are `NOT_AUTOMATED`.
+
+At feature level, the inventory classifies:
+- **93/106** as automatable with an environment or harness.
+- **10/106** as blocked by a dependency/contract.
+- **1/106** as requiring human sign-off.
+- **2/106** as having no scenario catalogue rows.
+
+The current-main path-mapping counts remain: 5 fully mapped features, 41 partially mapped, 56 with no test-path mapping, 2 requiring path remap, and 2 with no scenario cases. The 56 + 2 mapping gaps correspond to 58 features with no usable current-main path mapping. Do not interpret "no test-path mapping" as "no tests exist": source discovery found candidates for many of these.
+
+The 84 blank preferred-layer values in the 407-row catalogue are a metadata quality gap. They should be populated before using preferred-layer data to allocate device, API, UI, worker or evaluation acceptance work.
