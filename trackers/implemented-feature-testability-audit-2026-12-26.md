@@ -256,3 +256,23 @@ At the latest poll:
 - Android hosted build has completed SDK/NDK/CMake installation and is executing `./gradlew testDebugUnitTest`. Lint, APK assembly and alignment checks are queued behind it.
 
 No feature-level status was promoted to Verified as a result of these suite runs. The report records execution evidence only.
+
+
+### Final fresh CI results — 26 Dec 2026
+
+All four hosted repository CI campaigns have now completed. These runs were triggered by documentation-only audit PRs; no application code or workflow configuration was changed.
+
+| Repository / run | Completed jobs and result |
+|---|---|
+| API [#51967458745](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51967458745) | Quality and tests **success** (Ruff lint, Ruff format, Pytest); Supabase local Phase 0 security acceptance **success**; Supabase local Phase 6 location/venue acceptance **success**. |
+| Web [#51967463719](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/51967463719) | Lint, TypeScript, production build **success**; isolated Supabase + local API + authenticated Playwright browser acceptance **success**. |
+| Local Agent [#51967468228](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/51967468228) | Unit tests, Ruff and Windows launcher parse **success**. |
+| Android [#51967677143](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/51967677143) | Hosted Gradle unit tests, lint, debug APK assembly, 16 KB native-library alignment and artifact upload **success**. Separate self-hosted `emulator-acceptance` job **skipped** by PR-trigger conditions. |
+
+API's separate `Web browser functional acceptance` job was skipped on the API PR event; the Web PR's authenticated Playwright acceptance did run and pass. The API `P0-03 local Supabase two-hour signed-upload expiry acceptance` job was skipped because it is manual-dispatch-only and the available GitHub action integration does not expose workflow dispatch. The two-hour expiry soak therefore remains unexecuted.
+
+**What this proves:** fresh hosted test evidence now exists for all four actively tested repositories, including API unit/integration and database acceptance, authenticated browser acceptance, Local Agent unit tests, and Android hosted unit/build gates.
+
+**What this does not prove:** all 106 Implemented features are accepted. Test-to-feature semantic mapping remains incomplete; several catalogue associations are demonstrably wrong; real Google tenant consent/provider behavior, physical-device/emulator lifecycle, GPU/model-quality golden-corpus evaluation, production storage/provider configuration, and human sign-offs remain separate gates. No feature status in the canonical register or traceability catalogue has been changed by these CI results.
+
+The documentation-only PRs remain unmerged and are not product changes. Close them after preserving the run links; do not merge them.
