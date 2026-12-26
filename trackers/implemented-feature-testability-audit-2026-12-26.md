@@ -206,3 +206,13 @@ API PR CI also started the isolated local Supabase Phase 0 security acceptance j
 - The API PR CI intentionally skips its browser acceptance job on this event; use the existing Web CI's PR workflow and prior API main browser run as separate evidence, without conflating them.
 - These audit PRs are documentation-only CI triggers. They are not product implementation changes and must remain unmerged; close them after evidence collection.
 
+
+
+### Fresh PR CI completion update
+
+Follow-up inspection confirms:
+- **API #136:** `Quality and tests` completed successfully. Pytest, Ruff lint and Ruff format all passed. The isolated Supabase Phase 0 acceptance job remains in progress at local Supabase startup; the P6 location acceptance job remains pending.
+- **Web #70:** lint, TypeScript and production build all completed successfully. The job completed successfully.
+- **Local Agent #10:** unit tests, Ruff and Windows launcher parse all completed successfully. The job completed successfully.
+
+These are newly executed results on the documentation-only audit PR heads, not inherited historical results. API DB acceptance is not yet complete; API browser acceptance and P0-03 expiry soak are skipped on this PR event. Android emulator/device acceptance remains outside this PR-triggerable path.
