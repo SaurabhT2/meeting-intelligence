@@ -300,3 +300,10 @@ A test-only branch and draft PR were created:
 The new tests cover unauthenticated access, JSON-RPC initialize/version/capabilities, tool discovery/schema, authenticated owner scoping for memory search, too-short query rejection, evidence/idempotency requirements, pending-approval proposal behavior without execution, unknown method/tool errors and initialized notification acknowledgment. The test suite uses dependency overrides and fakes; it does not contact a real MCP client or production database.
 
 At the latest poll, API quality/test job was installing dependencies; Ruff and Pytest had not yet started. Supabase Phase 0 and P6 jobs were queued/pending. Browser acceptance and P0-03 expiry soak were skipped on the API PR event. Do not mark P5-21 automated or verified until the dedicated test job completes successfully and the tests are inspected for assertion relevance. PR #137 is a test-only draft and must not be merged without review.
+
+
+### P5-21 MCP test campaign — first rerun result
+
+The first CI attempt (#51968876002) stopped at the Ruff format check before Pytest because the new test file needed formatting. Ruff lint passed; the failure was formatting-only. The file was corrected and pushed to PR #137. On the corrected head, fresh run [#51968998091](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51968998091) passed Ruff lint, Ruff format and the complete Pytest suite: **990 passed, 3 warnings**. This includes the new MCP API tests.
+
+The separate Phase 0 local Supabase job was still in local Supabase startup at the latest poll; P6 location acceptance was pending. Browser acceptance and P0-03 two-hour expiry soak were skipped on this API PR event. Therefore the dedicated MCP test code has passed API CI, while the complete workflow run and database acceptance gates are not yet complete.
