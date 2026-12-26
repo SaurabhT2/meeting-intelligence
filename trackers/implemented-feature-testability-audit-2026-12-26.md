@@ -56,6 +56,9 @@ The initial traceability file under-mapped tests. A direct current-main tree and
 - **100 of 106** implemented features now have at least one traceability or source-discovered test/validator path.
 - **6** still have no candidate path in this first source-discovery pass: P1-35, P0-16, P1-33, P1-22, P2-30, P5-21.
 - **70** feature rows received additional source-discovered test candidates in this pass.
+- **98 of 106** have at least one candidate test file in API, Android, Local Agent or Web repositories whose latest inspected CI suite passed. This means autonomous unit/API/browser rerun is plausible for at least part of those features; it is not full acceptance coverage.
+- One additional feature (P0-22) has an iOS static security validator in a passing iOS CI run; one (P0-21) has a central parity-calculator test file, but no current central CI run was found for it.
+- **0 of 106** currently have every catalogue scenario labelled `AUTOMATED`; 28 scenario rows are `AUTOMATED`, 95 are `BEING_AUTOMATED`, and 284 are `NOT_AUTOMATED`.
 - These are candidate mappings, not a claim that every acceptance scenario is covered. Some tests exercise only supporting logic or contracts; they still need a scenario-by-scenario relevance review.
 
 The source discovery inspected current-main test trees and files in API, Android, Web and Local Agent, plus iOS static validation scripts. The API tree contains dedicated tests for worker scheduling, notes generation/templates, transcription providers, privacy/retention, grounded Q&A, Executive Insights, workflows, webhooks and locations. Android includes recording, audio clips, search filters, transcript export, reports, reminders and location unit tests. Web includes authenticated Phase 4, Phase 5 and Phase 6 browser suites. Local Agent includes Whisper, live-chunk, diarization, Ollama and queue-worker tests.
