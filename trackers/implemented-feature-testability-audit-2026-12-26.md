@@ -307,3 +307,18 @@ At the latest poll, API quality/test job was installing dependencies; Ruff and P
 The first CI attempt (#51968876002) stopped at the Ruff format check before Pytest because the new test file needed formatting. Ruff lint passed; the failure was formatting-only. The file was corrected and pushed to PR #137. On the corrected head, fresh run [#51968998091](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51968998091) passed Ruff lint, Ruff format and the complete Pytest suite: **990 passed, 3 warnings**. This includes the new MCP API tests.
 
 The separate Phase 0 local Supabase job was still in local Supabase startup at the latest poll; P6 location acceptance was pending. Browser acceptance and P0-03 two-hour expiry soak were skipped on this API PR event. Therefore the dedicated MCP test code has passed API CI, while the complete workflow run and database acceptance gates are not yet complete.
+
+
+### P5-21 MCP test campaign — expanded final snapshot
+
+Fresh API PR CI [#51968998091](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51968998091) now confirms:
+- Quality and tests: **success**.
+- Ruff lint: **success**.
+- Ruff format: **success**.
+- Pytest: **990 passed, 3 warnings**.
+- Isolated Supabase Phase 0 security acceptance: **success**, including all named acceptance scripts and cleanup.
+- Isolated Supabase Phase 6 location acceptance: **in progress**; Supabase startup/retry step was active at the latest poll, with migrations and transactional location/venue tests pending.
+- API PR browser acceptance: skipped by trigger conditions.
+- P0-03 two-hour signed-upload expiry soak: skipped; manual-dispatch-only.
+
+The P5-21 test addition is passing in the full API Pytest suite, including the owner-isolation and approval-gating assertions. It remains a draft, test-only PR (#137), unmerged. Keep P5-21 verification Not verified until protocol interoperability/security acceptance is added; do not promote catalogue automation labels before canonical scenario rows are corrected and reviewed.
