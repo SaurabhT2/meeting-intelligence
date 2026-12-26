@@ -224,3 +224,25 @@ These are newly executed results on the documentation-only audit PR heads, not i
 - Fresh Android CI run [#51967677143](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/51967677143) started on the PR head.
 - The hosted `build` job (Gradle unit tests, lint, APK assembly and 16 KB alignment) was in progress at last inspection.
 - The self-hosted emulator-acceptance job is intentionally not triggered by this PR because the workflow restricts it to owner-controlled push branches. It remains a separate device gate.
+
+
+### API isolated Supabase acceptance completed
+
+The API PR #136's **Supabase local Phase 0 security acceptance** job has now completed successfully. The job started an isolated Supabase stack, applied migrations, seeded synthetic identities, provisioned the private local audio bucket, and successfully ran all of the following named acceptance steps:
+
+- Phase 0 live-transcription security
+- Meeting Capture transcript ingestion
+- Google Workspace event ingress
+- P2-27 terminal job notifications
+- P2-31 account export and deletion
+- P1-28 comprehensive security
+- Signed-upload URL contract
+- Phase 5 workflow control-plane
+- P5-18 commitment carry-forward
+- P5-14 Gmail delivery reconciliation
+- Local Agent inference queue
+- P2-14 transcript translation owner/retention
+
+Every listed step, migration setup and cleanup step reported `success`. This is fresh CI execution evidence from the audit PR head. It is still not permission to mark every related feature Verified: the catalogue-to-feature mapping defects identified above must be corrected first, and each acceptance script's scope must match the feature.
+
+The separate **P6 location acceptance** job is still in progress. The P0-03 two-hour signed-upload expiry soak remains skipped because it is a manual-dispatch-only workflow.
