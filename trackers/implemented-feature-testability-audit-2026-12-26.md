@@ -180,3 +180,29 @@ The P5 rows also refer to workflow/approval API contracts on a draft branch and 
 5. Resolve P5 approval/consent dependencies and P6 Android/device/RLS gates with explicit owners and runnable acceptance jobs.
 
 This remediation list is audit output only. The canonical traceability CSV and product status register have not been changed.
+
+
+## 12. Fresh execution campaign — 26 Dec 2026
+
+To move beyond historical CI evidence, documentation-only audit branches and draft PRs were created. No application code or workflow definitions were changed. These PRs exist solely to invoke each repository's existing pull-request CI; do not merge them.
+
+| Repository | Audit PR | Workflow run | Current result at inspection |
+|---|---|---|---|
+| API | [#136](https://github.com/SaurabhT2/meeting-intelligence-api/pull/136) | [CI #51967458745](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51967458745) | Quality/tests passed, including Ruff lint, Ruff format, Pytest. Supabase Phase 0 security acceptance still running; P6 location acceptance pending. Browser acceptance and P0-03 two-hour expiry job skipped on PR trigger. |
+| Web | [#70](https://github.com/SaurabhT2/meeting-intelligence-web/pull/70) | [Web CI #51967463719](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/51967463719) | ESLint and TypeScript passed; production build still running at last inspection. Browser acceptance is not present in the PR job list; prior main run #375 remains evidence for the authenticated Playwright suite. |
+| Local Agent | [#10](https://github.com/SaurabhT2/meeting-intelligence-local-agent/pull/10) | [Python checks #51967468228](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/51967468228) | Full unit test step passed, Ruff passed, Windows PowerShell launcher parse passed; job completed successfully. |
+
+Fresh execution evidence now exists for:
+- API: Pytest + lint + format on the audit PR head.
+- Local Agent: unit tests + Ruff + Windows launcher parse on the audit PR head.
+- Web: lint + typecheck passed; build was still in progress at last inspection.
+
+API PR CI also started the isolated local Supabase Phase 0 security acceptance job. At last inspection it was still running the local Supabase startup step; migrations, synthetic identities, audio bucket provisioning and individual acceptance scripts had not yet completed. P6 location acceptance was queued behind it. Do not count those gates as passed until job completion is fetched.
+
+### Deliberate execution limitations
+
+- The P0-03 signed-upload expiry soak workflow has `workflow_dispatch` only. The GitHub integration available for this audit is read-oriented for workflow definitions and does not expose a workflow-dispatch action. Its job was skipped on PR CI, so the actual two-hour expiry test remains unexecuted.
+- Android's emulator acceptance is restricted by workflow conditions to owner-controlled push branches/self-hosted runner. The current PR trigger cannot execute that job. The prior main run's emulator job remains queued. Do not count emulator/device acceptance as passed.
+- The API PR CI intentionally skips its browser acceptance job on this event; use the existing Web CI's PR workflow and prior API main browser run as separate evidence, without conflating them.
+- These audit PRs are documentation-only CI triggers. They are not product implementation changes and must remain unmerged; close them after evidence collection.
+
