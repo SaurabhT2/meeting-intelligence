@@ -155,3 +155,28 @@ At feature level, the inventory classifies:
 The current-main path-mapping counts remain: 5 fully mapped features, 41 partially mapped, 56 with no test-path mapping, 2 requiring path remap, and 2 with no scenario cases. The 56 + 2 mapping gaps correspond to 58 features with no usable current-main path mapping. Do not interpret "no test-path mapping" as "no tests exist": source discovery found candidates for many of these.
 
 The 84 blank preferred-layer values in the 407-row catalogue are a metadata quality gap. They should be populated before using preferred-layer data to allocate device, API, UI, worker or evaluation acceptance work.
+
+
+## 11. High-priority traceability defects found during blocker review
+
+The scenario rows for some feature IDs appear semantically inconsistent with the feature register. Examples from the current traceability CSV:
+
+- **P5-14 — Email integration:** its catalogue scenarios describe an agent requesting out-of-scope tools and requesting write scope under read-only permission. Those are tool authorization/approval scenarios, not email integration acceptance.
+- **P5-20 — Webhooks and external API:** its scenarios describe changing an approval policy and handling an approval created under an old policy version. These do not directly validate webhook delivery or external API behavior.
+- **P5-21 — MCP server:** its only scenario is exhausting an agent quota. That does not establish MCP protocol/server behavior.
+- **P6-08 — Location-aware briefing and conference/offsite mode:** the listed scenarios describe deleting location history and deleting a contextual record, not generating a location-aware briefing.
+- **P6-10 — Export and delete location metadata independently:** its scenarios describe feature-flag disabled behavior, OS-level permission revocation, network traffic, sampling frequency and TalkBack. These do not directly validate independent export/deletion.
+
+These are not merely missing test methods: the scenario-to-feature association itself needs correction. Do not use these rows as evidence that the named feature is covered. Reconcile the canonical feature IDs, catalogue group names and scenario descriptions before updating formal automation labels.
+
+The P5 rows also refer to workflow/approval API contracts on a draft branch and an Android approval/execute client that is not integrated. P6 rows contain a mixture of current-main API/DB evidence and outstanding Android emulator/RLS/source-revocation acceptance. Those must be split into precise implementation, test-environment and acceptance gates rather than treated as a single blocked feature.
+
+### Immediate remediation order
+
+1. Correct scenario-to-feature associations for P5-14, P5-20, P5-21, P6-08 and P6-10 before counting their mapped tests.
+2. Add feature-specific scenario catalogues for P3-13 and P3-14.
+3. Add tests for P1-22, P1-33, P1-35 and P2-30; inspect P5-21 implementation/contract before authoring MCP tests.
+4. Obtain the human Phase 0 decision/sign-off for P0-16 and attach the evidence.
+5. Resolve P5 approval/consent dependencies and P6 Android/device/RLS gates with explicit owners and runnable acceptance jobs.
+
+This remediation list is audit output only. The canonical traceability CSV and product status register have not been changed.
