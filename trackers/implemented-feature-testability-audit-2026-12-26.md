@@ -85,3 +85,48 @@ Repository-wide CI is supporting evidence only. It does not prove that every one
 - **Scenario gap:** feature has no scenario row; create feature-specific acceptance cases before claiming testability.
 
 No feature is marked accepted by this inventory. This is an initial mapping baseline; current CI runs and live external acceptance must be tied back to each feature row before changing verification status.
+
+
+## 7. Method-level verification pass — first batch
+
+The first method-level batch inspected the actual current-main source, not only tracker strings. These files and methods were confirmed to exist:
+
+| Repository / file | Confirmed method-level evidence | What it actually proves |
+|---|---|---|
+| API `tests/test_transcription_jobs.py` | `test_idempotency_key_returns_original_job_for_same_owner`, `test_job_is_not_visible_to_another_owner`, `test_job_response_exposes_stable_progress_contract` | Job idempotency, owner isolation and response contract; not end-to-end mobile retry. |
+| API `tests/test_worker.py` | `test_worker_completes_successful_job`, `test_worker_records_retryable_failure`, `test_worker_renews_lease_during_processing` | Worker success/retry/lease behavior with test doubles; not real GPU processing or worker outage recovery. |
+| API `tests/test_worker_heartbeat_repository.py` | `test_get_status_marks_fresh_heartbeat_online`, `test_get_status_marks_stale_heartbeat_offline` | Heartbeat freshness classification. |
+| API `tests/test_supabase_job_repository.py` | `test_claim_maps_worker_lease_metadata`, `test_renew_lease_requires_current_worker_ownership`, `test_upload_idempotency_key_reuse_with_different_metadata_is_rejected` | Repository-level lease fencing and idempotency metadata. |
+| API `tests/test_live_chunk_worker.py` | `test_live_worker_offsets_segment_and_word_timestamps`, `test_live_worker_records_retryable_processing_error`, `test_live_worker_does_not_commit_after_lease_renewal_fails` | Worker chunk processing/timestamps/retry and lease fencing; not client-to-server chunk delivery. |
+| API `tests/test_library_api.py` | photo attachment owner-scope, corrupt-path, signing-failure and short-lived audio URL tests | API authorization and storage URL contracts; not full external bucket policy proof. |
+| Android `LiveChunksTest.kt` | `chunkStartsAreTheSumOfEarlierDurations`, `everyFrameLandsInExactlyOneChunk`, `finishKeepsAUsableTailAndDropsAScrap` | Local chunk framing invariants only. |
+| Android `SyncCoordinatorRetryTest.kt` | `sessionStillClosingIsRetryableAndMarkerRemainsPending`, `transientOfflineSyncFailureKeepsTranscriptPendingForRetry` | Client retry state transitions with test doubles; not process death/network handoff on a physical device. |
+| Android `RecordingRecoveryStoreTest.kt` | `interruptedRecordingSurvivesStoreRecreationAndIsConsumedOnce`, `missingOrEmptyAudioIsNotOfferedForRecovery` | Durable recovery-marker logic; not OS-level process-kill behavior. |
+| Local Agent `tests/test_live_chunks.py` | ordered queue/context, retryable inference errors, permanent chunk failures, authenticated broker preflight | Local worker orchestration and preflight contracts. |
+| Local Agent `tests/test_processors.py` | `test_transcription_requests_and_preserves_word_timestamps`, Whisper CLI parsing and unconfigured-model rejection | Processor contract and timestamp preservation; not model-quality acceptance on a golden corpus. |
+| Local Agent `tests/test_diarization.py` | audio resampling/loading, token preflight, word timing/confidence, graceful diarization failure | Diarization integration boundaries; GPU/model quality and speaker-attribution accuracy still need controlled dataset evaluation. |
+| Web `e2e/phase5-google-workspace.spec.ts` | OAuth connect, connected-account credential non-disclosure, owner-scoped sync status/manual sync | Browser flow against CI fixtures; does not establish a real Google tenant consent and production sync. |
+| Web `e2e/phase6-location.spec.ts` | venue application/external map handoff and conference/offsite briefing grouping | Browser-level location feature flows against test data. |
+
+The Android `RecordingLifecycleTest.kt` path recorded in the earlier source-discovery inventory returned 404 on the current-main fetch. It is therefore **not counted as verified method evidence** in this batch; the path/mapping needs reconciliation. Other fetched test files above returned current-main blob SHAs successfully.
+
+## 8. CI job-level evidence and execution boundaries
+
+The latest inspected API run (#1576) was inspected at job/step level:
+- `Quality and tests`: passed, including Ruff and Pytest.
+- `Web browser functional acceptance`: passed.
+- `Supabase local location acceptance (P6)`: passed, including migrations, synthetic identities and transactional location/venue acceptance.
+- `Supabase local Phase 0 security acceptance`: passed, including the Phase 0 live-transcription security acceptance, Meeting Capture ingestion, Google Workspace ingress, P1-28 security, P2-14 translation and other listed acceptance scripts.
+- `P0-03 local Supabase two-hour signed-upload expiry acceptance`: skipped. This is a concrete acceptance gap; it must not be inferred as passed from the overall workflow's green conclusion.
+
+The latest Android run (#388) has a passed build/unit-test job, but the separate `emulator-acceptance` job was still **queued** when inspected. Therefore, device/emulator acceptance is not yet evidenced by that run.
+
+The latest Web run (#375) passed its isolated Supabase + API + authenticated Playwright browser-acceptance job. The Local Agent run (#142) passed its unit-test/Ruff/Windows-launcher-parse job. These are suite-level signals; each scenario still needs an exact method and execution-layer match.
+
+## 9. Operational conclusion from this batch
+
+- The API, Web and Local Agent have runnable CI test infrastructure for substantial portions of their features.
+- Android JVM/unit coverage is present, but the emulator job is a separate gate and was queued in the inspected run.
+- A test method that verifies a client-side invariant is only partial evidence for an end-to-end scenario that includes network, backend persistence, OS lifecycle, real provider authorization or physical capture.
+- No tests were dispatched or rerun in this pass. The GitHub integration exposes rerun actions for failed jobs, but the inspected jobs were passing or queued; no failed job was eligible for a targeted rerun. A general workflow-dispatch action was not available in the discovered GitHub actions.
+- This section is a first batch of method-level verification, not yet a completed 106-feature method audit. The inventory and formal traceability remain unchanged until each scenario-to-method relationship is validated.
