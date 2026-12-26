@@ -49,7 +49,18 @@ At feature level:
 
 Automation feasibility is a separate field. Most cases are classified as automatable, but that does not mean the test exists, is mapped to main, or has been run. The CSV includes each feature's detailed feasibility categories, test paths, methods and case IDs.
 
-## 4. Latest inspected repository CI baseline
+## 4. Source-code test discovery pass
+
+The initial traceability file under-mapped tests. A direct current-main tree and test-source inspection found additional candidate test files beyond the traceability mappings. The updated CSV now records those paths separately from the formal scenario-to-test mapping.
+
+- **100 of 106** implemented features now have at least one traceability or source-discovered test/validator path.
+- **6** still have no candidate path in this first source-discovery pass: P1-35, P0-16, P1-33, P1-22, P2-30, P5-21.
+- **70** feature rows received additional source-discovered test candidates in this pass.
+- These are candidate mappings, not a claim that every acceptance scenario is covered. Some tests exercise only supporting logic or contracts; they still need a scenario-by-scenario relevance review.
+
+The source discovery inspected current-main test trees and files in API, Android, Web and Local Agent, plus iOS static validation scripts. The API tree contains dedicated tests for worker scheduling, notes generation/templates, transcription providers, privacy/retention, grounded Q&A, Executive Insights, workflows, webhooks and locations. Android includes recording, audio clips, search filters, transcript export, reports, reminders and location unit tests. Web includes authenticated Phase 4, Phase 5 and Phase 6 browser suites. Local Agent includes Whisper, live-chunk, diarization, Ollama and queue-worker tests.
+
+## 5. Latest inspected repository CI baseline
 
 | Repository | Main SHA | Latest inspected run | Result |
 |---|---|---|---|
@@ -62,7 +73,7 @@ Automation feasibility is a separate field. Most cases are classified as automat
 
 Repository-wide CI is supporting evidence only. It does not prove that every one of the 106 features has feature-specific acceptance coverage.
 
-## 5. Classification rules for the next audit pass
+## 6. Classification rules for the next audit pass
 
 - **Autonomous rerun candidate:** current-main test path exists and the test can run in CI/local test infrastructure without a user/device/provider action.
 - **Environment-gated autonomous:** test is automatable but needs a disposable non-production DB, authenticated test identity, GPU/Local Agent, golden dataset or device farm.
