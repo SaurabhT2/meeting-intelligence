@@ -26,9 +26,9 @@ The 590-row traceability CSV maps cases to feature IDs through the `case_id` pre
 
 | Mapping status | Scenario cases |
 |---|---:|
-| Test file paths present on current main | 0 |
-| Remap required | 0 |
-| No test mapping | 0 |
+| Test file paths present on current main | 104 |
+| Remap required | 19 |
+| No test mapping | 284 |
 | **Total** | **407** |
 
 At feature level:
@@ -42,9 +42,9 @@ At feature level:
 
 | Scenario automation label | Cases |
 |---|---:|
-| Automated | 0 |
-| Being automated | 0 |
-| Not automated | 0 |
+| Automated | 28 |
+| Being automated | 95 |
+| Not automated | 284 |
 | **Total** | **407** |
 
 Automation feasibility is a separate field. Most cases are classified as automatable, but that does not mean the test exists, is mapped to main, or has been run. The CSV includes each feature's detailed feasibility categories, test paths, methods and case IDs.
