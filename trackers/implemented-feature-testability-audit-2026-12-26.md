@@ -276,3 +276,27 @@ API's separate `Web browser functional acceptance` job was skipped on the API PR
 **What this does not prove:** all 106 Implemented features are accepted. Test-to-feature semantic mapping remains incomplete; several catalogue associations are demonstrably wrong; real Google tenant consent/provider behavior, physical-device/emulator lifecycle, GPU/model-quality golden-corpus evaluation, production storage/provider configuration, and human sign-offs remain separate gates. No feature status in the canonical register or traceability catalogue has been changed by these CI results.
 
 The documentation-only PRs remain unmerged and are not product changes. Close them after preserving the run links; do not merge them.
+
+
+## 13. Traceability remediation and MCP test-gap closure work
+
+A source-level review confirmed semantic mismatches between five feature descriptions and their scenario rows: P5-14 (Gmail integration vs tool permissions), P5-20 (webhooks vs approval-policy versioning), P5-21 (MCP server vs quota exhaustion), P6-08 (location-aware briefing vs location deletion), and P6-10 (independent location export/delete vs release governance/device permissions). P3-13 and P3-14 are implemented features with no catalogue scenarios.
+
+An evidence-based proposal was added on this audit branch:
+- [Traceability remediation proposal](https://github.com/SaurabhT2/meeting-intelligence/blob/audit/implemented-feature-testability-2026-12-26/trackers/traceability-remediation-proposal-2026-12-26.md)
+- Proposal commit: `f8d8e3959b278cf060add15866e25cbd63be0e24`
+
+The proposal maps P5-14 to Gmail send/bounce tests, P5-20 to HTTPS/HMAC/deduplication/retry tests, P6-08 to event briefing/timezone/attachment tests, and P6-10 to owner-scoped location export/deletion tests. It proposes dedicated MCP protocol scenarios for P5-21 and missing unanswered-question/contradiction scenarios for P3-13/P3-14. It does not alter canonical `main` traceability or feature status.
+
+### P5-21 dedicated MCP test suite — execution pending
+
+A test-only branch and draft PR were created:
+- Branch: `test/mcp-protocol-acceptance-2026-12-26`
+- [API PR #137](https://github.com/SaurabhT2/meeting-intelligence-api/pull/137)
+- Test file: `tests/test_mcp_api.py`
+- Head commit: `0a0a45ce75510512f905b345d5bc658b2dc1239a`
+- Fresh CI run: [#51968876002](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51968876002)
+
+The new tests cover unauthenticated access, JSON-RPC initialize/version/capabilities, tool discovery/schema, authenticated owner scoping for memory search, too-short query rejection, evidence/idempotency requirements, pending-approval proposal behavior without execution, unknown method/tool errors and initialized notification acknowledgment. The test suite uses dependency overrides and fakes; it does not contact a real MCP client or production database.
+
+At the latest poll, API quality/test job was installing dependencies; Ruff and Pytest had not yet started. Supabase Phase 0 and P6 jobs were queued/pending. Browser acceptance and P0-03 expiry soak were skipped on the API PR event. Do not mark P5-21 automated or verified until the dedicated test job completes successfully and the tests are inspected for assertion relevance. PR #137 is a test-only draft and must not be merged without review.
