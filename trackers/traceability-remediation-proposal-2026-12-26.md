@@ -206,6 +206,23 @@ The prior release-flag, OS permission, sampling-frequency and TalkBack cases are
 | P6-08 Location-aware briefing | API `test_event_briefing_lists_every_event_day_even_without_meetings`, `test_event_briefing_groups_by_event_timezone_not_utc`, `test_event_briefing_flags_outside_window_and_undated_meetings`, `test_event_briefing_dedupes_snapshots_and_counts_entities_across_meetings`, and `test_event_briefing_is_owner_scoped_and_consent_filtered` cover event-day grouping, timezone, out-of-window/undated meetings, dedupe, ownership and consent. Web `phase6-location.spec.ts` covers explicit event attachment and event-timezone grouping. | Current test-traceability rows under P6-08 are deletion/retention cases, not briefing. Those rows must be preserved and reassigned to a location-history deletion/retention feature once confirmed. Briefing-specific scenarios should be added under the canonical briefing feature; do not overwrite deletion requirements. |
 | P6-10 Location metadata export/delete | API `test_export_and_delete_all_cover_new_data` checks owner-only venues/events/event-meeting links are exported, deletes the owner's location metadata and preserves the meeting; `test_delete_all_location_data_is_owner_scoped_and_leaves_meetings_untouched` asserts all eight location metadata tables are deleted with owner filter and meetings are not touched; `test_delete_snapshot_is_scoped_to_owner_and_snapshot_id` checks owner+snapshot scoping. | These tests support independent location metadata export/delete. Existing P6-10 catalogue rows concern release governance, OS permission, network privacy, sampling and TalkBack, not export/delete. Preserve and reassign those displaced requirements; do not replace or delete them. API Phase 6 acceptance passed in run [#51968998091](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51968998091). |
 
+## Revalidation of the 19 existing REMAP_REQUIRED scenario rows
+
+The 19 rows marked `REMAP_REQUIRED` in the canonical traceability CSV were checked against the corresponding current-main Android paths. This pass found **17 references to files that are not present at those current-main paths**:
+
+- `RecordingLifecycleTest.kt`: AND-P0-01-005/-006, AND-P1-01-003/-004/-008, AND-P0-01-101 through -106, and AND-P1-01-101.
+- `MediaUtilsTest.kt`: AND-P1-02-001/-004/-101.
+- `RecordingImportValidationTest.kt`: AND-P1-02-002.
+- `WorkspaceModelsTest.kt`: AND-P0-05-101.
+
+The tests may exist on the historical `voice-transcriber-android` branch referenced by those rows, but they are not current-main evidence. In particular, do not count the lifecycle-controller assertions as current-main tests; current main has `RecordingStateTest`, which covers elapsed-time state, not the missing recorder lifecycle methods.
+
+Two remaining rows have a current-main candidate requiring a more precise remap:
+- AND-P2-37-003 references missing `ActionRemindersTimeTest.kt`; current main has `ActionReminderScheduleTest.schedulesEverySelectedLeadTimeInConfiguredTimezone`, which asserts Asia/Kolkata fire instants and lead-day scheduling. It is a candidate replacement, but does not prove WorkManager delivery/reboot recovery.
+- AND-P1-04-102 references current-main `AudioProcessingTest.silenceDetection`, API empty-transcript rejection and Q&A abstention tests. These cover separate component behavior, not the complete live-session empty-speech UX/no-summary path.
+
+No canonical traceability row was changed. The current-main path findings and proposed replacement methods remain audit evidence until the destination mapping is reviewed and approved.
+
 ## Additional no-path feature reassessment
 
 | Feature | Current-main evidence | Audit conclusion |
