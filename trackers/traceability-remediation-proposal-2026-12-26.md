@@ -167,6 +167,17 @@ The prior release-flag, OS permission, sampling-frequency and TalkBack cases are
 | P3-17 / AND-P3-17-002 — prompt version metadata | `test_qa_prompt_version_is_returned_with_verified_response` asserts response includes the exact `PROMPT_VERSION`. | Exact response-level prompt-version metadata assertion. No evidence here of model-version metadata or versioned persistence in stored answers. |
 | P3-18 / AND-P3-18-001 — interactive priority over long ASR | `test_api_scheduler_prioritizes_interactive_assistant_jobs_over_notes` and starvation-bound tests cover assistant vs notes queue dispatch. | The tested scheduler priority is assistant-versus-notes, not a long-running ASR worker being pre-empted or scheduled alongside incoming Q&A. No mapping to the stated ASR concurrency scenario. |
 
+## Reassessment — remaining source-discovered / no-path rows
+
+| Feature | Source/test evidence inspected | Audit conclusion |
+|---|---|---|
+| P0-22 iOS hardening port | iOS `scripts/validate_security.py` asserts Keychain generic-password/device-only storage, private recording directory, backup exclusion, file protection, microphone purpose string, background audio mode and publishable-key-only client config. iOS CI run [#519674?](https://github.com/SaurabhT2/meeting-intelligence-ios/actions) is not cited here because no exact current run ID was re-queried in this pass. | The validator is real security regression coverage, but scenario AND-P0-22-001 is specifically cross-platform session expiry/refresh behavior after Android refresh. The static validator does not exercise that scenario. Do not map it. |
+| P1-33 Language-picker limitation | Android source contains language/translation UI components, but current test package listing has no dedicated language-picker limitation test. | No current-main test path matching the scenario. Keep unmapped; source/UI presence is not test evidence. |
+| P1-22 Basic sharing of notes | Android source has export/share-related transcript components, but the current test inventory has no dedicated note-sharing handoff test. | No exact mapping for sharing notes to another app/person or access control. Keep unmapped. |
+| P2-30 Share-sheet handoff | Current Android unit-test package has no dedicated share-sheet/Intent handoff test. | No mapping for target app handoff, MIME/URI grants, cancellation or error handling. Keep unmapped. |
+| P1-35 MainActivity per-screen refactor | MainActivity now delegates to per-screen components, but the inspected Android unit-test package has no structural architecture test for the refactor. | Implementation structure is visible and Android CI passes, but no feature-specific regression assertion exists. Keep unmapped. |
+| P0-16 Phase 0 decisions | The scenario is explicitly a human sign-off record rather than executable behavior. | Correctly remains a human acceptance gate; do not fabricate an automated test. |
+
 ## Additional no-path feature reassessment
 
 | Feature | Current-main evidence | Audit conclusion |
