@@ -217,9 +217,9 @@ The prior release-flag, OS permission, sampling-frequency and TalkBack cases are
 
 1. Confirm the canonical destination feature IDs for the displaced tool-permission, approval-policy-versioning, quota, location-history deletion, release-governance, OS-permission and accessibility scenarios. Preserve every displaced requirement; do not delete it.
 2. Confirm that each proposed case ID is unique across all 590 current records.
-3. For P5-21, add dedicated MCP protocol, schema, authentication, owner-isolation and approval-boundary tests before changing its rows from NOT_AUTOMATED.
-4. Inspect exact test assertions for P3-13/P3-14 and split tests where one combined test currently covers multiple behaviors.
-5. Update the audit CSV's candidate-method mapping only after each scenario's expected result is demonstrably asserted by the named test.
+3. For P5-21, review draft API PR #137, then rerun its dedicated MCP protocol, schema, authentication, owner-isolation and approval-boundary tests on current main after any authorized merge. External MCP SDK/client interoperability and production auth/security review remain separate gates.
+4. For P3-13/P3-14, run a reviewed/adjudicated meeting corpus and report detection precision/recall/F1; current tests validate evidence contracts and metric calculations on synthetic fixtures only.
+5. Confirm assertion-to-scenario matches before changing the audit CSV's candidate-method mapping. A nearby test or passing broad suite is not sufficient.
 6. Keep the product status register's implementation and verification statuses unchanged. This remediation changes traceability, not feature acceptance.
 
 ## Current decision
