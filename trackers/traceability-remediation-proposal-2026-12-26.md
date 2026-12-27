@@ -223,6 +223,18 @@ Two remaining rows have a current-main candidate requiring a more precise remap:
 
 No canonical traceability row was changed. The current-main path findings and proposed replacement methods remain audit evidence until the destination mapping is reviewed and approved.
 
+## Assertion-level review — authentication and PKCE
+
+| Scenario | Current-main assertions | Traceability conclusion |
+|---|---|---|
+| P1-28-001 — valid PKCE callback | `PkceTest` validates RFC 7636 S256 known vector, verifier length/alphabet, challenge does not expose verifier and deterministic challenge generation. `AuthCallbackAcceptanceTest` covers error/missing-code/missing-verifier callback paths. | PKCE primitive is tested, but a successful callback with matching state and verifier is not covered by the inspected tests. Keep valid end-to-end PKCE acceptance open. |
+| P1-28-002 — missing authorization code/provider error | Current-main `AuthCallbackAcceptanceTest.callbackWithoutAuthorizationCodeCannotCreateSession` and `providerErrorLeavesUserSignedOut` launch the activity, deliver callback via `onNewIntent`, assert actionable error and private sign-in gate. | Exact instrumentation test exists, but the traceability row points to `Phase1To3AuthHardeningTest.kt`, not the actual current-main `AuthCallbackAcceptanceTest.kt`. Correct the candidate path in the proposal; current fresh Android PR workflow skips the self-hosted emulator job, so execution evidence is still pending. |
+| P1-28-003 — absent/wrong PKCE verifier | Current-main `AuthCallbackAcceptanceTest.authorizationCodeWithoutDeviceVerifierCannotCreateSession` asserts a callback containing code but no device verifier is rejected and sign-in remains visible. | Exact missing-verifier candidate exists in a different current-main test file than the traceability row names. Wrong-verifier mismatch is not explicitly asserted by this test. Emulator execution remains pending. |
+| P1-28-004 — expired access token with valid refresh | `SessionManagerTest.expiringTokenIsRefreshedBeforeTheCall` and `unauthorizedTriggersExactlyOneRefreshAndOneRetry` assert preemptive refresh and exactly one 401 refresh/retry; second 401 is not retried indefinitely. | Exact session-refresh control-flow coverage. |
+| P1-28-005 — revoked/expired refresh token | `SessionManagerTest.rejectedRefreshTokenSignsOutAndClearsStorage` asserts rejected refresh clears saved session. | Exact session-clear candidate; secure storage behavior still needs independent storage/logging inspection. |
+| P1-28-006 — sign-out and callback replay | `AuthCallbackAcceptanceTest.signOutClearsPendingPkceVerifierAndRejectsCallbackReplay` asserts pending verifier is cleared and replayed callback is rejected. | Partial candidate for replay protection and sign-out. Does not cover every Back-stack/reopen protected-content route. Emulator execution remains pending. |
+| P1-28-007 — no plaintext token storage/logging | The inspected PKCE and session-manager tests validate flow and state clearing, not storage-at-rest or log redaction. | No exact test mapping. Keep a storage/logcat security assertion or dedicated security review as a separate gate. |
+
 ## Additional no-path feature reassessment
 
 | Feature | Current-main evidence | Audit conclusion |
