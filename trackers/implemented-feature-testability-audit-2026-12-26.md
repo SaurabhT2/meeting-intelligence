@@ -336,3 +336,19 @@ Final poll of API run [#51968998091](https://github.com/SaurabhT2/meeting-intell
 This closes the previously pending Phase 6 job for the MCP test branch. The Phase 0 and Phase 6 suites are broad repository acceptance suites; they are not evidence that MCP protocol interoperability was exercised by those suites. P5-21's dedicated MCP tests passed in Pytest, but external MCP client conformance, production authentication/authorization review, and real deployment behavior remain unverified.
 
 PR #137 remains a test-only draft and unmerged. No application implementation was changed.
+
+
+## 14. P3-13 / P3-14 method-level source evidence
+
+The current-main API test file `tests/test_meeting_qa.py` contains:
+- `test_structured_unanswered_questions_and_contradictions_require_valid_evidence_ids`: exercises both findings from a controlled model response; unanswered-question evidence must resolve to known evidence IDs, while contradiction evidence must resolve to at least two distinct known IDs.
+- `test_structured_evidence_is_empty_when_model_omits_or_malforms_fields`: rejects malformed unanswered-question evidence and one-sided contradiction evidence.
+- The production validator is `MeetingQAService._evidence_items` in `app/services/meeting_qa.py`; it filters unknown IDs, deduplicates IDs, and enforces minimum evidence counts (one for unanswered questions, two for contradictions).
+
+For P3-14, `tests/test_meeting_assistant_evaluation.py` also contains:
+- `test_contradiction_evidence_pair_metrics_require_both_expected_segments`
+- `test_evaluation_includes_contradiction_evidence_pair_scores`
+
+These are concrete source-discovered test candidates, not yet formal traceability mappings, because P3-13/P3-14 currently have zero scenario catalogue rows. The tests are included in API run #51968998091 (Pytest 990 passed). They validate evidence-contract handling and evaluation metric behavior; they do **not** demonstrate model detection precision/recall on a reviewed, adjudicated meeting corpus. That quality gate remains open.
+
+No changes were made to the canonical traceability CSV or feature status register.
