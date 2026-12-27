@@ -322,3 +322,17 @@ Fresh API PR CI [#51968998091](https://github.com/SaurabhT2/meeting-intelligence
 - P0-03 two-hour signed-upload expiry soak: skipped; manual-dispatch-only.
 
 The P5-21 test addition is passing in the full API Pytest suite, including the owner-isolation and approval-gating assertions. It remains a draft, test-only PR (#137), unmerged. Keep P5-21 verification Not verified until protocol interoperability/security acceptance is added; do not promote catalogue automation labels before canonical scenario rows are corrected and reviewed.
+
+
+### Final completion — MCP PR #137 API acceptance gates
+
+Final poll of API run [#51968998091](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51968998091) confirms:
+- Quality and tests: **success** — Ruff lint, Ruff format, Pytest (990 passed, 3 warnings).
+- Supabase local Phase 0 security acceptance: **success**.
+- Supabase local Phase 6 location acceptance: **success** — local Supabase startup, migrations/seeding, transactional Phase 6 location acceptance and transactional venue/event acceptance all completed successfully, followed by cleanup.
+- Web browser functional acceptance: **skipped** on API PR event (separately passed on Web PR #70 in run #51967463719).
+- P0-03 two-hour signed-upload expiry acceptance: **skipped**, manual-dispatch-only.
+
+This closes the previously pending Phase 6 job for the MCP test branch. The Phase 0 and Phase 6 suites are broad repository acceptance suites; they are not evidence that MCP protocol interoperability was exercised by those suites. P5-21's dedicated MCP tests passed in Pytest, but external MCP client conformance, production authentication/authorization review, and real deployment behavior remain unverified.
+
+PR #137 remains a test-only draft and unmerged. No application implementation was changed.
