@@ -289,7 +289,7 @@ No canonical traceability row was changed. The current-main path findings and pr
 ## Required follow-up before canonical CSV changes
 
 1. Confirm the canonical destination feature IDs for the displaced tool-permission, approval-policy-versioning, quota, location-history deletion, release-governance, OS-permission and accessibility scenarios. Preserve every displaced requirement; do not delete it.
-2. Confirm that each proposed case ID is unique across all 590 current records.
+2. Confirm that each proposed case ID is unique across all 590 current records. **Revalidated against `main` on 27 December 2026:** 590 nonblank case IDs, 590 unique IDs, zero duplicates (traceability CSV blob `5357203f4707407433b38d06d0def2dd2b7499a2`). The 106-feature audit inventory also contains 106 rows and 106 unique feature IDs.
 3. For P5-21, review draft API PR #137, then rerun its dedicated MCP protocol, schema, authentication, owner-isolation and approval-boundary tests on current main after any authorized merge. External MCP SDK/client interoperability and production auth/security review remain separate gates.
 4. For P3-13/P3-14, run a reviewed/adjudicated meeting corpus and report detection precision/recall/F1; current tests validate evidence contracts and metric calculations on synthetic fixtures only.
 5. Confirm assertion-to-scenario matches before changing the audit CSV's candidate-method mapping. A nearby test or passing broad suite is not sufficient.
