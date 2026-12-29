@@ -121,6 +121,22 @@ class ParityScorecardTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Capability rationale is required"):
                 load_matrix(matrix, inventory)
 
+    def test_recalculates_canonical_519_cell_historical_baseline(self):
+        repository_root = Path(__file__).resolve().parents[2]
+        matrix = repository_root / "trackers/archive/parity-scorecard-baseline.csv"
+        inventory = repository_root / "trackers/archive/master-feature-inventory.csv"
+        rows = load_matrix(matrix, inventory)
+        result = calculate(rows, {"P0-19"})
+
+        self.assertEqual(result["feature_count"], 173)
+        self.assertEqual(result["row_count"], 519)
+        self.assertEqual(result["applicable_dimension_cells"], 3066)
+        self.assertEqual(result["cells_scoring_at_least_2"], 101)
+        self.assertEqual(result["overall_weighted_score_percent"], 25.74)
+        self.assertEqual(result["evidence_coverage_percent"], 3.29)
+        self.assertEqual(result["critical_p0_security_below_3"], ["P0-19"])
+        self.assertEqual(result["status"], "RED")
+
 
 if __name__ == "__main__":
     unittest.main()
