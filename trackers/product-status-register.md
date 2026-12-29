@@ -8,14 +8,14 @@
 
 > This file replaces the separate live feature, phase, parity and security status views. Feature-level status must be maintained here. Supporting historical evidence may remain archived, but it must not become a competing status source.
 
-## 0. Canonical feature-status snapshot — reconciled against current `main` evidence, 25 December 2026
+## 0. Canonical feature-status snapshot — reconciled against current `main` evidence, 29 December 2026
 
-This is the **only authoritative product/feature status record**. The canonical feature inventory is 173 IDs. Rows are grouped under capability sections; the repeated 182 table lines are not 182 distinct features. Current row status is reconciled in the feature rows and summary below. Evidence has been refreshed against the six current MI repository heads; this does not imply that every feature has passed its outstanding execution, device, provider, production or human-acceptance gates.
+This is the **only authoritative product/feature status record**. The canonical feature inventory is 173 IDs. Rows are grouped under capability sections; the repeated 182 table lines are not 182 distinct features. The 29 December Group A source reconciliation is reflected in the feature rows and current roll-up below. Evidence has been refreshed against the six current MI repository heads; this does not imply that every feature has passed its outstanding execution, device, provider, production or human-acceptance gates.
 
 | Code status | Features |
 |---|---:|
-| Implemented | 160 |
-| Partial | 7 |
+| Implemented | 163 |
+| Partial | 4 |
 | Pending | 2 |
 | Deferred | 3 |
 | Not implemented | 1 |
@@ -23,12 +23,12 @@ This is the **only authoritative product/feature status record**. The canonical 
 
 | Verification status | Features |
 |---|---:|
-| Verified | 2 |
+| Verified | 3 |
 | Partially verified | 116 |
-| Not verified | 55 |
+| Not verified | 54 |
 | **Total** | **173** |
 
-**Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
+**29 December Group A delta:** P2-14, P0-20 and P0-11 are now Implemented (100%). P0-20 is Verified (100%) for the synthetic text-evaluation scope; P0-11 remains Partially verified (75%) pending physical-device and live iOS client/API acceptance; P2-14 remains Partially verified (66.7%) pending live Local Agent inference and human language-quality review. P2-16 remains under active implementation on an audit PR and is not yet promoted. Real-audio quality acceptance is explicitly separate from the synthetic P0-20 completion.\n\n**Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
 
 ## 0B. Fresh operational reconciliation — 25 December 2026, 20:05 IST
 
