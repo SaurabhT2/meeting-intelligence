@@ -14,9 +14,9 @@ This is the **only authoritative product/feature status record**. The canonical 
 
 | Code status | Features |
 |---|---:|
-| Implemented | 163 |
-| Partial | 4 |
-| Pending | 2 |
+| Implemented | 164 |
+| Partial | 3 |
+| Pending | 1 |
 | Deferred | 3 |
 | Not implemented | 1 |
 | **Total** | **173** |
@@ -24,8 +24,8 @@ This is the **only authoritative product/feature status record**. The canonical 
 | Verification status | Features |
 |---|---:|
 | Verified | 3 |
-| Partially verified | 116 |
-| Not verified | 54 |
+| Partially verified | 117 |
+| Not verified | 53 |
 | **Total** | **173** |
 
 **29 December Group A delta:** P2-14, P0-20 and P0-11 are now Implemented (100%). P0-20 is Verified (100%) for the synthetic text-evaluation scope; P0-11 remains Partially verified (75%) pending physical-device and live iOS client/API acceptance; P2-14 remains Partially verified (66.7%) pending live Local Agent inference and human language-quality review. P2-16 remains under active implementation on an audit PR and is not yet promoted. Real-audio quality acceptance is explicitly separate from the synthetic P0-20 completion.\n\n**Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
