@@ -15,7 +15,7 @@ This is the **only authoritative product/feature status record**. The canonical 
 | Code status | Features |
 |---|---:|
 | Implemented | 164 |
-| Partial | 3 |
+| Partial | 4 |
 | Pending | 1 |
 | Deferred | 3 |
 | Not implemented | 1 |
