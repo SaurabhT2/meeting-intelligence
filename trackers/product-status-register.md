@@ -24,8 +24,8 @@ This is the **only authoritative product/feature status record**. The canonical 
 | Verification status | Features |
 |---|---:|
 | Verified | 3 |
-| Partially verified | 117 |
-| Not verified | 53 |
+| Partially verified | 145 |
+| Not verified | 25 |
 | **Total** | **173** |
 
 **29 December Group A delta:** P2-14, P0-20 and P0-11 are now Implemented (100%). P0-20 is Verified (100%) for the synthetic text-evaluation scope; P0-11 remains Partially verified (75%) pending physical-device and live iOS client/API acceptance; P2-14 remains Partially verified (66.7%) pending live Local Agent inference and human language-quality review. P2-16 is now Implemented (100%) / Partially verified (66.7%) after deterministic audio-quality tests, lint, APK build and native alignment passed; physical-device noise-suppression effectiveness remains open. Real-audio quality acceptance is explicitly separate from the synthetic P0-20 completion.\n\n**Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
