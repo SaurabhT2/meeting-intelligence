@@ -122,6 +122,8 @@ This current-main evidence pass rechecked the 55 rows classified Not verified in
 | P4-14 Commitment status and carry-forward | Partially verified | API CI 51605804892; carry-forward and due-date tests | Duplicate successor and full history UI |
 | P4-17 Historical context retrieval | Partially verified | API CI 51605804892; owner-filtered memory search test | Retrieval relevance and citation benchmark |
 | P4-25 Memory correction, export and deletion | Partially verified | API CI 51605804892; export/deletion repository tests | Derived-data cascade and cross-client deletion |
+| P2-26 Automatic transcription-to-summary pipeline | Partially verified | API CI 51605804892; 930 pytest passed; meeting-notes worker and chunked generation tests | Automatic enqueue → worker → artifact → cross-client refresh E2E |
+| P3-04 Click evidence to play source audio | Partially verified | Android citation parsing/timestamp tests; Android, Web and iOS CI passed | Real signed-audio playback at cited timestamp across clients |
 
 **28 features remain Not verified.** They are not being upgraded in this pass because the current evidence does not establish a passing feature-relevant test or because the scope is explicitly deferred, pending, not implemented or still at 0% implementation:
 
@@ -134,7 +136,7 @@ This current-main evidence pass rechecked the 55 rows classified Not verified in
 
 **Protected scope decisions:** P3-11, P3-12 and P3-19 remain Deferred; P4-26 remains Not implemented and approval-dependent; P2-16 and P2-38 remain Pending; P2-32, P5-15 and P5-16 remain Partial at 0% implementation. Their verification labels are not changed by this audit.
 
-**Cohort reconciliation:** Of the 25 upgrades, 16 belong to the original 55-row cohort and 9 belong to the 118-row follow-on cohort. The original 55 now has 0 Verified / 42 Partially verified / 13 Not verified. The 118-row follow-on cohort now has 2 Verified / 101 Partially verified / 17 Not verified. These are recalculated from the exact recovered cohort membership and current 173 feature rows; they supersede the earlier one-row-different historical cohort roll-up. These cohort counts are derived from the 173 canonical feature IDs and the recovered original-55 exclusion list.
+**Cohort reconciliation:** Of the 27 upgrades, 17 belong to the original 55-row cohort and 10 belong to the 118-row follow-on cohort. The original 55 now has 0 Verified / 42 Partially verified / 13 Not verified. The 118-row follow-on cohort now has 2 Verified / 101 Partially verified / 17 Not verified. These are recalculated from the exact recovered cohort membership and current 173 feature rows; they supersede the earlier one-row-different historical cohort roll-up. These cohort counts are derived from the 173 canonical feature IDs and the recovered original-55 exclusion list.
 
 **Evidence limitations:** API run 51605804892's Quality and tests job passed, Android run 51606215413's unit/build job passed (emulator acceptance was cancelled), Web run 51606189547's authenticated browser acceptance passed, and iOS run 51606203054's simulator/build checks passed. These are used only for the feature-specific tests identified above; no whole-feature Verified promotion is inferred from repository-wide CI. The 590-row traceability file remains supporting evidence, not an independent feature-status source.
 
