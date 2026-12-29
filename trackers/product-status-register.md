@@ -6,7 +6,7 @@
 **Latest feature reconciliation:** 29 December 2026  
 **Scope:** Product → platforms → capabilities → features → code / verification / dependencies
 
-> This file replaces the separate live feature, phase, parity and security status views. Feature-level status must be maintained here. Supporting historical evidence may remain archived, but it must not become a competing status source.
+This file is the single live status register. Superseded dated reconciliation reports have been removed; current status and the retained 29 December change log are maintained here.
 
 ## 0. Canonical feature-status snapshot — reconciled against current `main` evidence, 29 December 2026
 
@@ -30,7 +30,7 @@ This is the **only authoritative product/feature status record**. The canonical 
 
 **29 December Group A delta:** P2-14, P0-20 and P0-11 are now Implemented (100%). P0-20 is Verified (100%) for the synthetic text-evaluation scope; P0-11 remains Partially verified (75%) pending physical-device and live iOS client/API acceptance; P2-14 remains Partially verified (66.7%) pending live Local Agent inference and human language-quality review. P2-16 is now Implemented (100%) / Partially verified (66.7%) after deterministic audio-quality tests, lint, APK build and native alignment passed; physical-device noise-suppression effectiveness remains open. Real-audio quality acceptance is explicitly separate from the synthetic P0-20 completion.\n\n**Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
 
-**Verification recovery correction (29 December 2026):** The Group A merge snapshot had inadvertently reset 28 evidence-backed rows that were explicitly reclassified on 27 December. Their feature-specific passing evidence and remaining acceptance gates are recorded in the corresponding feature rows. This correction restores those 28 row labels to **Partially verified**; it does not mark them Verified or close their outstanding acceptance gates. The 27 December recovery baseline was 2 Verified / 144 Partially verified / 27 Not verified. Since then, P0-20 moved to Verified and P2-16 moved to Partially verified in Group A, so the corrected current row-level total is **3 Verified / 145 Partially verified / 25 Not verified** (173 total). P2-26's numeric verification percentage remains 0% in its row and requires a separate denominator reconciliation; its status is Partially verified solely for the passing component-test evidence recorded in section 0E.
+**Verification recovery correction (29 December 2026):** The Group A merge snapshot had inadvertently reset 28 evidence-backed rows that were explicitly reclassified on 27 December. Their feature-specific passing evidence and remaining acceptance gates are recorded in the corresponding feature rows. This correction restores those 28 row labels to **Partially verified**; it does not mark them Verified or close their outstanding acceptance gates. The 27 December recovery baseline was 2 Verified / 144 Partially verified / 27 Not verified. Since then, P0-20 moved to Verified and P2-16 moved to Partially verified in Group A, so the corrected current row-level total is **3 Verified / 145 Partially verified / 25 Not verified** (173 total). P2-26's numeric verification percentage remains 0% in its row and requires a separate denominator reconciliation; its status is Partially verified solely for the passing component-test evidence recorded in the corresponding feature row.
 
 ## 1. Product definition
 
@@ -66,33 +66,6 @@ The Local Agent is a runtime dependency, not a fourth end-user client. The centr
 | Backend / API | Yes — system component | [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | Shared authenticated API, data/queue control plane and API-owned assistant worker |
 | Windows Local Agent | Yes — conditional runtime component | [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | Owner-controlled Windows GPU inference runtime; availability depends on host, API broker configuration and worker being online |
 | Central governance | Yes — non-runtime | [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | This product register, architecture and release governance; not a product platform |
-
-### Historical repository baseline — 8 December 2026 (superseded by section 0A)
-
-The following are historical `main` HEADs used for the 8 December feature reconciliation. Current repository HEADs are listed in section 0A. A green repository CI run is not equivalent to full product acceptance.
-
-| Repository | Branch | Audited HEAD |
-|---|---|---|
-| meeting-intelligence | main | `aa80a6438a650b1127155620b5342942c3612f7c` |
-| meeting-intelligence-android | main | `7dc483f851f1c194a06ab90657286fefdbaeb49e` |
-| meeting-intelligence-ios | main | `4b731e23f96a57d329f0dfec061a73362d46c74c` |
-| meeting-intelligence-web | main | `f65d43919af3ea39c113e77313a2eae8d019832e` |
-| meeting-intelligence-api | main | `06735bedc5314ad1726a07c34bc0a441b16a4cf0` |
-| meeting-intelligence-local-agent | main | `b33ca74339ca3ccfb8ebe5d42a65d0ae038ea9f6` |
-
-### Historical CI evidence from the 8 December audit (not refreshed against current heads)
-
-| Repository | Run | Result | What it proves / does not prove |
-|---|---:|---|---|
-| Android | [47831224120](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/47831224120) | Build, unit tests, lint, APK, 16 KB alignment and emulator acceptance passed; 9/9 API 36 instrumentation tests passed | Self-hosted Windows emulator acceptance passed on Android `main` commit `7dc483f`; coverage includes auth callback and fresh-entry/auth-gate flows, not full authenticated multi-client acceptance |
-| iOS | [47729811756](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/47729811756) | Passed | Swift parse, security and Phase 6 contract scripts, DST formatter test and simulator build; no full UI/XCTest suite |
-| Web | [47897921311](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/47897921311) | Passed | Lint, typecheck, production build and Playwright browser acceptance passed on Web main `f65d439` |
-| API | [48032904192](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/48032904192) | Passed | Ruff lint/format, pytest, Deno type-check for the scheduled Supabase Edge worker, Phase 0 security and P6 acceptance; Web browser functional acceptance passed on API main `06735bed`. Live Google OAuth/Calendar and Gmail send/bounce acceptance remain open. |
-
-| Local Agent | [47724772932](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/47724772932) | Passed | Current-main Python unit tests and Ruff passed |
-| Central governance | No CI workflow run found | No CI evidence | Documentation repository; feature-status review is manual |
-
-Historical note from the 8 December audit: Web PR #44 was then open and PR #45 was then described as superseded. This status is not current and must not be used to infer today's PR inventory. Consult section 0A for the live open-PR snapshot. The historical API browser job did not have E2E identity credentials and therefore did not substitute for authenticated Phase 4 UI acceptance.
 
 ## 3. Product capability coverage
 
@@ -472,10 +445,10 @@ Consent-based location, venue, meeting context, travel timeline and location dat
 
 | Code status | Feature count |
 |---|---:|
-| Implemented | 157 |
-| Partial | 10 |
-| Pending | 3 |
-| Deferred | 2 |
+| Implemented | 164 |
+| Partial | 4 |
+| Pending | 1 |
+| Deferred | 3 |
 | Not implemented | 1 |
 | **Total** | **173** |
 
@@ -485,9 +458,9 @@ These are code/inventory states, not a release-readiness score. The verification
 
 | Verification status | Feature count |
 |---|---:|
-| Verified | 2 |
-| Partially verified | 116 |
-| Not verified | 55 |
+| Verified | 3 |
+| Partially verified | 145 |
+| Not verified | 25 |
 | **Total** | **173** |
 
 The verification bar is deliberately stricter than “PR merged” or “repository CI green.” Verified means current-main, feature-specific evidence exists at the layer the feature claims. A passing API unit test can support partial verification when client integration or acceptance remains open.
