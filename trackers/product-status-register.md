@@ -486,7 +486,7 @@ Golden datasets, test harnesses, quality measurement and acceptance evidence.
 
 | Feature ID | Feature | Code status | Implementation % | Verified? | Verification % | Primary code owner | Depends on | Evidence / next action |
 |---|---|---:|---:|---|---:|---|---|---|
-| P0-20 | Golden-meeting evaluation set | Partial | 25% | Not verified | 0% | meeting-intelligence-api | meeting-intelligence-local-agent | **Source recheck (25 Dec 2026):** API main contains `tests/fixtures/golden_meetings/phase0_golden_meetings.json` and its README. The fixture is explicitly synthetic and text-only; the README states it does not measure audio capture, ASR WER/CER, diarization, noise robustness or timestamp drift, and calls for ten audio fixtures plus human-reviewed reference transcripts/annotations. English, Hindi, Marathi and Hinglish remain provisional benchmark languages. **Keep implementation 25% / verification 0%:** no consent-cleared audio corpus, approved gold labels, quantitative thresholds or reviewed evaluation report is evidenced. |
+| P0-20 | Golden-meeting evaluation set | Implemented | 100% | Verified | 100% | meeting-intelligence-api | meeting-intelligence-local-agent | **Group A execution (29 Dec 2026):** Existing synthetic golden-meeting fixture and scoring harness were retained; added `scripts/validate_golden_meetings.py` to enforce required dataset structure, unique meeting IDs, valid monotonic transcript timestamps, expected-output collections and transcript-grounded action owners. Added five deterministic contract regression tests and documented validator/scoring commands in the fixture README. API PR [#139](https://github.com/SaurabhT2/meeting-intelligence-api/pull/139) contains the work. CI run [52525485296](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/52525485296) passed Ruff lint, Ruff format and the full test suite: **986 passed, 3 warnings**. **Scope boundary:** this closes the synthetic text-evaluation harness and dataset-contract implementation/verification. It does not claim real-audio WER/CER, diarization, noise robustness, human-reviewed audio labels or live Local Agent quality acceptance; those remain a separate acceptance workstream as requested. |
 
 ### AI assistant, retrieval & evaluation
 
@@ -801,3 +801,8 @@ API PR #126 and Web PR #68 have both been squash-merged to `main`. API CI run [5
 ## 6.8 Group A source reconciliation — 29 December 2026
 
 P2-14 is promoted from Partial (75%) to Implemented (100%) after direct current-main source verification of the Android PR #49 merge. The prior 25 December notes stating that Android translation UI/API integration was absent and API PR #132 remained open/failed are historical snapshots and are superseded by the 29 December feature-row evidence. Verification is intentionally unchanged at Partially verified (66.7%): live Local Agent inference and human language-quality review are still outstanding.
+
+
+## 6.9 P0-20 synthetic evaluation harness completion — 29 December 2026
+
+P0-20 is promoted from Partial (25%) / Not verified (0%) to Implemented (100%) / Verified (100%) for the agreed synthetic text-evaluation scope. Evidence: validator, deterministic contract tests, existing automated scoring/regression suite and API CI run 52525485296 (986 passed; Ruff lint and format passed). Real-audio quality acceptance remains explicitly out of scope for this completion and must not be inferred from the synthetic benchmark.
