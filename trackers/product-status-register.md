@@ -465,40 +465,6 @@ These are code/inventory states, not a release-readiness score. The verification
 
 The verification bar is deliberately stricter than “PR merged” or “repository CI green.” Verified means current-main, feature-specific evidence exists at the layer the feature claims. A passing API unit test can support partial verification when client integration or acceptance remains open.
 
-## 7. Known system-level acceptance gates
-
-These cross-cutting dependencies must remain visible even when individual code rows are marked Implemented:
-
-1. **Production API and release configuration:** approved API endpoint, production health and signed client smoke tests remain a release gate. No Vercel preview or production deployment is authorized by this tracker.
-2. **Live transcription:** authenticated consent-cleared audio plus a live GPU worker run is required for full live-chunk end-to-end acceptance.
-3. **Local Agent runtime:** API broker configuration and deployment, worker token, enabled feature flags, reachable host and fresh heartbeat are required before live worker acceptance.
-4. **GPU performance:** large-model inference, VRAM headroom, concurrency and contention need target-workstation measurements.
-5. **Multilingual ASR and diarisation:** reviewed real-audio benchmarks and speaker-attribution accuracy remain distinct from unit tests.
-6. **Retention:** retention cleanup must remain disabled until terminal-chunk and final-transcript-marker acceptance is complete; do not promise a fixed retention period unless enforced.
-7. **Security:** local two-owner RLS/Storage tests are evidence, but provider-level encryption/key-management evidence and the outstanding Auth hardening owner decision remain separate.
-8. **Cross-client acceptance:** CI/build evidence does not replace authenticated multi-user browser acceptance or signed physical-device acceptance.
-
-## 8. Maintenance rules
-
-- This file is the **single operational source of truth** for product, platform, capability and feature status.
-- The former `partial-feature-acceptance-matrix.md` is superseded and is not a live status source. Acceptance criteria, evidence, blockers and next actions must be maintained in the relevant feature row in this register.
-- Never publish a separate feature total, implementation percentage or phase summary unless it is derived from these 173 rows at the time of reporting.
-- Update the capability mapping and feature row in the same change whenever scope, ownership, dependencies, code status or acceptance evidence changes.
-- Keep **Code status**, **Verified?**, and **Depends on** as independent fields.
-- Do not mark a platform Yes merely because an API exists; record an explicit client repository mapping or a verified client integration.
-- Do not mark a feature Verified solely because it is merged or CI passed. Use the acceptance definition above.
-- The 590-scenario automation register, parity rationale and dated reports are supporting evidence only; they do not override this register.
-- Any feature that does not fit a capability must be assigned to an existing capability or trigger an explicit capability taxonomy change. Do not leave orphan feature IDs.
-- Refresh the repository HEAD baseline when the six repository heads are audited again.
-
-## 9. Source and mapping caveats
-
-- The 173 feature IDs and descriptions remain the canonical scope. Their Code status and Verified? values were re-evaluated against the current-main source trees and the current CI evidence listed in section 3; old PR merge labels and old test-run IDs were not treated as current acceptance proof.
-- Capability groupings are a product taxonomy layer added for this top-down view. They are mappings of the existing features, not a claim that a new feature was implemented.
-- Platform Yes/No is based on explicit client repository ownership/dependency in the inventory. No is a mapping gap unless the feature evidence explicitly establishes non-support.
-- Verification is based on current-main, feature-specific evidence. Repository-wide build/test success is supporting evidence only; missing client/device, authenticated UI, real-model, production or human-reviewed acceptance keeps the feature Partially verified or Not verified.
-
-
 ## 6. Latest change log — 29 December 2026
 
 The following entries are the only retained dated change notes. Current status is always determined by the canonical feature rows and roll-ups in section 0.
@@ -521,3 +487,38 @@ P0-11 is promoted from Partial (50%) to Implemented (100%) because the agreed re
 ### P2-16 audio-quality implementation completion
 
 P2-16 is promoted from Pending (0%) / Not verified (0%) to Implemented (100%) / Partially verified (66.7%) for the agreed repository-side engineering scope. The Android client now exposes deterministic quality metrics and recording feedback, and enables the platform NoiseSuppressor when supported. Android CI run 52526071919 passed unit tests, lint, debug APK assembly and native alignment. Physical-device suppression effectiveness and real-audio quality evaluation remain outstanding; no acoustic performance claim is made.
+
+## 7. Known system-level acceptance gates
+
+These cross-cutting dependencies must remain visible even when individual code rows are marked Implemented:
+
+1. **Production API and release configuration:** approved API endpoint, production health and signed client smoke tests remain a release gate. No Vercel preview or production deployment is authorized by this tracker.
+2. **Live transcription:** authenticated consent-cleared audio plus a live GPU worker run is required for full live-chunk end-to-end acceptance.
+3. **Local Agent runtime:** API broker configuration and deployment, worker token, enabled feature flags, reachable host and fresh heartbeat are required before live worker acceptance.
+4. **GPU performance:** large-model inference, VRAM headroom, concurrency and contention need target-workstation measurements.
+5. **Multilingual ASR and diarisation:** reviewed real-audio benchmarks and speaker-attribution accuracy remain distinct from unit tests.
+6. **Retention:** retention cleanup must remain disabled until terminal-chunk and final-transcript-marker acceptance is complete; do not promise a fixed retention period unless enforced.
+7. **Security:** local two-owner RLS/Storage tests are evidence, but provider-level encryption/key-management evidence and the outstanding Auth hardening owner decision remain separate.
+8. **Cross-client acceptance:** CI/build evidence does not replace authenticated multi-user browser acceptance or signed physical-device acceptance.
+
+## 8. Maintenance rules
+
+- This file is the **single operational source of truth** for product, platform, capability and feature status.
+- The former `partial-feature-acceptance-matrix.md` is superseded and is not a live status source. Acceptance criteria, evidence, blockers and next actions must be maintained in the relevant feature row in this register.
+- Never publish a separate feature total, implementation percentage or phase summary unless it is derived from these 173 rows at the time of reporting.
+- Update the capability mapping and feature row in the same change whenever scope, ownership, dependencies, code status or acceptance evidence changes.
+- Keep **Code status**, **Verified?**, and **Depends on** as independent fields.
+- Do not mark a platform Yes merely because an API exists; record an explicit client repository mapping or a verified client integration.
+- Do not mark a feature Verified solely because it is merged or CI passed. Use the acceptance definition above.
+- The 590-scenario automation register and parity rationale are supporting evidence only; they do not override this register.
+- Any feature that does not fit a capability must be assigned to an existing capability or trigger an explicit capability taxonomy change. Do not leave orphan feature IDs.
+- Refresh the repository HEAD baseline when the six repository heads are audited again.
+
+## 9. Source and mapping caveats
+
+- The 173 feature IDs and descriptions remain the canonical scope. Their Code status and Verified? values were re-evaluated against the current-main source trees and the current CI evidence listed in section 3; old PR merge labels and old test-run IDs were not treated as current acceptance proof.
+- Capability groupings are a product taxonomy layer added for this top-down view. They are mappings of the existing features, not a claim that a new feature was implemented.
+- Platform Yes/No is based on explicit client repository ownership/dependency in the inventory. No is a mapping gap unless the feature evidence explicitly establishes non-support.
+- Verification is based on current-main, feature-specific evidence. Repository-wide build/test success is supporting evidence only; missing client/device, authenticated UI, real-model, production or human-reviewed acceptance keeps the feature Partially verified or Not verified.
+
+
