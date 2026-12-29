@@ -54,7 +54,7 @@ The following routes are implemented in the API source and are grouped by router
 | Notifications | /api/v1/notifications | List/update notifications, preferences and push subscriptions |
 | Integrations | /api/v1/integrations/providers, /api/v1/integrations/webhooks | Discover providers and manage owner-scoped webhooks |
 | Calendar | GET /api/v1/calendar/ics | Export calendar entries as ICS |
-| Executive memory | /api/v1/executive-memory | Search, brief, export and manage entities, decisions, observations, relationships and timeline |
+| Executive memory | /api/v1/memory | Search, brief, export and manage entities, decisions, observations, relationships and timeline |
 | Meeting library | /api/v1/library | Manage preferences, folders, tags, meeting search, clips, marks, human notes and action items |
 | Location intelligence | /api/v1/locations | Manage location preferences, consent, snapshots, venues, events, map views and travel timeline |
 | MCP | POST /api/v1/mcp | Authenticated MCP request entry point |
