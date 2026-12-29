@@ -3,7 +3,7 @@
 **Single operational source of truth**  
 **Branch:** `main`  
 **Feature baseline:** 7–8 December 2026  
-**Operational reconciliation:** 25 December 2026  
+**Latest feature reconciliation:** 29 December 2026  
 **Scope:** Product → platforms → capabilities → features → code / verification / dependencies
 
 > This file replaces the separate live feature, phase, parity and security status views. Feature-level status must be maintained here. Supporting historical evidence may remain archived, but it must not become a competing status source.
@@ -30,157 +30,7 @@ This is the **only authoritative product/feature status record**. The canonical 
 
 **29 December Group A delta:** P2-14, P0-20 and P0-11 are now Implemented (100%). P0-20 is Verified (100%) for the synthetic text-evaluation scope; P0-11 remains Partially verified (75%) pending physical-device and live iOS client/API acceptance; P2-14 remains Partially verified (66.7%) pending live Local Agent inference and human language-quality review. P2-16 is now Implemented (100%) / Partially verified (66.7%) after deterministic audio-quality tests, lint, APK build and native alignment passed; physical-device noise-suppression effectiveness remains open. Real-audio quality acceptance is explicitly separate from the synthetic P0-20 completion.\n\n**Interpretation:** Code status and verification status are independent. “Implemented” does not mean accepted; “Partial” does not mean the same percentage across features. Do not use the superseded 48-feature acceptance matrix or any archived tracker to report current counts. Update the relevant feature row here first; update supporting test-traceability evidence separately without creating another feature-status narrative.
 
-**Historical-count clarification (29 December 2026):** Sections 0A–0D below are dated historical reconciliations and retain the verification totals that were valid for those snapshots; they are not current roll-ups. For the current state, use this section’s 173 feature rows and the summary immediately above: **3 Verified / 117 Partially verified / 53 Not verified**. The 29 December Group A merge changed the row-level verification labels; the current summary is an exact recount of those rows. Do not combine historical cohort counts from sections 0A–0D with the current snapshot.
-
-**Verification recovery correction (29 December 2026):** The Group A merge snapshot had inadvertently reset 28 evidence-backed rows that were explicitly reclassified on 27 December. Their 27 December feature-specific passing evidence and remaining acceptance gates are retained in section 0E. This correction restores those 28 row labels to **Partially verified**; it does not mark them Verified or close their outstanding acceptance gates. The 27 December recovery baseline was 2 Verified / 144 Partially verified / 27 Not verified. Since then, P0-20 moved to Verified and P2-16 moved to Partially verified in Group A, so the corrected current row-level total is **3 Verified / 145 Partially verified / 25 Not verified** (173 total). P2-26's numeric verification percentage remains 0% in its row and requires a separate denominator reconciliation; its status is Partially verified solely for the passing component-test evidence recorded in section 0E.
-
-## 0B. Fresh operational reconciliation — 25 December 2026, 20:05 IST
-
-This refresh supersedes stale repository-head and branch-count snapshots in section 0A. Live GitHub reads confirm these current `main` heads:
-
-| Repository | Current `main` HEAD | Non-main remote branches | Current open PRs |
-|---|---|---:|---|
-| [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | `e11851870901c299ab5200136a02757fb702f867` | 18 | None |
-| [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `485949437eb8686cd6a0f6092803e6703d398d98` | 17 | [#132](https://github.com/SaurabhT2/meeting-intelligence-api/pull/132) open; [#116](https://github.com/SaurabhT2/meeting-intelligence-api/pull/116) draft |
-| [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `6e297b3aea06bf063b6e89c47804fa78ccb7c1ad` | 5 | None |
-| [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `3678e5af68b070e305ec390bdb861129e4d3a4e1` | 3 | None |
-| [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `3a75b1cfe9c1aee3d371d3d90afc1c6d66e1813c` | 4 | None |
-| [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | `32d0a79598466a1d3624f28811a4ece9ea60a4ba` | 0 | None |
-
-**Branch policy is not currently satisfied:** 47 non-main branches remain across the six repositories. Keep the API Pub/Sub safety branch for PR #116 and the active API compatibility branch for PR #132; all other stale/merged branches require explicit cleanup review. Do not describe the repositories as main-only.
-
-**New API blocker:** PR #132 adds an eight-argument compatibility wrapper for the P2-14 inference enqueue RPC and an `updated_at` trigger. Its CI quality/tests and P6 acceptance passed, but the Phase 0 Supabase security/acceptance job failed in `tests/acceptance/p2_14_transcript_translation.sql:65`: PostgreSQL reports that the eight-argument `enqueue_local_inference_job(unknown, unknown, jsonb, unknown, uuid, integer, jsonb, integer)` call is not unique. The two-hour signed-upload expiry and Web browser jobs were skipped. **Do not merge PR #132** until the overload ambiguity is fixed and the complete required acceptance suite passes.
-
-**P2-14 translation update:** API PR #131, Web PR #69 and iOS PR #45 are merged; API production migration/deployment and Web production deployment are recorded as READY, and iOS CI passed. Implementation is **75% / Partial** because Android UX and mobile distribution remain. Verification is **66.7% / Partially verified**; live Local Agent translation and English→Hindi/Marathi quality evaluation remain blocked by the stale Local Agent heartbeat (last seen 18 Dec 2026). PR #132 is the rolling-deployment compatibility fix and remains a separate failed acceptance gate.
-
-**P2-31 / P2-33 retention:** implementation is present across API and clients, with 90-day default owner-scoped audio/transcript/embedding retention and the daily 05:00 UTC production Cron configured. Do not call operational acceptance complete: first successful scheduled Cron invocation is not yet evidenced, and no destructive expiry/export/delete acceptance has been run against a dedicated synthetic production identity. No real user data was deleted in the recorded preflight.
-
-**Approval/deferment correction:** P3-19 is reclassified from Pending to Deferred, consistent with the explicit decision that optional cloud-model execution is approval-dependent. P3-11 and P3-12 remain Deferred; P4-26 remains Not implemented but approval-dependent. These four items are excluded from the active implementation backlog until their required decisions are approved.
-
-**Recount after the P3-19 correction:** 173 features = 157 Implemented, 10 Partial, 2 Pending, 3 Deferred, 1 Not implemented. Verification = 2 Verified, 116 Partially verified, 55 Not verified. The follow-on 118-row cohort = 104 Implemented, 7 Partial, 3 Pending, 3 Deferred, 1 Not implemented; verification = 2 / 91 / 25. The 590-scenario traceability inventory remains 159 mapped to current-main test paths, 19 requiring remap, 412 with no test mapping; 412 scenarios remain NOT_RUN. Historical pass evidence is not current release acceptance.
-
-
-
-## 0C. Above-70% implementation reconciliation — 25 December 2026
-
-Four Partial features were identified with implementation percentages above 70%: P1-28, P2-14, P3-10 and P5-13. Each was checked against current-main source rather than promoting a row based on its percentage alone.
-
-| Feature | Reconciled implementation | Verification | Decision |
-|---|---:|---:|---|
-| P1-28 Authentication/isolation/encryption/RLS | 100% — Implemented | 50% — Partially verified | Promote implementation. API owner authentication/isolation, RLS, signed-URL mediation and storage-path validation plus Android Keystore AES-GCM and iOS Keychain session protection are present. The chosen design uses Supabase-managed encryption at rest; custom KMS code is not a baseline requirement. Provider encryption/backup/TLS attestations, deployed policy comparison, key-management/rotation/recovery evidence and production access review remain verification/operational acceptance gates. |
-| P2-14 Transcript translation | 75% — Partial | 66.7% — Partially verified | Retain Partial. API, Web and iOS implementations are merged; Android translation UX/mobile distribution remains an implementation gap. Live Local Agent translation and human quality review are verification gates. API PR #132 is a separate rolling-deployment compatibility blocker: its Phase 0 Supabase acceptance failed due to an ambiguous eight-argument enqueue RPC overload. Do not merge #132 until fixed and the complete required acceptance suite passes. |
-| P3-10 Multilingual semantic retrieval | 100% — Implemented | 33.3% — Partially verified | Promote implementation. API resumable indexing and multilingual model selection are implemented; Local Agent generic Ollama embeddings operation and `/api/embed` execution are implemented. Pull/configure the multilingual model on the actual workstation and run language-stratified retrieval/quality/latency evaluation before activation. |
-| P5-13 Calendar integration | 100% — Implemented | 66.7% — Partially verified | Promote Calendar event-sync implementation. OAuth/PKCE, incremental sync, recurrence/cancellation handling and approval-gated ETag-protected event mutations are implemented. Live Google account acceptance remains. Google Workspace Events attendee capture, Pub/Sub and billing 85% hard-stop are a separate Unified Meeting Capture/billing safety workstream, not missing Calendar-sync code. |
-
-**Counting correction (supersedes the earlier 20:05 IST recount in section 0B):** The 173-feature inventory is now 160 Implemented, 7 Partial, 2 Pending, 3 Deferred and 1 Not implemented. Verification remains 2 Verified, 116 Partially verified and 55 Not verified. The 118-row follow-on cohort is now 104 Implemented, 7 Partial, 3 Pending, 3 Deferred and 1 Not implemented; its verification count remains 2 / 91 / 25. Only implementation classifications changed; no verification gate was promoted.
-
-**Scope discipline:** Implementation=100% means the agreed feature code path is present. It does not imply model installation, provider configuration, live account acceptance, production safety, device acceptance or human quality acceptance. Keep those gates in the feature row and supporting operational workstream.
-
-## 0D. Direct source-code recheck of the above-70% cohort — 25 December 2026, 22:00 IST
-
-This recheck reads the current `main` source trees directly. It supersedes earlier above-70% implementation classifications where the code/architecture boundary was misclassified. Implementation and verification remain separate.
-
-| Feature | Current implementation decision | Verification status | Source conclusion |
-|---|---|---|---|
-| P1-28 — Authentication, isolation, encryption and RLS | **100% — Implemented** | 50% — Partially verified | Application controls are implemented. Supabase-managed at-rest encryption is the selected provider capability; custom KMS/rotation code is not part of the agreed baseline. Provider/deployment evidence and production security review remain validation gates. |
-| P2-14 — Transcript translation | **75% — Partial** | 66.7% — Partially verified | API, Web and iOS are implemented, but Android current `main` has no transcript-translation client/UI or create/poll API integration. The Android transcription-language selector is ASR configuration, not translation. |
-| P3-10 — Multilingual semantic retrieval | **100% — Implemented** | 33.3% — Partially verified | API resumable indexing and model-specific vectors are wired to Local Agent embeddings; Local Agent advertises `embeddings` and supports Ollama `/api/embed`. Multilingual model installation and quality evaluation remain validation. |
-| P5-13 — Calendar integration | **100% — Implemented** | 66.7% — Partially verified | API/Web Calendar OAuth, bounded initial and incremental sync, scheduled worker/leases, recurrence/cancellation handling and approval/ETag-protected mutations are present. Live non-production Google-account acceptance remains validation. |
-
-**Repositories inspected:** API `485949437eb8686cd6a0f6092803e6703d398d98`; Android `3678e5af68b070e305ec390bdb861129e4d3a4e1`; Local Agent `32d0a79598466a1d3624f28811a4ece9ea60a4ba`; Web `6e297b3aea06bf063b6e89c47804fa78ccb7c1ad`; iOS `3a75b1cfe9c1aee3d371d3d90afc1c6d66e1813c`; tracker repository `main` at the time of this update.
-
-**Result:** Three of the four features are implementation-complete (P1-28, P3-10, P5-13). P2-14 is not yet implementation-complete because Android translation is absent from current `main`. Overall inventory is 160 Implemented, 7 Partial, 2 Pending, 3 Deferred and 1 Not implemented (173 total). Verification totals are unchanged: 2 Verified, 116 Partially verified and 55 Not verified. The 118-row follow-on cohort is unchanged at 104 Implemented, 7 Partial, 3 Pending, 3 Deferred and 1 Not implemented because P1-28 belongs to the original 55-row cohort.
-
-**Scope boundary:** Do not count the Google Workspace Events/Pub/Sub attendee-capture and billing hard-stop workstream as P5-13 Calendar sync implementation. Do not count Local Agent model installation or human language-quality evaluation as P3-10 code implementation. Do not count provider/deployment security attestations as missing P1-28 application code. Keep all of these in verification/operational acceptance.
-
-## 0A. Operational reconciliation — 24 December 2026
-
-This section records the repository-head, CI and scenario-traceability reconciliation. All 173 feature rows have received a current-main evidence refresh; that is a source/test inventory exercise, not a claim that every acceptance scenario has been executed. Feature-level acceptance remains governed by each row's independent verification status and its stated outstanding gates.
-
-### Current repository heads and branch state
-
-| Repository | Current `main` HEAD | Remote branch state |
-|---|---|---|
-| [meeting-intelligence](https://github.com/SaurabhT2/meeting-intelligence) | `817eeeda87fd0ba1ee222cd0d36a9ca6daf2148e` | `main` + merged `docs/p2-31-completion-reconciliation` branch (cleanup pending) + `docs/p2-31-runtime-verification-gate-final` (this PR) |
-| [meeting-intelligence-web](https://github.com/SaurabhT2/meeting-intelligence-web) | `ba6cda66ec9a7b1e5f91f4a0afbaa4b832b44c7a` | `main` + merged P2-31 source branch (cleanup pending) |
-| [meeting-intelligence-api](https://github.com/SaurabhT2/meeting-intelligence-api) | `5f7e1983ed037919f356fd0dc51304a8ad02a65e` | `main` + `feat/pubsub-85-percent-quota-guardrails` + merged P2-31 source branches (cleanup pending) |
-| [meeting-intelligence-android](https://github.com/SaurabhT2/meeting-intelligence-android) | `3678e5af68b070e305ec390bdb861129e4d3a4e1` | `main` + merged P2-31 source branch (cleanup pending) |
-| [meeting-intelligence-ios](https://github.com/SaurabhT2/meeting-intelligence-ios) | `5a7c4c43366adfcbc045cd1cf8ebbb650ffa5c05` | `main` + merged P2-31 source branch (cleanup pending) |
-| [meeting-intelligence-local-agent](https://github.com/SaurabhT2/meeting-intelligence-local-agent) | `32d0a79598466a1d3624f28811a4ece9ea60a4ba` | `main` only |
-
-All six Meeting Intelligence repositories were checked against GitHub on 25 December 2026. P2-31 source branches have been merged; merged source branches remain on the remote because the connected GitHub actions do not expose branch deletion. The API safety branch is intentionally retained for PR #116. Current API `main` is `5f7e1983ed037919f356fd0dc51304a8ad02a65e`. Remove the merged P2-31 source branches in GitHub to restore the main-only branch policy. This is a branch inventory, not a claim that every repository has passed a new CI run at these exact HEADs.
-
-### Current open pull requests
-
-| Repository / PR | Status | Scope and remaining gate |
-|---|---|---|
-| [API PR #116 — Pub/Sub 85% quota guardrail](https://github.com/SaurabhT2/meeting-intelligence-api/pull/116) | Open, draft | Policy foundation and unit-test coverage only. Authoritative billing-account-wide usage feed, reconciliation, route/repository enforcement and verified fail-closed production boundary remain outstanding. The 85% application circuit breaker is not a provider-enforced billing cap. Do not activate attendee subscriptions or claim zero-charge assurance. |
-| [RuntimeOS PR #7 — durable budget ledger enforcement](https://github.com/SaurabhT2/RuntimeOS/pull/7) | Open, draft | Adds a durable-ledger adapter contract and fail-closed bootstrap when enforcement is enabled without an injected ledger. No durable production adapter/database is provisioned; PR description says automated test execution is pending. |
-| [RuntimeOS PR #6 — inference gateway baseline](https://github.com/SaurabhT2/RuntimeOS/pull/6) | Open, draft | Tenant binding and credential-envelope/interface work is present. Phase 0 remains partial; production DB/KMS adapters, application/service-principal identity, complete authorization matrix and production-safe bootstrap are not complete. No production deployment. |
-| [RuntimeOS PR #5 — agent registry and dynamic orchestration](https://github.com/SaurabhT2/RuntimeOS/pull/5) | Open, draft | Registry and orchestration-plan contracts are proposed/implemented on the branch. No agent model execution or external tool dispatch; no merge or production deployment. |
-
-The RuntimeOS repository is a related platform dependency, not one of the six MI repositories. Its current `main` HEAD is `7983c94fe4f78b687671b28be25bbd880d278aa4`. RuntimeOS currently has multiple non-main branches and three open draft PRs; its branch cleanup is not included in the completed six-repository MI cleanup.
-
-### Feature-level reconciliation coverage — 24 December 2026
-
-All **173 feature rows have now received an evidence refresh** against current-main source, feature-specific tests/acceptance artifacts and the latest available CI. The refreshed cohorts are: original 55 (P0-02, P0-10, P0-11, P0-12, P0-13, P0-17, P0-19; P1-16; P2-26; P3-01, P3-02, P3-08, P3-15; P4-01 through P4-25; P5-01 through P5-13, P5-17 through P5-19 and P5-22); Phase 0 (P0-01, P0-03 through P0-09, P0-14 through P0-16, P0-18, P0-20 through P0-22); recording/transcription/notes (P1-01 through P1-15 and P1-17 through P1-31); parity/search/audio (P1-32, P1-33, P1-35 and P2-01 through P2-12); ASR/templates/notifications (P2-13 through P2-25, P2-27 and P2-28); privacy/retention/QA (P2-29 through P2-39 and P3-03 through P3-06); remaining P3/P4/P5 (P1-34, P3-07, P3-09 through P3-14, P3-16 through P3-19, P4-26 and P5-14); and final integration/location batch (P5-15, P5-16, P5-20, P5-21 and P6-01 through P6-10).
-
-**Source/test evidence refresh is complete for all 173 feature rows; product acceptance is not.** The refresh checked each row against current-main source, relevant test files/acceptance artifacts and available CI. It did not execute all acceptance scenarios, and verification statuses were not upgraded solely because code or tests exist. Physical-device acceptance, reviewed model-quality datasets, production provider/account E2E, cross-client workflows and other explicit gaps remain recorded per feature. Code presence, test presence and product acceptance remain distinct. The 173-row implementation and verification totals below are exact counts of the current row labels.
-
-**Follow-on 118-row cohort (the 173-row inventory excluding the original 55-row cohort):** 103 Implemented, 8 Partial, 3 Pending, 3 Deferred and 1 Not implemented. Verification: 2 Verified, 91 Partially verified and 25 Not verified. These counts are derived from the 118 corresponding feature rows; they are not a claim that 100 items are accepted.
-
-**Scenario traceability was revalidated (25 Dec 2026) with an RFC 4180 CSV parser:** `test-traceability.csv` contains 590 records with exactly 18 columns each, zero blank or duplicate case IDs, and no malformed rows. Mapping: 159 `FILE_PATHS_PRESENT_ON_MAIN`, 19 `REMAP_REQUIRED`, 412 `NO_TEST_MAPPING`; automation status: 34 `AUTOMATED`, 144 `BEING_AUTOMATED`, 412 `NOT_AUTOMATED`; execution status: 163 rows with pass evidence, 10 pending, 5 acceptance scripts authored but not executed, and 412 `NOT_RUN`. The 163 pass-evidence rows may reference historical CI runs and are not equivalent to current-main CI or product acceptance. The earlier comma-counting warning was a parser limitation, not a defect in the CSV.
-
-### Latest CI and deployment evidence — 25 December 2026
-
-| Repository | Current `main` HEAD | Latest relevant main CI | Current interpretation |
-|---|---|---|---|
-| API | `b299a30fdfd25f200ffe01434f7a4956fc4eb5ec` | [51605804892](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51605804892) — **passed** on the current `main` commit. The assignee-specific selected-meeting Ask response-contract fix from PR [#118](https://github.com/SaurabhT2/meeting-intelligence-api/pull/118) is included. The previous failing run [51605804892](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51605804892) is historical and no longer represents current-main CI. | API main CI is green. Production deployment was created and reached Vercel `READY`; the deployment/alias was verified, but a live authenticated Ask workflow and HTTP health check have not been independently confirmed. The two-hour signed-upload expiry acceptance remains a separate skipped gate. |
-| Web | `5754393728cd6df9ad58cf88dd6bcc45abd2c566` | [51606189547](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/51606189547) — **passed** lint, typecheck, production build and authenticated Playwright browser acceptance against isolated Supabase. | Current-main Web CI is green. |
-| Android | `341b954ad03ac6e9bf0bbebfb28516acd9f96c91` | [51606215413](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/51606215413) — build, unit tests, lint, APK and 16 KB alignment passed; emulator-acceptance job **cancelled**. | Build/unit gates are green, but current-main emulator acceptance is not complete. |
-| iOS | `33daabdab13fcccf6806022debb3caacad8d85ab` | [51606203054](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/51606203054) — **passed**. | Current-main iOS workflow is green; this is build/contract evidence, not full signed-device acceptance. |
-| Local Agent | `32d0a79598466a1d3624f28811a4ece9ea60a4ba` | [49196562490](https://github.com/SaurabhT2/meeting-intelligence-local-agent/actions/runs/49196562490) — **passed**. | Current-main Python checks are green, including the Ollama preflight/inference additions. |
-| Central governance | Current tracker commit | No CI workflow | Documentation validation is manual; run the tracker validator after updating the scenario register. |
-
-### Meeting Intelligence delivery reconciliation
-
-| Workstream | Current status | Remaining work / acceptance evidence |
-|---|---|---|
-| Unified Meeting Capture | Core API PR #103 and Web PR #61 merged; Web diagnostics PR #62 merged. | Attendee Calendar/Workspace Events path is implemented behind a disabled feature flag. Per-owner Pub/Sub provisioning, live subscriptions, scheduled renewal and real-account attendee → transcript → MI history → Ask acceptance remain. Teams and Zoom adapters remain unimplemented. |
-| Transcript integrity | API PR #117 merged; SHA-256 transcript digest persistence is on API `main`. | Retain migration and persistence regression coverage; do not confuse digest persistence with full capture acceptance. |
-| Ask hardening and retrieval | PRs #101, #102 and #109 merged. | Feature-specific authenticated end-to-end retrieval/owner-isolation acceptance must be recorded where not already evidenced. |
-| Google OAuth / Calendar | API diagnostics, identity and subscription changes are merged. | A successful live non-production account connect, consent, calendar sync and attendee-event acceptance is not evidenced by this repository inventory; verify before marking accepted. |
-| Pub/Sub billing boundary | Not production-ready; PR #116 remains draft. | Authoritative billing usage and reconciliation, fail-closed enforcement, alerting and explicit no-charge safety validation. |
-| RuntimeOS MI integration | Not established as ready. | Close Phase 0 security/identity gaps, choose and implement durable DB/KMS adapters, pass coverage and CI, deploy only after explicit production readiness review, then run MI integration acceptance. |
-
-### Register freshness and counting rules
-
-- The current feature-row recount is **157 Implemented / 10 Partial / 2 Pending / 3 Deferred / 1 Not implemented (173 total)**. The 118-row follow-on cohort is **103 Implemented / 8 Partial / 3 Pending / 3 Deferred / 1 Not implemented**.
-- The detailed-row verification roll-up is **2 Verified / 116 Partially verified / 55 Not verified** (173 total); for the 118-row follow-on cohort it is **2 / 91 / 25**. These are row labels, not execution counts. Remaining verification work is driven by each row's unmet acceptance gates.
-- The 173 unique feature IDs have received an evidence refresh. The 590-scenario `test-traceability.csv` has been validated with an RFC 4180 parser: 18 columns per row, no blank/duplicate IDs, and no malformed rows. Current mapping and execution evidence is summarized above; do not treat historical pass-evidence labels as current-main CI or product acceptance.
-- Next delivery pass: implement the approved, non-deferred product gaps in dependency order; preserve explicit deferrals and approval gates; update each feature row and scenario mapping only when code or execution evidence changes.
-
-
-### Current-main refresh — 24 December 2026, 20:13 IST
-
-The latest repository heads were re-read directly from GitHub. Current push-triggered main CI:
-- API `b299a30fdfd25f200ffe01434f7a4956fc4eb5ec`: run [51605804892](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51605804892), all quality/tests, P6 SQL, browser functional and Phase 0 security jobs passed; two-hour signed-upload expiry job was skipped.
-- Web `5754393728cd6df9ad58cf88dd6bcc45abd2c566`: run [51606189547](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/51606189547), lint/typecheck/build and Playwright browser acceptance passed.
-- iOS `33daabdab13fcccf6806022debb3caacad8d85ab`: run [51606203054](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/51606203054), build passed.
-- Android `341b954ad03ac6e9bf0bbebfb28516acd9f96c91`: run [51606215413](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/51606215413), build passed; emulator acceptance remains queued. Do not mark device acceptance complete.
-
-Hosted P2-39 database inspection in Whisper project `nxkooahxizfbqgrsnvjd` confirms the table, private bucket, 10 MiB limit and JPEG/PNG/WebP allowlist. The live photo metadata table currently has zero rows. The storage policy inventory has no photo-specific `storage.objects` policy; access is intended to use the API's server-generated signed URLs and service-role operations. Therefore the hosted user upload/download lifecycle is still untested. API unit tests exercise mocked storage, including owner denial and cleanup, but are not proof of hosted object authorization or cross-client acceptance.
-
-
-### Latest current-main and hosted P2-39 evidence — 24 December 2026, 20:13 IST
-
-Repository heads and push-triggered main workflows were checked directly:
-- API `b299a30fdfd25f200ffe01434f7a4956fc4eb5ec`: [run 51605804892](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51605804892) passed quality/tests, local P6 SQL, browser functional and Phase 0 security acceptance. The two-hour signed-upload expiry job was skipped.
-- Web `5754393728cd6df9ad58cf88dd6bcc45abd2c566`: [run 51606189547](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/51606189547) passed lint/typecheck/build and browser acceptance.
-- iOS `33daabdab13fcccf6806022debb3caacad8d85ab`: [run 51606203054](https://github.com/SaurabhT2/meeting-intelligence-ios/actions/runs/51606203054) passed build.
-- Android `341b954ad03ac6e9bf0bbebfb28516acd9f96c91`: [run 51606215413](https://github.com/SaurabhT2/meeting-intelligence-android/actions/runs/51606215413) passed build; emulator acceptance remains queued.
-
-Hosted P2-39 checks in the Whisper project confirm the table and private bucket configuration (10 MiB, JPEG/PNG/WebP). The metadata table has zero rows, so no real photo upload is evidenced. The `storage.objects` policy list contains no photo-bucket-specific policy. This is not automatically a vulnerability because access is mediated by signed URLs and service-role operations, but real credential-scope and cross-owner object-denial checks are required before acceptance.
+**Verification recovery correction (29 December 2026):** The Group A merge snapshot had inadvertently reset 28 evidence-backed rows that were explicitly reclassified on 27 December. Their feature-specific passing evidence and remaining acceptance gates are recorded in the corresponding feature rows. This correction restores those 28 row labels to **Partially verified**; it does not mark them Verified or close their outstanding acceptance gates. The 27 December recovery baseline was 2 Verified / 144 Partially verified / 27 Not verified. Since then, P0-20 moved to Verified and P2-16 moved to Partially verified in Group A, so the corrected current row-level total is **3 Verified / 145 Partially verified / 25 Not verified** (173 total). P2-26's numeric verification percentage remains 0% in its row and requires a separate denominator reconciliation; its status is Partially verified solely for the passing component-test evidence recorded in section 0E.
 
 ## 1. Product definition
 
@@ -642,104 +492,6 @@ These are code/inventory states, not a release-readiness score. The verification
 
 The verification bar is deliberately stricter than “PR merged” or “repository CI green.” Verified means current-main, feature-specific evidence exists at the layer the feature claims. A passing API unit test can support partial verification when client integration or acceptance remains open.
 
-## 6. Fresh 173-feature reconciliation — 7 December 2026
-
-All 173 feature rows above were re-read against the current `main` source trees of the six repositories listed above. The previous roll-up (113 Implemented / 48 Partial / 9 Pending / 2 Deferred / 1 Not implemented) did not match the 173 feature rows on central `main`; the row-level counts before this audit were 118 / 43 / 9 / 2 / 1. The row-level status was recalculated rather than copying the old roll-up.
-
-The following implementation-status corrections were made after inspecting code and contracts as of the historical 7 December baseline:
-- **P0-17 Documentation matches code:** downgraded to Partial. The current parity-scorecard documents disagree about whether the starting score is approved; the score remains provisional.
-- **P0-21 Parity scorecard baseline:** downgraded to Partial / Not verified. Owner approval of the weights is recorded, but the feature × client evidence matrix and approved starting score are not complete.
-- **P1-16 Timestamp-linked notes:** upgraded to Implemented. Current Android, iOS and Web clients all contain timestamp-to-source-audio navigation, backed by API timestamped-note data. Verification remains Partial because the full authenticated, physical-device cross-client acceptance is incomplete.
-- **P1-35 Split MainActivity into per-screen files:** upgraded to Implemented after re-reading Android main. `MainActivity.kt` is 52 lines; PR #27 is merged and current-main unit tests/lint/APK/alignment passed. Emulator acceptance remains queued, so verification stays Partially verified.
-- **P5-11 My Actions dashboard:** upgraded to Implemented after merging the iOS initial-load refresh fix (PR #26, commit `292e92ff8d9a3cdc19f82a92ef8d65ba176cceca`). iOS CI run 47775789896 passed; authenticated two-user cross-client acceptance remains open, so verification stays Partially verified.
-- **P3-07 Reports from selected meetings:** upgraded to Implemented after re-reading current API, Web, Android and iOS main. The iOS selected-meeting report panel is present and calls the owner-scoped report API; 1–20 meeting selection and citations are implemented across clients. Local-model end-to-end, citation-quality and device/browser acceptance remain open, so verification stays Partially verified.
-- **P5-18 Automatic commitment carry-forward:** downgraded to Partial. Current implementation is an explicit, user-triggered carry-forward action; it is not unattended automatic carry-forward.
-
-Verification corrections:
-- **P0-03** now cites current API main run 47760231620. Migration reset, local security/RLS, storage provisioning and signed-upload URL contract passed; the separate two-hour expiry soak was skipped.
-- **P0-14 and P0-15** are Partially verified, not Verified: source code and API/client contracts exist, but full cross-client authenticated acceptance is absent.
-- **P0-16** is Verified from the explicit approval record for all 11 owner decisions in `docs/decisions/phase0-owner-decisions.md`.
-- **P0-21** is Not verified.
-- **P3-17** remains Verified at the API prompt-version/output-validation contract layer; human-reviewed model-quality evaluation remains separate.
-- **P4-11, P4-16, P4-21, P4-22, P4-23 and P4-24** are Partially verified. API/service tests pass on current main, but the Web CI workflow does not execute the authenticated Phase 4 browser suite.
-
-### Test-traceability audit (supporting evidence, not a status source)
-
-The current `trackers/test-traceability.csv` contains 590 scenario rows. Reconciliation against the current six-repository main trees on 24 December found:
-- 159 scenario rows point to test file paths present on current main.
-- 19 rows are marked `REMAP_REQUIRED`.
-- 412 rows have `NO_TEST_MAPPING`.
-- 412 rows carry `NOT_RUN` in the execution-status field. The remaining 178 labels include historical CI/DB run IDs, pending-emulator labels and five `DB_ACCEPTANCE_SCRIPT_AUTHORED_NOT_EXECUTED` entries; these labels were not revalidated as current-main execution evidence in this pass.
-- Four current feature IDs are absent from the scenario inventory: P3-11, P3-12, P3-13 and P3-14.
-- Two IDs appear in the scenario inventory but not in the canonical 173-feature register: P5-23 and P5-24.
-- The CSV covers 171 distinct canonical feature IDs, so it is not a complete 173-feature coverage map.
-
-This means the 590-scenario file remains a test-mapping debt register, not a complete acceptance scorecard. An unmapped feature is not inferred to be unimplemented. The next QA task is to remap the 412 unmapped and 19 stale-path scenarios, add the four missing feature IDs, resolve the two extra IDs, and replace historical execution labels with current-main run evidence only after the corresponding scenarios are actually rerun.
-
-## 6.1 Partial-feature cohort reconciliation — 7 December 2026
-
-The 36-row Partial cohort was reconciled against feature-specific implementation and verification gates immediately before the promotion recorded below. All 36 have an explicit implementation denominator and verification denominator; the displayed percentages match the completed-gate ratios. No percentage is inferred from a PR merge, repository-wide CI result, or the qualitative Code status.
-
-**Exact 36-feature cohort:** P0-06, P0-11, P0-21, P0-01, P0-02, P0-04, P0-19, P1-03, P1-07, P1-08, P2-15, P1-21, P0-05, P0-07, P0-18, P2-27, P0-22, P1-27, P1-28, P1-29, P2-32, P0-20, P3-02, P3-08, P5-12, P5-13, P5-14, P5-15, P5-16, P5-17, P5-18, P5-20, P5-22, P6-03, P6-04 and P6-08.
-
-**Implementation gate distribution (36 features):**
-
-| Implementation % | Feature count |
-|---|---:|
-| 100% | 22 |
-| 80% | 1 |
-| 75% | 3 |
-| 66.7% | 1 |
-| 50% | 2 |
-| 40% | 1 |
-| 25% | 1 |
-| 0% | 5 |
-| **Total** | **36** |
-
-**Verification gate distribution (36 features):**
-
-| Verification % | Feature count |
-|---|---:|
-| 80% | 3 |
-| 75% | 4 |
-| 66.7% | 10 |
-| 50% | 6 |
-| 40% | 2 |
-| 33.3% | 2 |
-| 0% | 9 |
-| **Total** | **36** |
-
-**Specific baseline discrepancy checked — P1-27 vs P1-28:** The current evidence-backed rows assign **P1-27 Optional cloud processing with consent = 40% implementation (2/5 gates)** and **P1-28 Authentication, isolation, encryption and RLS = 80% (4/5 gates)**. P1-28's remaining implementation gate is production provider-level encryption/key-management, rotation and recovery evidence; its verification remains 50% (2/4). API PR #26 adds synthetic two-owner RLS and signed-URL Storage acceptance, but does not close production key-management or production data-access acceptance. Do not transfer P1-27's 40% value to P1-28. Supporting audit: central commit [70036dde](https://github.com/SaurabhT2/meeting-intelligence/commit/70036dde579af8cbeb123c832f7ff8e9b3d20a05); API PR [#26](https://github.com/SaurabhT2/meeting-intelligence-api/pull/26).
-
-**Historical 7 December status update:** the original 22 features with 100% implementation gates were promoted to Implemented. Five additional features were promoted after the consolidated API/Web implementation batch and P0-21 tooling/evidence work: P0-21, P1-07, P5-17, P5-18 and P5-22. The 24 December row-level implementation recount is 153 Implemented / 8 Partial / 9 Pending / 2 Deferred / 1 Not implemented (173 total). Verification statuses remain separate and were not upgraded merely because code merged.
-
-
-## 6.2 Cohort and open-PR follow-up — 8 December 2026
-
-The original 36-feature cohort currently stands at **27/36 with 100% implementation gates (75%)** and **9/36 still Partial**. This is the same reconciled state recorded above: 22 features promoted from the original gate audit, followed by five additional promotions (P0-21, P1-07, P5-17, P5-18 and P5-22). Verification remains a separate measure; implementation completion does not imply product acceptance.
-
-The following API pull requests were checked on 8 December and have since **merged**. Their merge state is reflected in the feature rows below; live-provider acceptance remains a separate gate:
-
-- API PR [#58](https://github.com/SaurabhT2/meeting-intelligence-api/pull/58), Supabase Storage wrapped missing-object response: merged. Current-main regression evidence should still be maintained with the relevant storage feature.
-- API PR [#59](https://github.com/SaurabhT2/meeting-intelligence-api/pull/59), cloud-inference privacy/configuration gate: merged. Cloud inference remains parked and disabled; this merge does not authorize a provider, deployment or cloud processing.
-- API PR [#60](https://github.com/SaurabhT2/meeting-intelligence-api/pull/60), owner-scoped Google Calendar event listing and sync-token requests: merged. Persisted cursor storage is in PR #61 and scheduled background synchronization is in PR #63; approval-gated event updates, conflict resolution and live-account acceptance remain open.
-
-The retired `partial-feature-acceptance-matrix.md` remains retired. Do not create a parallel feature-status tracker. The 590-row `test-traceability.csv` remains supporting scenario evidence only. Its mapping/execution fields were not comprehensively revalidated in this pass; old run IDs and branch references must not be treated as current-main evidence.
-
-
-
-## 6.3 Reconciliation of the later four-remaining assessment — 8 December 2026
-
-A later implementation update named four outstanding items: **P0-11, P0-20, P1-27 and P1-28**. Those four are indeed four items in that separate, narrower implementation workstream; they are **not** the complete remainder of the original 36-feature cohort. The two scopes must not be conflated.
-
-The original 36-feature cohort still has **27/36 at 100% implementation and 9/36 Partial** on the audited main branches. The other five Partial rows omitted by the four-item update remain in scope and have not been evidenced as 100% complete:
-
-| Feature | Main implementation | Main verification | Reconciliation |
-|---|---:|---:|---|
-
-**Result:** retain the original cohort count at **27 complete / 9 partial**. The later four-item statement is accurate only for its narrower workstream and cannot be used to mark the other five Partial features complete. No verification percentage is increased by an unmerged PR or by unrelated CI.
-
-
 ## 7. Known system-level acceptance gates
 
 These cross-cutting dependencies must remain visible even when individual code rows are marked Implemented:
@@ -774,49 +526,25 @@ These cross-cutting dependencies must remain visible even when individual code r
 - Verification is based on current-main, feature-specific evidence. Repository-wide build/test success is supporting evidence only; missing client/device, authenticated UI, real-model, production or human-reviewed acceptance keeps the feature Partially verified or Not verified.
 
 
-## 6.4 P5-14 implementation and CI reconciliation — 8 December 2026
+## 6. Latest change log — 29 December 2026
 
-API PR [#64](https://github.com/SaurabhT2/meeting-intelligence-api/pull/64) was squash-merged to API `main` as commit `cd88e7bd266138b6c8d75b4938fd7ba17532d632` after all required CI jobs passed in run [#616](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/48029938620). Quality/tests passed (687 tests, Ruff lint and format); local Supabase migration, Phase 0 security acceptance and P5-14 two-owner/lease/cursor acceptance passed. P5-14 is therefore **Implemented, 100%**. Verification is **Partially verified, 66.7% (2/3 gates)**: automated provider/worker tests and isolated database/security acceptance pass; live non-production Google OAuth, send and bounce-notice acceptance remains. The feature is not production-deployed. The migration has not been applied to hosted Supabase, the OAuth client configuration has not been changed, and existing Google Workspace users have not been asked to reconnect. The metadata-only implementation does not read message bodies and cannot prove positive delivery; it reports only conservatively correlated bounce notices, with other sends remaining `sent_unconfirmed`.
+The following entries are the only retained dated change notes. Current status is always determined by the canonical feature rows and roll-ups in section 0.
 
-Historical 8 December note: the 36-feature implementation cohort was then reported as 28/36 at 100% implementation (77.8%), with 8/36 Partial. This dated cohort snapshot is not a current aggregate; use the 24 December feature-row roll-up above.
-
-
-## 6.5 P5-14 hosted worker runtime correction — 8 December 2026
-
-A post-merge deployment audit found that PR #64's Python worker code is not the executor invoked by the scheduled production job. The active `phase5-workflow-worker` Supabase Edge Function (version 2) is invoked by the existing `p5-workflow-worker` cron schedule; it had not yet been updated to poll Gmail history. The repository's Edge Function source also contained Calendar sync code that was not present in the deployed function. Therefore the earlier 6.4 status claiming full P5-14 implementation was premature and is superseded by this correction: **P5-14 is Partial at 75% implementation and 66.7% verification** until PR [#65](https://github.com/SaurabhT2/meeting-intelligence-api/pull/65) merges and the Edge Function is redeployed. The migration remains applied and the API staging deployment remains ready; production API was not redeployed. The live Gmail test still requires a non-production Google Workspace reconnect granting `gmail.metadata`.
-
-
-## 6.6 P5-14 hosted rollout — 8 December 2026
-
-PR [#65](https://github.com/SaurabhT2/meeting-intelligence-api/pull/65) merged as `06735bedc5314ad1726a07c34bc0a441b16a4cf0`. PR CI [#620](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/48032646138) and post-merge main CI [#621](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/48032904192) passed Deno type-check, Ruff, Python tests, local Supabase P6 and Phase 0 security acceptance; main CI also passed browser functional acceptance. The P5-14 migration is applied to the shared Whisper Supabase project. Supabase Edge Function `phase5-workflow-worker` is active at **version 3**; the existing `p5-workflow-worker` cron runs every minute and the latest observed invocation returned HTTP 200 with the `gmail_delivery_sync` result. Vercel staging and production API deployments are both READY from the merged main commit. P5-14 is now **Implemented, 100%**; verification remains **Partially verified, 66.7%** pending the live provider test.
-
-The remaining activation dependency is configuration and consent, not code: the scheduled Edge Function response reports `calendar_sync.skipped=true`, confirming `GOOGLE_OAUTH_CLIENT_ID` and/or `GOOGLE_OAUTH_CLIENT_SECRET` are absent from its Edge Function environment. At the last aggregate check, the shared project had zero connected Gmail accounts and zero connections with `gmail.metadata`. Add those two secrets in Supabase Edge Function secrets (use the existing OAuth client values; do not paste them into chat), then reconnect a non-production Google Workspace account and grant `gmail.metadata`. After that, run a real test send and correlated bounce-notice test. Metadata-only access does not expose DSN bodies or establish positive delivery.
-
-Historical 8 December implementation roll-up: 153 Implemented / 8 Partial / 9 Pending / 2 Deferred / 1 Not implemented (173 total). The historical 36-feature cohort is retained for audit only; it is not the current 24 December feature-row roll-up.
-
-
-## 6.7 P5-13 Google Calendar implementation tranche — 25 December 2026
-
-API PR #126 and Web PR #68 have both been squash-merged to `main`. API CI run [51779351147](https://github.com/SaurabhT2/meeting-intelligence-api/actions/runs/51779351147) completed successfully; Web CI run [51778107981](https://github.com/SaurabhT2/meeting-intelligence-web/actions/runs/51778107981) completed successfully, including authenticated Playwright acceptance. Vercel production deployment was triggered from API merge commit `31e31601dd458eeab1e0e896e2999343eb1a78bb` and Web merge commit `ce02379628fcaa5f176d6167145e9cd395666128`; the latest observed deployment states were API `BUILDING` and Web `QUEUED`. Verify both reach `READY` and run deployed health/smoke checks before calling the hosted rollout complete.
-
-**Owner-assisted live acceptance is next:** connect a non-production Google account, verify Calendar consent and owner-scoped event listing/sync, create a test event through the approval workflow, update its title/time/location and confirm ETag conflict handling, then delete the test event through the approval workflow. Verify recurring-event instances and cancellation tombstones appear correctly after sync. Capture evidence and confirm cleanup. Do not use a real business event or invite real attendees for the first pass. Google Meet attendee-event capture remains disabled; do not provision Pub/Sub or enable PR #116 until authoritative billing-account-wide metering and the 85% hard stop are verified.
-
-
-## 6.8 Group A source reconciliation — 29 December 2026
+### Group A source reconciliation
 
 P2-14 is promoted from Partial (75%) to Implemented (100%) after direct current-main source verification of the Android PR #49 merge. The prior 25 December notes stating that Android translation UI/API integration was absent and API PR #132 remained open/failed are historical snapshots and are superseded by the 29 December feature-row evidence. Verification is intentionally unchanged at Partially verified (66.7%): live Local Agent inference and human language-quality review are still outstanding.
 
 
-## 6.9 P0-20 synthetic evaluation harness completion — 29 December 2026
+### P0-20 synthetic evaluation harness completion
 
 P0-20 is promoted from Partial (25%) / Not verified (0%) to Implemented (100%) / Verified (100%) for the agreed synthetic text-evaluation scope. Evidence: validator, deterministic contract tests, existing automated scoring/regression suite and API CI run 52525485296 (986 passed; Ruff lint and format passed). Real-audio quality acceptance remains explicitly out of scope for this completion and must not be inferred from the synthetic benchmark.
 
 
-## 6.10 P0-11 automated client acceptance completion — 29 December 2026
+### P0-11 automated client acceptance completion
 
 P0-11 is promoted from Partial (50%) to Implemented (100%) because the agreed repository-side automated acceptance harnesses are now present. Verification moves from 50% to 75% after the Web two-owner authenticated client/API E2E and iOS Simulator install/launch smoke test passed. Physical signed-device acceptance and the live iOS authenticated recording/upload/transcription cycle remain outstanding; they are not inferred from simulator launch.
 
 
-## 6.11 P2-16 audio-quality implementation completion — 29 December 2026
+### P2-16 audio-quality implementation completion
 
 P2-16 is promoted from Pending (0%) / Not verified (0%) to Implemented (100%) / Partially verified (66.7%) for the agreed repository-side engineering scope. The Android client now exposes deterministic quality metrics and recording feedback, and enables the platform NoiseSuppressor when supported. Android CI run 52526071919 passed unit tests, lint, debug APK assembly and native alignment. Physical-device suppression effectiveness and real-audio quality evaluation remain outstanding; no acoustic performance claim is made.
