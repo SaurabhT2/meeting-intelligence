@@ -91,7 +91,7 @@ This recheck reads the current `main` source trees directly. It supersedes earli
 
 ## 0E. Recovery of the 55 Not verified features — 27 December 2026
 
-This current-main evidence pass rechecked the 55 rows classified Not verified in the 25 December snapshot. It does not equate source presence with acceptance. A feature is moved to Partially verified only where at least one feature-relevant automated/component test has passing execution evidence on current `main`; remaining acceptance gaps are preserved in the feature row. No feature in this pass met the full Verified acceptance threshold.
+This evidence pass rechecked the 55 rows classified Not verified in the 25 December snapshot. It does not equate source presence with acceptance. A feature is moved to Partially verified only where at least one feature-relevant automated/component test has passing execution evidence; remaining acceptance gaps are preserved in the feature row. The CI runs cited below are dated 24 December. For the additional P2-26 and P4-15 recovery, the relevant test and implementation blobs were verified byte-identical between the tested API main commit and current API main. For P3-04, the relevant Android citation/playback test and app source blobs were verified byte-identical between the tested Android main commit and current Android main. No feature in this pass met the full Verified acceptance threshold.
 
 **Reclassification result:** 28 features moved from Not verified to Partially verified; 0 moved to Verified; 27 remain Not verified. The overall verification count is now **2 Verified / 144 Partially verified / 27 Not verified** (173 total). Implementation classifications are unchanged: 160 Implemented / 7 Partial / 2 Pending / 3 Deferred / 1 Not implemented.
 
@@ -129,9 +129,9 @@ This current-main evidence pass rechecked the 55 rows classified Not verified in
 **27 features remain Not verified.** They are not being upgraded in this pass because the current evidence does not establish a passing feature-relevant test or because the scope is explicitly deferred, pending, not implemented or still at 0% implementation:
 
 - P0-06, P0-20, P0-21, P1-02
-- P2-16, P2-26, P2-32, P2-38
-- P3-04, P3-11, P3-12, P3-19
-- P4-15, P4-18, P4-19, P4-20, P4-26
+- P2-16, P2-32, P2-38
+- P3-11, P3-12, P3-19
+- P4-18, P4-19, P4-20, P4-26
 - P5-01 through P5-10
 - P5-15, P5-16, P5-21
 
@@ -139,7 +139,7 @@ This current-main evidence pass rechecked the 55 rows classified Not verified in
 
 **Cohort reconciliation:** Of the 28 upgrades, 18 belong to the original 55-row cohort and 10 belong to the 118-row follow-on cohort. The original 55 now has 0 Verified / 41 Partially verified / 14 Not verified. The 118-row follow-on cohort now has 2 Verified / 102 Partially verified / 14 Not verified. These are recalculated from the exact recovered cohort membership and current 173 feature rows; they supersede the earlier one-row-different historical cohort roll-up. These cohort counts are derived from the 173 canonical feature IDs and the recovered original-55 exclusion list.
 
-**Evidence limitations:** API run 51605804892's Quality and tests job passed, Android run 51606215413's unit/build job passed (emulator acceptance was cancelled), Web run 51606189547's authenticated browser acceptance passed, and iOS run 51606203054's simulator/build checks passed. These are used only for the feature-specific tests identified above; no whole-feature Verified promotion is inferred from repository-wide CI. The 590-row traceability file remains supporting evidence, not an independent feature-status source.
+**Evidence limitations:** API run 51605804892 ran on API `main` commit `b299a30` on 24 December; its Quality and tests job passed (930 pytest passed). Web run 51606189547 ran on Web `main` commit `5754393`; 18 Playwright tests passed. Android run 51606215413 ran on Android `main` commit `341b954`; the build/unit job passed but the overall workflow was cancelled because emulator acceptance was cancelled. iOS run 51606203054 ran on iOS `main` commit `33daabd`; build and security checks passed. The repositories' `main` branches have since advanced. For P2-26 and P4-15, relevant API test and implementation blobs were compared and found unchanged between the API run commit and current `main`. For P3-04, the Android citation/playback test and app source blobs were compared and found unchanged between the Android run commit and current `main`; the Web/iOS runs are not treated as proof of real audio playback. No whole-feature Verified promotion is inferred from repository-wide CI. The 590-row traceability file remains supporting evidence, not an independent feature-status source.
 
 ## 0A. Operational reconciliation — 24 December 2026
 
